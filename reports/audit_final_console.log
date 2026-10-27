@@ -1,0 +1,64 @@
+Verifying receipts and all arrays for 1238 episodes
+Overlaps 234 same scenarios 0 duplicates 8
+{
+  "episodes": 1238,
+  "splits": {
+    "train": 634,
+    "validation": 302,
+    "test": 302
+  },
+  "groups": {
+    "train": 246,
+    "validation": 200,
+    "test": 200
+  },
+  "status": {
+    "completed": 1220,
+    "domain_exit": 18
+  },
+  "native_input_latency_s": 0.0005,
+  "solver_dt_s": 0.0005,
+  "raw_state_conversion": "full 24-state reconstruction verified incl AVz; no double acceleration conversion",
+  "hash_verification": "all receipt members + manifest checked",
+  "unseen_test": false,
+  "test_designation": "previously used fixed benchmark, not a newly untouched generalization test",
+  "counts": {
+    "train": {
+      "n": 606983,
+      "valid": 606983,
+      "invalid": 0,
+      "native_windows_stride1": 578453,
+      "eval25_windows_stride1": 579087,
+      "training_tail_windows_excluded": 634,
+      "nonfinite_states": 0,
+      "duplicate_adjacent_states": 0,
+      "strong_braking_states": 5,
+      "high_beta_states": 13120
+    },
+    "validation": {
+      "n": 278669,
+      "valid": 278669,
+      "invalid": 0,
+      "native_windows_stride1": 265079,
+      "eval25_windows_stride1": 265381,
+      "training_tail_windows_excluded": 302,
+      "nonfinite_states": 0,
+      "duplicate_adjacent_states": 0,
+      "strong_braking_states": 0,
+      "high_beta_states": 6579
+    },
+    "test": {
+      "n": 278258,
+      "valid": 278258,
+      "invalid": 0,
+      "native_windows_stride1": 264668,
+      "eval25_windows_stride1": 264970,
+      "training_tail_windows_excluded": 302,
+      "nonfinite_states": 0,
+      "duplicate_adjacent_states": 0,
+      "strong_braking_states": 0,
+      "high_beta_states": 7683
+    }
+  }
+}
+

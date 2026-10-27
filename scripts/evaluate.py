@@ -31,9 +31,9 @@ def run(args):
  m.load_state_dict(torch.load(folder/'best.pt',map_location='cpu',weights_only=True));m.to(args.device).eval();api=Predictor(m)
  summary=json.loads((folder/'training_summary.json').read_text())
  if sha256_file(folder/'best.pt')!=summary['best_sha256']:raise ValueError('Frozen best changed')
- episodes,parts=load(args.index,verify=True,selection=ROOT/'configs'/'data_selection.json')
+ episodes,parts=load(args.index,verify=True,selection=folder/'data_selection.json')
  write_json(out/'protocol.json',{'frozen_best_sha256':summary['best_sha256'],'evaluation_stride':10,'terminal_anchor_included':True,'test_role':'previously used fixed benchmark','alerts_F1':None,'alerts_reason':'No pre-agreed control thresholds; not evaluable','difficulty':'failed if status != completed; otherwise difficult if max |beta|>.05 rad or max |ay|>4 m/s2 or max |kappa|>.1; else normal','speed_bins_m_s':[10,20],'action_delta_bins_fraction_of_range':[.01,.05]})
- results={};group_rows=[];curves=[];golden=None
+ results={};group_rows=[];curves=[];golden=None;golden50=None
  for H in [25,50]:
   predicted=[];truth=[];persist=[];currents=[];measured=[];labels=[];positions=[]
   for p in parts:
@@ -47,6 +47,8 @@ def run(args):
     z=api.encode(hy,hu);pred=api.rollout(z,fu).cpu().numpy();py.extend(pred);cy.extend(api.predict_current(z).cpu().numpy())
     if golden is None and H==25:
      golden=dict(history_y_si=hy[:2],history_u_si=hu[:2],future_u_si=fu[:2],prediction=pred[:2],current=api.predict_current(z).cpu().numpy()[:2],z=z.cpu().numpy()[:2])
+    if golden50 is None and H==50:
+     golden50=dict(history_y_si_50=hy[:2],history_u_si_50=hu[:2],future_u_si_50=fu[:2],prediction_50=pred[:2])
    py=np.array(py);cy=np.array(cy);yy=np.stack([y[t+1:t+H+1] for t in anchors]);current=np.stack([y[t] for t in anchors]);pp=np.repeat(current[:,None],H,axis=1)
    predicted.append(py);truth.append(yy);persist.append(pp);currents.append(cy);measured.append(current)
    road=meta['scenario'].get('road',{}).get('type','unknown');status=meta['status'];grp=meta.get('repeat_group_id') or meta['family_id']
@@ -54,7 +56,11 @@ def run(args):
    for i,t in enumerate(anchors):
     du=np.max(abs(np.diff(u[t-1:t+H],axis=0))/np.array([280.]*4+[np.deg2rad(539.0661818181818)]))
     difficulty='failed' if status!='completed' else ('difficult' if np.max(abs(yy[i,:,2]))>.05 or np.max(abs(yy[i,:,4]))>4 or np.max(abs(raw[p['start']+t:p['start']+t+H+1,ks]))>.1 else 'normal')
-    labels.append({'road':road,'status':status,'difficulty':difficulty,'speed':'<10' if current[i,0]<10 else ('10-20' if current[i,0]<20 else '>=20'),'action_delta':'<1%' if du<.01 else ('1-5%' if du<.05 else '>=5%'),'group':grp,'episode':p['id']})
+    mu_cols=[ex.index('MuX_'+w) for w in ['L1','R1','L2','R2']]
+    mu=raw[p['start']+t:p['start']+t+H+1,mu_cols]
+    mu_bin='low_<0.4' if np.min(mu)<.4 else ('medium_0.4-0.7' if np.min(mu)<.7 else 'high_>=0.7')
+    crossing=bool(np.max(np.ptp(mu,axis=0))>.02)
+    labels.append({'road':road,'friction':mu_bin,'friction_change':'changing' if crossing else 'constant','status':status,'difficulty':difficulty,'speed':'<10' if current[i,0]<10 else ('10-20' if current[i,0]<20 else '>=20'),'action_delta':'<1%' if du<.01 else ('1-5%' if du<.05 else '>=5%'),'group':grp,'episode':p['id']})
     positions.append([p['id'],p['start']+t])
    for name,pr in [('SUBNET',py),('persistence',pp)]:
     group_rows.append({'horizon':H,'id':p['id'],'group':grp,'model':name,'windows':len(py),'squared_error_sum':np.sum(((pr-yy)/scale)**2,axis=(0,1)).tolist(),'physical_squared_error_sum':np.sum((pr.astype('float64')-yy)**2,axis=(0,1)).tolist()})
@@ -66,7 +72,7 @@ def run(args):
    for k in ([5,15,25] if H==25 else [50]):result['timepoints'][str(k*.02)]=metric(pr[:,k-1],true[:,k-1],scale)
    for k in ([15,25] if H==25 else [50]):result['windows'][str(k*.02)]=metric(pr[:,:k],true[:,:k],scale)
    result['strata']={}
-   for field in ['road','status','difficulty','speed','action_delta']:
+   for field in ['road','friction','friction_change','status','difficulty','speed','action_delta']:
     result['strata'][field]={}
     for v in sorted(set(l[field] for l in labels)):
      ix=np.array([l[field]==v for l in labels]);result['strata'][field][v]={'windows':int(ix.sum()),**metric(pr[ix],true[ix],scale)}
@@ -77,7 +83,7 @@ def run(args):
   np.savez_compressed(out/f'error_curves_{H}.npz',subnet_rmse=np.sqrt(np.mean((pred.astype('float64')-true)**2,axis=0)),persistence_rmse=np.sqrt(np.mean((base.astype('float64')-true)**2,axis=0)))
   print('Evaluated',H,'windows',len(pred),'NMSE',res['models']['SUBNET']['all_future']['nmse_mean_states'],flush=True)
  write_json(out/'metrics.json',results);write_json(out/'episode_sums.json',group_rows);write_json(out/'typical_curves.json',curves)
- np.savez(out/'golden_io.npz',**golden)
+ np.savez(out/'golden_io.npz',**golden,**golden50)
  # Group bootstrap of difference in natural-window weighted mean NMSE, no window independence claim.
  bootstrap={};rng=np.random.default_rng(42)
  for H in [25,50]:

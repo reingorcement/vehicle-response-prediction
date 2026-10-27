@@ -14,6 +14,11 @@ class Predictor:
         folder=Path(folder); cfg=json.loads((folder/'model_config.json').read_text())
         expected={'deepSI_commit':COMMIT,'nu':5,'ny':10,'nz':16,'history':20,'dt':.02,'future':25,'supervision_labels':26,'feedthrough':False}
         if any(cfg.get(k)!=v for k,v in expected.items()): raise ValueError('Unsupported model contract')
+        contract=json.loads((folder/'signal_contract.json').read_text())
+        if contract.get('state_order')!=['vx','vy','beta','ax','ay','avz','omega_fl','omega_fr','omega_rl','omega_rr'] or contract.get('action_order')!=['IMP_MY_OUT_D1_L','IMP_MY_OUT_D1_R','IMP_MY_OUT_D2_L','IMP_MY_OUT_D2_R','IMP_STEER_SW']:
+            raise ValueError('Signal order mismatch')
+        if contract.get('state_units')!=['m/s','m/s','rad','m/s2','m/s2']+['rad/s']*5 or contract.get('action_units')!=['Nm']*4+['rad']:
+            raise ValueError('SI unit contract mismatch')
         norm=json.loads((folder/'normalization.json').read_text())
         m=VehicleSUBNET(norm)
         m.load_state_dict(torch.load(folder/'weights.pt',map_location='cpu',weights_only=True))
@@ -59,6 +64,8 @@ class Predictor:
     @staticmethod
     def extract_state_features(prediction):
         if prediction.ndim!=3 or prediction.shape[1]<25 or prediction.shape[2]!=10: raise ValueError('At least [B,25,10] required')
+        finite=torch.isfinite(prediction).all() if torch.is_tensor(prediction) else np.isfinite(prediction).all()
+        if not finite: raise ValueError('Nonfinite predicted features')
         return prediction[:,[4,14,24]][:,:,[5,2]].reshape(prediction.shape[0],6)
 
 class HistoryBuffer:

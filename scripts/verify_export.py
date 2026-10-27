@@ -12,6 +12,8 @@ for name,expected in hashes.items():
 torch.set_num_threads(1);model=Predictor.load(root,args.device);g=np.load(root/'golden_io.npz')
 actual=model.predict(g['history_y_si'],g['history_u_si'],g['future_u_si']).cpu().numpy()
 np.testing.assert_allclose(actual,g['prediction'],rtol=2e-4,atol=2e-5)
+actual50=model.predict(g['history_y_si_50'],g['history_u_si_50'],g['future_u_si_50']).cpu().numpy()
+np.testing.assert_allclose(actual50,g['prediction_50'],rtol=2e-4,atol=2e-5)
 z=model.encode(g['history_y_si'],g['history_u_si']);current=model.predict_current(z).cpu().numpy()
 np.testing.assert_allclose(current,g['current'],rtol=2e-4,atol=2e-5)
 features=model.extract_state_features(torch.as_tensor(actual));np.testing.assert_allclose(features[:,0],actual[:,4,5])

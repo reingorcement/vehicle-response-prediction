@@ -1,0 +1,8 @@
+{
+  "deepSI/models.py": "c900c69172f5c7636be59cd84b16f2401a51b6df",
+  "deepSI/normalization.py": "68e67c7316a8e111945cd776b5a99812cc3eef90",
+  "deepSI/networks.py": "474d2d170c882ebe1e220f8ace0933815cb2ff8c",
+  "deepSI/fitting.py": "bb27c5373dc3d21d64f5264518858d999d260caa",
+  "deepSI/__init__.py": "9d253158b4151031d4f10309fe2f69d865772b99",
+  "LICENSE": "fb0a3421896495296dcf3d6701e460c033329580"
+}

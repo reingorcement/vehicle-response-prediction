@@ -1,0 +1,38 @@
+{
+  "device": "cpu",
+  "max_abs_golden_difference": 7.62939453125e-06,
+  "rtol": 0.0002,
+  "atol": 2e-05,
+  "latency": {
+    "encode": {
+      "p50_ms": 0.128994,
+      "p95_ms": 0.133446,
+      "p99_ms": 0.13493117
+    },
+    "step": {
+      "p50_ms": 0.1652325,
+      "p95_ms": 0.1716303,
+      "p99_ms": 0.18060095999999998
+    },
+    "rollout25": {
+      "p50_ms": 1.3418835,
+      "p95_ms": 1.60199575,
+      "p99_ms": 1.6589218499999998
+    },
+    "predict25": {
+      "p50_ms": 1.4525845,
+      "p95_ms": 1.4701467,
+      "p99_ms": 1.52548872
+    }
+  },
+  "torch": "2.10.0+cu128",
+  "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
+  "cpu": "x86_64",
+  "threads": 1,
+  "batch": 1,
+  "dtype": "float32",
+  "samples": 300,
+  "warmup": 30,
+  "package_source": "/mnt/sdb2/Workspace/zhangyu/03_vehicle_prediction/reproduction/final_archive_extract/subnet_v51_20261027_seed42_release",
+  "passed": true
+}

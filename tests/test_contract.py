@@ -25,6 +25,7 @@ def test_native_future_and_unused_last_action():
     torch.manual_seed(42);m=VehicleSUBNET(norm());p=Predictor(m)
     up=torch.randn(2,20,5);yp=torch.randn(2,20,10);uf=torch.randn(2,26,5)
     with torch.no_grad(): out=m(up,yp,uf)
+    torch.testing.assert_close(m(up,yp,uf,torch.randn(2,26,10)*1e6),out,rtol=0,atol=0)
     torch.testing.assert_close(out[:,1:],p.predict(yp,up,uf[:,:25]))
     changed=uf.clone();changed[:,-1]+=1e6
     torch.testing.assert_close(m(up,yp,changed),out,rtol=0,atol=0)

@@ -1,9 +1,10 @@
 from pathlib import Path
-import sys,json,collections,hashlib
+import sys,json,collections,hashlib,argparse
 import numpy as np
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from predictor.data import *
-index=Path(sys.argv[1]); out=ROOT/'reports'/'audit_v3';out.mkdir(exist_ok=False)
+ap=argparse.ArgumentParser();ap.add_argument('index');ap.add_argument('--out',default='reports/audit_final');args=ap.parse_args()
+index=Path(args.index); out=ROOT/args.out;out.mkdir(parents=True,exist_ok=False)
 rows=[json.loads(s) for s in index.read_text().splitlines()]
 write_json(out/'candidate_manifest.json',{'source':str(index.resolve()),'sha256':sha256_file(index),'count':len(rows),'selection':'explicit prediction_stage1_joint manifest only; archives/diagnostics/legacy_pending excluded'})
 print('Verifying receipts and all arrays for',len(rows),'episodes',flush=True)

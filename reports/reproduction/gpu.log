@@ -1,0 +1,41 @@
+/home/zhangyu/.conda/envs/wm-control/lib/python3.11/site-packages/torch/utils/_contextlib.py:124: UserWarning: Beyond 0.5 s training horizon: extrapolation stress test
+  return func(*args, **kwargs)
+{
+  "device": "cuda:0",
+  "max_abs_golden_difference": 7.62939453125e-06,
+  "rtol": 0.0002,
+  "atol": 2e-05,
+  "latency": {
+    "encode": {
+      "p50_ms": 0.377134,
+      "p95_ms": 0.39504275,
+      "p99_ms": 0.42890553
+    },
+    "step": {
+      "p50_ms": 0.481041,
+      "p95_ms": 0.50032825,
+      "p99_ms": 0.52019317
+    },
+    "rollout25": {
+      "p50_ms": 3.5322120000000004,
+      "p95_ms": 4.29590345,
+      "p99_ms": 4.390313329999999
+    },
+    "predict25": {
+      "p50_ms": 3.820841,
+      "p95_ms": 3.89419325,
+      "p99_ms": 3.93509033
+    }
+  },
+  "torch": "2.10.0+cu128",
+  "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
+  "cpu": "x86_64",
+  "threads": 1,
+  "batch": 1,
+  "dtype": "float32",
+  "samples": 300,
+  "warmup": 30,
+  "package_source": "/mnt/sdb2/Workspace/zhangyu/03_vehicle_prediction/reproduction/subnet_v51_20261027_seed42",
+  "passed": true,
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition"
+}

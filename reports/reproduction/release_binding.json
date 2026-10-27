@@ -1,0 +1,16 @@
+{
+  "release": "exports/subnet_v51_20261027_seed42_release",
+  "independently_loaded_package": "reproduction/subnet_v51_20261027_seed42",
+  "byte_identical_core_files": [
+    "weights.pt",
+    "normalization.json",
+    "model_config.json",
+    "signal_contract.json",
+    "golden_io.npz",
+    "predictor/api.py",
+    "predictor/model.py",
+    "predictor/__init__.py"
+  ],
+  "weights_sha256": "b0bfd6cc7aab3f76fbc479a4ee78016540de2cddba94411f8f453004f972714c",
+  "passed": true
+}
