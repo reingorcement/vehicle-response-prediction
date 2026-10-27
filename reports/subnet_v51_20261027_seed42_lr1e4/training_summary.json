@@ -1,0 +1,13 @@
+{
+  "best_future_nmse": 0.0033247395625772315,
+  "best_step": 0,
+  "best_cumulative_epoch": 166.0,
+  "best_cumulative_step": 17762,
+  "last_step": 1070,
+  "epochs_completed": 10.0,
+  "elapsed_seconds": 40.05730356799904,
+  "parent_best_epoch": 166,
+  "stop_reason": "patience_10",
+  "best_sha256": "b0bfd6cc7aab3f76fbc479a4ee78016540de2cddba94411f8f453004f972714c",
+  "promote": false
+}

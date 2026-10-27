@@ -1,0 +1,53 @@
+{
+  "promote": false,
+  "test_used_for_selection": false,
+  "rule": "Select minimum validation future25 NMSE; promote only if strictly better than parent and both beta/AVz future25 NMSE are no greater than parent",
+  "parent": {
+    "step": 17762,
+    "epoch": 166.0,
+    "future_nmse": 0.0033247395625772315,
+    "current_nmse": 0.00213286282894582,
+    "per_state_nmse": [
+      0.0003161176863612887,
+      0.0030355195796455976,
+      0.003521030564573171,
+      0.00039122936060684976,
+      0.015948427090613566,
+      0.008017217910395245,
+      0.0004204977864692519,
+      0.00040507772224226247,
+      0.0004512692977922659,
+      0.0007410086270728117
+    ],
+    "beta_nmse": 0.003521030564573171,
+    "avz_nmse": 0.008017217910395245,
+    "seconds": 650.359261100064,
+    "improved": true
+  },
+  "candidate": {
+    "step": 0,
+    "epoch": 0.0,
+    "cumulative_step": 17762,
+    "cumulative_epoch": 166.0,
+    "future_nmse": 0.0033247395625772315,
+    "current_nmse": 0.00213286282894582,
+    "per_state_nmse": [
+      0.0003161176863612887,
+      0.0030355195796455976,
+      0.003521030564573171,
+      0.00039122936060684976,
+      0.015948427090613566,
+      0.008017217910395245,
+      0.0004204977864692519,
+      0.00040507772224226247,
+      0.0004512692977922659,
+      0.0007410086270728117
+    ],
+    "beta_nmse": 0.003521030564573171,
+    "avz_nmse": 0.008017217910395245,
+    "seconds": 0.7381649430608377,
+    "improved": true
+  },
+  "candidate_sha256": "b0bfd6cc7aab3f76fbc479a4ee78016540de2cddba94411f8f453004f972714c",
+  "decision_stage": "After validation selection and before any continued-model test evaluation"
+}

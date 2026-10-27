@@ -32,3 +32,5 @@ CUBLAS_WORKSPACE_CONFIG=:4096:8 .venv/bin/python scripts/train.py \
 数据原有 test 已参与旧研究，只能称固定基准。未确定控制容差，不给 Gate A 控制准入结论；Gate B/C 仍由另一主机验证。`reports/audit*` 与早期失败 smoke 保留用于溯源，最终采用的版本在交付报告说明。
 
 已完成首版 P0–P4：正式运行 `subnet_v51_20261027_seed42`，186 epoch 早停，best 为第 166 epoch。完整结果和已知不足见 [交付报告](DELIVERY_REPORT.md)。最终包为 `exports/subnet_v51_20261027_seed42_release.zip`，同目录有 SHA-256 校验文件。CPU/GPU golden 和独立 CPU 全测试复算已通过，最终 ZIP 解压后也已独立加载校验。该工件尚不具备已验证的闭环控制准入结论。
+
+随后完成受控续训 `subnet_v51_20261027_seed42_lr1e4`：从第 166 轮 best 和对应 Adam 动量恢复，学习率 1e-4，最多追加 50 epoch、patience=10。实际追加 10 epoch 后无改善早停；新增轮次最低验证 NMSE 为 0.003390868，原 best 为 0.003324740。因此保留原模型与原 ZIP，本次没有使用测试集重选模型。配置、逐轮记录、曲线及校验结果见 [续训报告](reports/subnet_v51_20261027_seed42_lr1e4/REPORT.md)。复现命令为 `.venv/bin/python scripts/continue_training.py --parent subnet_v51_20261027_seed42 --run NEW_RUN_ID --device cuda:0`；加 `--smoke` 可做独立的 5 batch 试运行。

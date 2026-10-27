@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "training_stats_match": true,
+  "validation_anchors_match": true,
+  "weights_and_adam_step_match": 17762,
+  "starting_validation_matches_parent": true,
+  "initial_per_state_nmse": [
+    0.0003161176863612887,
+    0.0030355195796455976,
+    0.003521030564573171,
+    0.00039122936060684976,
+    0.015948427090613566,
+    0.008017217910395245,
+    0.0004204977864692519,
+    0.00040507772224226247,
+    0.0004512692977922659,
+    0.0007410086270728117
+  ]
+}

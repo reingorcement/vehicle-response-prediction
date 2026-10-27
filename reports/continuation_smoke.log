@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/mnt/sdb2/Workspace/zhangyu/03_vehicle_prediction/scripts/continue_training.py", line 208, in <module>
+    main()
+  File "/mnt/sdb2/Workspace/zhangyu/03_vehicle_prediction/scripts/continue_training.py", line 65, in main
+    assert sha256_file(ROOT / name) == expected, f'Changed model/data source: {name}'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Changed model/data source: predictor/api.py
