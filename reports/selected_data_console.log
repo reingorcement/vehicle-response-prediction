@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/mnt/sdb2/Workspace/zhangyu/03_vehicle_prediction/scripts/check_selection.py", line 12, in <module>
+    if key in seen and seen[key]!=p['split']:raise ValueError('Shared float32 windows remain')
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Shared float32 windows remain

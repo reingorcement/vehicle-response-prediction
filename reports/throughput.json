@@ -1,0 +1,1 @@
+{"device":"NVIDIA RTX PRO 6000 Blackwell","threads":1,"dtype":"float32","cpu_batch256_windows_per_sec":16262.65,"gpu_batch256_windows_per_sec":16490.19,"gpu_batch1024_windows_per_sec":66222.61,"updates_timed":10,"warmup_updates":5,"decision":"batch1024 for formal training; identical default MLP architecture and Adam learning rate; validation remains frozen"}

@@ -1,0 +1,30 @@
+{
+  "repository": "MaartenSchoukens/deepSI",
+  "commit": "3851ebda19144c658e0efc9beed25d3c916ed8d5",
+  "files": {
+    "deepSI/models.py": {
+      "git_blob": "c900c69172f5c7636be59cd84b16f2401a51b6df",
+      "url": "https://github.com/MaartenSchoukens/deepSI/blob/3851ebda19144c658e0efc9beed25d3c916ed8d5/deepSI/models.py"
+    },
+    "deepSI/normalization.py": {
+      "git_blob": "68e67c7316a8e111945cd776b5a99812cc3eef90",
+      "url": "https://github.com/MaartenSchoukens/deepSI/blob/3851ebda19144c658e0efc9beed25d3c916ed8d5/deepSI/normalization.py"
+    },
+    "deepSI/networks.py": {
+      "git_blob": "474d2d170c882ebe1e220f8ace0933815cb2ff8c",
+      "url": "https://github.com/MaartenSchoukens/deepSI/blob/3851ebda19144c658e0efc9beed25d3c916ed8d5/deepSI/networks.py"
+    },
+    "deepSI/fitting.py": {
+      "git_blob": "bb27c5373dc3d21d64f5264518858d999d260caa",
+      "url": "https://github.com/MaartenSchoukens/deepSI/blob/3851ebda19144c658e0efc9beed25d3c916ed8d5/deepSI/fitting.py"
+    },
+    "deepSI/__init__.py": {
+      "git_blob": "9d253158b4151031d4f10309fe2f69d865772b99",
+      "url": "https://github.com/MaartenSchoukens/deepSI/blob/3851ebda19144c658e0efc9beed25d3c916ed8d5/deepSI/__init__.py"
+    },
+    "LICENSE": {
+      "git_blob": "fb0a3421896495296dcf3d6701e460c033329580",
+      "url": "https://github.com/MaartenSchoukens/deepSI/blob/3851ebda19144c658e0efc9beed25d3c916ed8d5/LICENSE"
+    }
+  }
+}

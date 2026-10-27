@@ -1,0 +1,6 @@
+{
+  "source": "/mnt/sdb2/Workspace/zhangyu/dataset/carsim_data/manifests/prediction_stage1_joint.jsonl",
+  "sha256": "21af902020d48afb9f168c38e1797312f92c5502c15dd9ec09073e65c7b944db",
+  "count": 1238,
+  "selection": "explicit prediction_stage1_joint manifest only; archives/diagnostics/legacy_pending excluded"
+}

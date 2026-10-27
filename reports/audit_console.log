@@ -1,0 +1,6 @@
+Verifying receipts and all arrays for 1238 episodes
+Traceback (most recent call last):
+  File "/mnt/sdb2/Workspace/zhangyu/03_vehicle_prediction/scripts/audit.py", line 17, in <module>
+    if digest in payloads: raise ValueError('duplicate physical trajectory '+e.episode_id)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: duplicate physical trajectory coast_b211f229bccdb858cdac_s101

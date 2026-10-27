@@ -1,0 +1,3440 @@
+{
+  "source_manifest": "/mnt/sdb2/Workspace/zhangyu/dataset/carsim_data/manifests/prediction_stage1_joint.jsonl",
+  "manifest_sha256": "21af902020d48afb9f168c38e1797312f92c5502c15dd9ec09073e65c7b944db",
+  "rule": "Retain reviewed original split; retain first full exact selected-signal duplicate within split. Exclude intervals participating in exact cross-split 20-history + 25-future windows, all splits symmetrically. Applied before model fitting; independent of errors/outcomes. Raw records untouched.",
+  "excluded_episodes": {
+    "coast_b211f229bccdb858cdac_s101": {
+      "reason": "exact selected 10-state/5-action duplicate within same split",
+      "representative": "coast_9acefbbfeb0006507a87_s101"
+    },
+    "coast_d49be3e7c16d6c7d12ad_s101": {
+      "reason": "exact selected 10-state/5-action duplicate within same split",
+      "representative": "coast_bed67b3e24b2e5b26a22_s101"
+    },
+    "coast_fa3bb2c2db07774caf38_s101": {
+      "reason": "exact selected 10-state/5-action duplicate within same split",
+      "representative": "coast_6f762481024d8d7dc481_s101"
+    },
+    "traction_brake_a395b42a9a716a989b64_s101": {
+      "reason": "exact selected 10-state/5-action duplicate within same split",
+      "representative": "traction_brake_44f5a32f211a3f2e4e2a_s101"
+    },
+    "traction_brake_eacda0ef10cbde5daaf4_s101": {
+      "reason": "exact selected 10-state/5-action duplicate within same split",
+      "representative": "traction_brake_c04ea7447902e768b1de_s101"
+    },
+    "traction_brake_eb49df41940057f9bea6_s101": {
+      "reason": "exact selected 10-state/5-action duplicate within same split",
+      "representative": "traction_brake_c4204dc6d13ae835325b_s101"
+    },
+    "wheel_probe_a42cc87ac9cf946ddafe_s101": {
+      "reason": "exact selected 10-state/5-action duplicate within same split",
+      "representative": "wheel_probe_30fb30713677079668c0_s101"
+    },
+    "wheel_probe_d50c21968b2d352268fa_s101": {
+      "reason": "exact selected 10-state/5-action duplicate within same split",
+      "representative": "wheel_probe_5c36d7384cb6afdc3c5b_s101"
+    }
+  },
+  "excluded_intervals": {
+    "coast_1ae9ed36dd897f352c3d_s101": [
+      [
+        0,
+        123
+      ]
+    ],
+    "coast_2cd2c062f0600ce0e51c_s101": [
+      [
+        0,
+        123
+      ]
+    ],
+    "coast_6f762481024d8d7dc481_s101": [
+      [
+        0,
+        123
+      ]
+    ],
+    "coast_9acefbbfeb0006507a87_s101": [
+      [
+        0,
+        123
+      ]
+    ],
+    "coast_b7aca264730095b7a455_s101": [
+      [
+        0,
+        123
+      ]
+    ],
+    "coast_b9ee830a9d067176df4c_s101": [
+      [
+        0,
+        123
+      ]
+    ],
+    "coast_bed67b3e24b2e5b26a22_s101": [
+      [
+        0,
+        123
+      ]
+    ],
+    "coast_cb068d76e4c46fc07e2b_s101": [
+      [
+        0,
+        123
+      ]
+    ],
+    "coast_f5b74f2200d38d35fa6b_s101": [
+      [
+        0,
+        123
+      ]
+    ],
+    "steer_doublet_086ad702265a21f86f02_s101": [
+      [
+        0,
+        123
+      ]
+    ],
+    "steer_doublet_088dc2ce871c33d4fb60_s101": [
+      [
+        0,
+        123
+      ]
+    ],
+    "steer_doublet_09b8f60dfb625dbaa529_s101": [
+      [
+        0,
+        123
+      ]
+    ],
+    "steer_doublet_0bef76394b6c46a31ab2_s101": [
+      [
+        0,
+        123
+      ]
+    ],
+    "steer_doublet_112cfaa25bd6d37f975e_s101": [
+      [
+        0,
+        123
+      ]
+    ],
+    "steer_doublet_1807786a8df688d7e652_s101": [
+      [
+        0,
+        123
+      ]
+    ],
+    "steer_doublet_1b1ffb9e992fe46e0871_s101": [
+      [
+        0,
+        123
+      ]
+    ],
+    "steer_doublet_1bbc26928e559b46aed9_s101": [
+      [
+        0,
+        123
+      ]
+    ],
+    "steer_doublet_1bd8d897427f3c9b9567_s101": [
+      [
+        0,
+        123
+      ]
+    ],
+    "steer_doublet_201ad5042b712a784ce3_s101": [
+      [
+        0,
+        123
+      ]
+    ],
+    "steer_doublet_28a1ebb44d1b33870936_s101": [
+      [
+        0,
+        123
+      ]
+    ],
+    "steer_doublet_2e733b867f51307b9572_s101": [
+      [
+        0,
+        123
+      ]
+    ],
+    "steer_doublet_2eae4aa8f6c5dee0e1ab_s101": [
+      [
+        0,
+        123
+      ]
+    ],
+    "steer_doublet_2fa58ff34f8ed918aa0b_s101": [
+      [
+        0,
+        123
+      ]
+    ],
+    "steer_doublet_52a015712f6ec63e5d10_s101": [
+      [
+        0,
+        123
+      ]
+    ],
+    "steer_doublet_58362b4ddf60e0e4261e_s101": [
+      [
+        0,
+        123
+      ]
+    ],
+    "steer_doublet_614ca32509d1e090cb21_s101": [
+      [
+        0,
+        123
+      ]
+    ],
+    "steer_doublet_6f77596f1219686df0eb_s101": [
+      [
+        0,
+        123
+      ]
+    ],
+    "steer_doublet_7abe7a0069e1038c5af1_s101": [
+      [
+        0,
+        123
+      ]
+    ],
+    "steer_doublet_7ea11570b7ef7574fe3a_s101": [
+      [
+        0,
+        123
+      ]
+    ],
+    "steer_doublet_8d2c9a638d11f67ffd90_s101": [
+      [
+        0,
+        123
+      ]
+    ],
+    "steer_doublet_8f3f0e311918462ed13b_s101": [
+      [
+        0,
+        123
+      ]
+    ],
+    "steer_doublet_b72042dc072ae144c247_s101": [
+      [
+        0,
+        123
+      ]
+    ],
+    "steer_doublet_b828ad6516f297cabd01_s101": [
+      [
+        0,
+        123
+      ]
+    ],
+    "steer_doublet_bd65732a530154a5873d_s101": [
+      [
+        0,
+        123
+      ]
+    ],
+    "steer_doublet_bff16f9128e5ed279368_s101": [
+      [
+        0,
+        123
+      ]
+    ],
+    "steer_doublet_c242edc65c49a28ac5f1_s101": [
+      [
+        0,
+        123
+      ]
+    ],
+    "steer_doublet_d9f9ab82b0dc2fcd2f80_s101": [
+      [
+        0,
+        123
+      ]
+    ],
+    "steer_doublet_db0f9582311e6f2c271c_s101": [
+      [
+        0,
+        123
+      ]
+    ],
+    "steer_doublet_dd6c17c2ec18119c876a_s101": [
+      [
+        0,
+        123
+      ]
+    ],
+    "steer_doublet_e9b61538906c41e5b388_s101": [
+      [
+        0,
+        123
+      ]
+    ],
+    "steer_doublet_ea2773facea2246f3252_s101": [
+      [
+        0,
+        123
+      ]
+    ],
+    "steer_doublet_ee3599c970b1f2dadce9_s101": [
+      [
+        0,
+        123
+      ]
+    ],
+    "steer_doublet_f3bdd809174b53a2c143_s101": [
+      [
+        0,
+        123
+      ]
+    ],
+    "steer_doublet_f91ddea22f0b3f5f5125_s101": [
+      [
+        0,
+        123
+      ]
+    ],
+    "steer_doublet_fb918c0698a33d664f80_s101": [
+      [
+        0,
+        123
+      ]
+    ],
+    "traction_brake_1ceadc90e6b78931f488_s101": [
+      [
+        0,
+        104
+      ]
+    ],
+    "traction_brake_1d35dbf3a40947102fb2_s101": [
+      [
+        0,
+        104
+      ]
+    ],
+    "traction_brake_202b864cd47f3f7f6b76_s101": [
+      [
+        0,
+        104
+      ]
+    ],
+    "traction_brake_2c1537086f400bc545f6_s101": [
+      [
+        0,
+        104
+      ]
+    ],
+    "traction_brake_341ee7e55223af083ddf_s101": [
+      [
+        0,
+        104
+      ]
+    ],
+    "traction_brake_356de2d197d822e57e5a_s101": [
+      [
+        0,
+        104
+      ]
+    ],
+    "traction_brake_41eff5298f25bd25edbf_s101": [
+      [
+        0,
+        104
+      ]
+    ],
+    "traction_brake_44f5a32f211a3f2e4e2a_s101": [
+      [
+        0,
+        104
+      ]
+    ],
+    "traction_brake_4ba6349bdef3c1558f1c_s101": [
+      [
+        0,
+        104
+      ]
+    ],
+    "traction_brake_65a38555f37789685ad9_s101": [
+      [
+        0,
+        104
+      ]
+    ],
+    "traction_brake_674b875a3d520db6b973_s101": [
+      [
+        0,
+        104
+      ]
+    ],
+    "traction_brake_6ffcdf1086b660f7ce7e_s101": [
+      [
+        0,
+        104
+      ]
+    ],
+    "traction_brake_715d350782737e4561cb_s101": [
+      [
+        0,
+        104
+      ]
+    ],
+    "traction_brake_8c95baa8e18e3a9eee55_s101": [
+      [
+        0,
+        104
+      ]
+    ],
+    "traction_brake_96e508b2806f7931b984_s101": [
+      [
+        0,
+        104
+      ]
+    ],
+    "traction_brake_9a5959324997d401d471_s101": [
+      [
+        0,
+        104
+      ]
+    ],
+    "traction_brake_9df58e0b6a7fb80a891d_s101": [
+      [
+        0,
+        104
+      ]
+    ],
+    "traction_brake_a38acc0d80b6367da144_s101": [
+      [
+        0,
+        104
+      ]
+    ],
+    "traction_brake_a535833142afd6556213_s101": [
+      [
+        0,
+        104
+      ]
+    ],
+    "traction_brake_a6c3d7d14faf8dc9bc8b_s101": [
+      [
+        0,
+        104
+      ]
+    ],
+    "traction_brake_a8ba1da1c698f93055e8_s101": [
+      [
+        0,
+        104
+      ]
+    ],
+    "traction_brake_a94e4200912411453fc4_s101": [
+      [
+        0,
+        104
+      ]
+    ],
+    "traction_brake_c04ea7447902e768b1de_s101": [
+      [
+        0,
+        104
+      ]
+    ],
+    "traction_brake_c397b158cdd1ecbb24b0_s101": [
+      [
+        0,
+        104
+      ]
+    ],
+    "traction_brake_c4204dc6d13ae835325b_s101": [
+      [
+        0,
+        104
+      ]
+    ],
+    "traction_brake_c9fc90eaae0a5dbc704c_s101": [
+      [
+        0,
+        104
+      ]
+    ],
+    "traction_brake_d55abf3f5314e4c788b1_s101": [
+      [
+        0,
+        104
+      ]
+    ],
+    "traction_brake_eb5f46029436b211dc9a_s101": [
+      [
+        0,
+        104
+      ]
+    ],
+    "traction_brake_ecaf3c8fbf7104b86116_s101": [
+      [
+        0,
+        104
+      ]
+    ],
+    "traction_brake_f0ea808858e36be720c8_s101": [
+      [
+        0,
+        104
+      ]
+    ],
+    "traction_brake_f595a61b163ef42a29a5_s101": [
+      [
+        0,
+        104
+      ]
+    ],
+    "traction_brake_f90bf02f8309ee3b164b_s101": [
+      [
+        0,
+        104
+      ]
+    ],
+    "traction_brake_fa2b67c16fd81258b7a3_s101": [
+      [
+        0,
+        104
+      ]
+    ],
+    "wheel_probe_11c8ade2ce8b9df2c372_s101": [
+      [
+        0,
+        50
+      ]
+    ],
+    "wheel_probe_19a8521a43822c5a6b2b_s101": [
+      [
+        0,
+        50
+      ]
+    ],
+    "wheel_probe_21279ca17b87098533fd_s101": [
+      [
+        0,
+        50
+      ]
+    ],
+    "wheel_probe_2245e36c44139c24e492_s101": [
+      [
+        0,
+        50
+      ]
+    ],
+    "wheel_probe_26304a5d4a30a6c25278_s101": [
+      [
+        0,
+        50
+      ]
+    ],
+    "wheel_probe_303796076ea16f7cf239_s101": [
+      [
+        0,
+        50
+      ]
+    ],
+    "wheel_probe_30fb30713677079668c0_s101": [
+      [
+        0,
+        50
+      ]
+    ],
+    "wheel_probe_41fdd01b9070c006cf24_s101": [
+      [
+        0,
+        50
+      ]
+    ],
+    "wheel_probe_4322fb57985218802db8_s101": [
+      [
+        0,
+        50
+      ]
+    ],
+    "wheel_probe_474ad2f2277e067f7266_s101": [
+      [
+        0,
+        50
+      ]
+    ],
+    "wheel_probe_48d2eab2641fcef3ba37_s101": [
+      [
+        0,
+        50
+      ]
+    ],
+    "wheel_probe_4ef1da6e7faff8eda90c_s101": [
+      [
+        0,
+        50
+      ]
+    ],
+    "wheel_probe_591c6a4cc424693b8102_s101": [
+      [
+        0,
+        50
+      ]
+    ],
+    "wheel_probe_5b36611dc5d68a48bcd1_s101": [
+      [
+        0,
+        50
+      ]
+    ],
+    "wheel_probe_5c36d7384cb6afdc3c5b_s101": [
+      [
+        0,
+        50
+      ]
+    ],
+    "wheel_probe_5e91db6d10844b66141e_s101": [
+      [
+        0,
+        50
+      ]
+    ],
+    "wheel_probe_62a8e540f0d27ec69186_s101": [
+      [
+        0,
+        50
+      ]
+    ],
+    "wheel_probe_665b3c02b54b2b0a87ba_s101": [
+      [
+        0,
+        50
+      ]
+    ],
+    "wheel_probe_762c4d37d15f03a45866_s101": [
+      [
+        0,
+        50
+      ]
+    ],
+    "wheel_probe_76bd645c4a3387ea0732_s101": [
+      [
+        0,
+        50
+      ]
+    ],
+    "wheel_probe_78ecb5d7680d9f3ea023_s101": [
+      [
+        0,
+        50
+      ]
+    ],
+    "wheel_probe_899147a13a879e23c41c_s101": [
+      [
+        0,
+        50
+      ]
+    ],
+    "wheel_probe_90dc3560d44a73f80cff_s101": [
+      [
+        0,
+        50
+      ]
+    ],
+    "wheel_probe_9246f439785a863103f8_s101": [
+      [
+        0,
+        50
+      ]
+    ],
+    "wheel_probe_93960e3e1602e710fcc7_s101": [
+      [
+        0,
+        50
+      ]
+    ],
+    "wheel_probe_9a57659cedaa66279e86_s101": [
+      [
+        0,
+        50
+      ]
+    ],
+    "wheel_probe_a4be130f98eaed8e3df8_s101": [
+      [
+        0,
+        50
+      ]
+    ],
+    "wheel_probe_a85a7042e881762eb9a7_s101": [
+      [
+        0,
+        50
+      ]
+    ],
+    "wheel_probe_b0811f74a20a2c0a4a1f_s101": [
+      [
+        0,
+        50
+      ]
+    ],
+    "wheel_probe_bc646744f14acf11e96d_s101": [
+      [
+        0,
+        50
+      ]
+    ],
+    "wheel_probe_c1ffe55d6de9db8a75df_s101": [
+      [
+        0,
+        50
+      ]
+    ],
+    "wheel_probe_d30e71a24bbe16447b6c_s101": [
+      [
+        0,
+        50
+      ]
+    ],
+    "wheel_probe_e17c95faccddb95eed60_s101": [
+      [
+        0,
+        50
+      ]
+    ],
+    "wheel_probe_f7640b9fb811e02c2d5c_s101": [
+      [
+        0,
+        50
+      ]
+    ],
+    "traction_brake_bf95b6b2dca2c02e4eb4_s802": [
+      [
+        0,
+        111
+      ]
+    ],
+    "traction_brake_c78d6d8dc8d2e02ef65e_s803": [
+      [
+        0,
+        111
+      ]
+    ],
+    "coverage_probe_b5bfdd1222b1be3db2b8_s20261022": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_4215bcb685714e8f4ef4_s20261230": [
+      [
+        0,
+        120
+      ]
+    ],
+    "coverage_probe_beaf68e0d1f806b5e3fb_s20261023": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_48ff9bd51679868a53f0_s20261231": [
+      [
+        0,
+        131
+      ]
+    ],
+    "coverage_probe_a4334aab5c0ff698394e_s20261024": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_40ad4dff0123906ee3e3_s20261232": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_02d5ca9cae7679d3d259_s20261029": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_627042fb362b3eb4f1c0_s20261237": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_bb0f7cecc1d9159e5757_s20261022": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_900e371112d9193187c5_s20261230": [
+      [
+        0,
+        120
+      ]
+    ],
+    "coverage_probe_b219bc0c5b95c4d03a57_s20261023": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_ce897a76b69726f995a8_s20261231": [
+      [
+        0,
+        131
+      ]
+    ],
+    "coverage_probe_c997375d9847dea70fac_s20261024": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_8b69278e70143f253ca2_s20261232": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_8550c49b0eb9281b7b66_s20261029": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_5ce0ed4082dccf60ad6a_s20261237": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_9b04b0453866c35c6a24_s20261022": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_3dcc9987ec6b66cdd6a8_s20261230": [
+      [
+        0,
+        120
+      ]
+    ],
+    "coverage_probe_ff0fe4cccf1085358157_s20261023": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_8b730fbf2cc1e72de07e_s20261231": [
+      [
+        0,
+        131
+      ]
+    ],
+    "coverage_probe_193a79c5b88d22b4db53_s20261024": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_a4309d93286d07a6f671_s20261232": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_b97e1ffc47885e3c9485_s20261027": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_d215295de3772934501f_s20261235": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_f4f606db1484f9f13a6e_s20261022": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_abfcd6c83f01551e75dc_s20261230": [
+      [
+        0,
+        126
+      ]
+    ],
+    "coverage_probe_28cc6a7a021a1998aff2_s20261023": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_a76a5e0a570398090341_s20261231": [
+      [
+        0,
+        138
+      ]
+    ],
+    "coverage_probe_ecbf05ee441670fe051e_s20261024": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_e6332654df982b9e6bf5_s20261232": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_eeb8ec9978c5cc688e8c_s20261029": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_694db3aab93b33b2cacd_s20261237": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_a1ae0e568517389eeb6d_s20261025": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_73b60590e538329a9c9a_s20261233": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_f60da504d61340c4545b_s20261235": [
+      [
+        0,
+        139
+      ]
+    ],
+    "coverage_probe_2873ce4d24274a51e5ca_s20261025": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_a98870acf539e4e889a0_s20261233": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_1674b0e508dbd3d29853_s20261235": [
+      [
+        0,
+        139
+      ]
+    ],
+    "coverage_probe_00b48f9e0ea2df9f4648_s20261025": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_8214d19330c8496c86f7_s20261026": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_d353ea7b03b0d1cd1783_s20261233": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_55fedc8011a3a3055295_s20261025": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_3fe0de4cc188f6ef6440_s20261026": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_5ddcf8f9c9a092b2dfaf_s20261027": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_58dd32716d38acce1908_s20261028": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_7c1ea5a22ae13f23f418_s20261233": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_5876e42c9ff468845227_s20261234": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_9418ebd1cf53bfaea63d_s20261235": [
+      [
+        0,
+        146
+      ]
+    ],
+    "coverage_probe_bf7ac42f96e774fe62d4_s20261236": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_cdf3aa68f7ef1b9be6ee_s20261035": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_7267c896b1b6c671a3aa_s20261036": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_e607083cb642bbfb563d_s20261037": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_af12b8523dbd4797a781_s20261038": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_7dd48259250b3dc6005c_s20261041": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_c92224640c1b46dbec62_s20261042": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_dc98b047fcf5ac74c900_s20261048": [
+      [
+        0,
+        117
+      ]
+    ],
+    "coverage_probe_c8b103ba4e1b07d7550e_s20261049": [
+      [
+        0,
+        138
+      ]
+    ],
+    "coverage_probe_856a99f47bbf260419fe_s20261050": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_4f74ecd23c2821506dda_s20261051": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_3db2bb9e4ad8168a61af_s20261053": [
+      [
+        0,
+        139
+      ]
+    ],
+    "coverage_probe_c0edff9b3aa37f1f7843_s20261054": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_47fb9135b318ad7776dc_s20261055": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_aa55cc2aa082fd0a9003_s20261061": [
+      [
+        0,
+        117
+      ]
+    ],
+    "coverage_probe_b8a2ffcacf8f153c9763_s20261062": [
+      [
+        0,
+        138
+      ]
+    ],
+    "coverage_probe_a232e4a1b8fba6c46a97_s20261063": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_06bf6220ba86ec86988c_s20261064": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_3ac1d4be9e700079a206_s20261065": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_956c96adc7b4b764a615_s20261066": [
+      [
+        0,
+        139
+      ]
+    ],
+    "coverage_probe_c545ba6a3e3252c747e6_s20261067": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_16d70ea87932baa6a706_s20261068": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_bae19625978e5d92be93_s20261074": [
+      [
+        0,
+        119
+      ]
+    ],
+    "coverage_probe_05ce7ac8a6066087a869_s20261075": [
+      [
+        0,
+        133
+      ]
+    ],
+    "coverage_probe_be2c839512735166f73a_s20261076": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_a4498f15c0e5a7e3bb7c_s20261077": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_cc0c797749e4bd8b737b_s20261080": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_f41d87bc6c38b9a076fa_s20261081": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_46dc3ffb5f8b9a374a7b_s20261087": [
+      [
+        0,
+        125
+      ]
+    ],
+    "coverage_probe_fcb7a25dda32a81ce880_s20261088": [
+      [
+        0,
+        139
+      ]
+    ],
+    "coverage_probe_c580449ee1857a02a147_s20261089": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_bc7c3192291c26461ade_s20261090": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_0bd4f5705cebd248af75_s20261091": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_12b726b473a9b27f79d7_s20261092": [
+      [
+        0,
+        145
+      ]
+    ],
+    "coverage_probe_708d654d7df33d081086_s20261093": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_753214ddfee48dfa1039_s20261113": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_8378571c43ad9bd3e0c8_s20261114": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_8b37e1d520ccf545eb60_s20261115": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_f43a9dff5212bc25c4f2_s20261116": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_0596568279ddc80fd5d7_s20261117": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_23da6ddfaf422d211faa_s20261118": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_d21335a51c48e8cc6d1d_s20261119": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_3d7bdbf9830e10b69562_s20261120": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_4723425619c480232cdd_s20261126": [
+      [
+        0,
+        119
+      ]
+    ],
+    "coverage_probe_4098245a36b58794c153_s20261127": [
+      [
+        0,
+        132
+      ]
+    ],
+    "coverage_probe_97aad13fc6b3a1b4f5a4_s20261128": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_626100c6559278ec84b2_s20261129": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_76c169e0e6dac8447507_s20261131": [
+      [
+        0,
+        139
+      ]
+    ],
+    "coverage_probe_5344e22a3916b416d390_s20261132": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_c20798b9a326e911276e_s20261133": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_7ed8f58f0b68c4442705_s20261139": [
+      [
+        0,
+        125
+      ]
+    ],
+    "coverage_probe_613eeafba49ae7736e0d_s20261140": [
+      [
+        0,
+        138
+      ]
+    ],
+    "coverage_probe_8ba79d1c0b85191dd2e4_s20261141": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_d8cf5c7af1d56db60053_s20261142": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_c71ab4386eb26aca1281_s20261143": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_75218985e191afde9aa1_s20261144": [
+      [
+        0,
+        145
+      ]
+    ],
+    "coverage_probe_e778d2b9565bd52ebb72_s20261145": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_e87f7db40dc463647aaa_s20261146": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_a8d9dfd2ecf7bc027043_s20261152": [
+      [
+        0,
+        119
+      ]
+    ],
+    "coverage_probe_11bdeb3b24932b012a2c_s20261153": [
+      [
+        0,
+        133
+      ]
+    ],
+    "coverage_probe_fba2c92dfc33702fdb18_s20261154": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_aec7813564a54d91842f_s20261155": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_eaa9e145292a2b7dd766_s20261156": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_a27eabd0e37e0ff6faba_s20261157": [
+      [
+        0,
+        139
+      ]
+    ],
+    "coverage_probe_e103d346261b566f8438_s20261159": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_020c8ea447a2d518f0da_s20261165": [
+      [
+        0,
+        125
+      ]
+    ],
+    "coverage_probe_ae835eb5ad48f9ac454f_s20261166": [
+      [
+        0,
+        140
+      ]
+    ],
+    "coverage_probe_5a5438b7b96f596170a3_s20261167": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_9452bd09fd7789b2a224_s20261168": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_e563ecb74bb40d6828ec_s20261169": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_afe4846b98e6090482a0_s20261170": [
+      [
+        0,
+        145
+      ]
+    ],
+    "coverage_probe_93cd0b02a0fbf16432b0_s20261171": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_4fe1091a51b9500483ce_s20261172": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_7145039e291048a1fd77_s20261243": [
+      [
+        0,
+        126
+      ]
+    ],
+    "coverage_probe_96834307262dac5df465_s20261244": [
+      [
+        0,
+        138
+      ]
+    ],
+    "coverage_probe_cb250967d72a7e2afa64_s20261245": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_4cc2c07bdc71ce90e0f6_s20261246": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_03510d4e75ffe50a8fb5_s20261247": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_d190055f3ae10928ba29_s20261248": [
+      [
+        0,
+        146
+      ]
+    ],
+    "coverage_probe_2f55c8fedbf7ba004d92_s20261249": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_21f1e5e0cb147f58d379_s20261250": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_a0fff4d95126b358089d_s20261256": [
+      [
+        0,
+        120
+      ]
+    ],
+    "coverage_probe_358640497ca8dff02cce_s20261257": [
+      [
+        0,
+        132
+      ]
+    ],
+    "coverage_probe_e84fe5c82ea504c3a717_s20261258": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_55bdaa49ee0b8b59b65f_s20261259": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_d2cbc38170c4ac21bb1f_s20261260": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_6b0e87b8a11712c08459_s20261261": [
+      [
+        0,
+        139
+      ]
+    ],
+    "coverage_probe_86edaff45941a6514a6c_s20261262": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_cec52c308ced0f3d0361_s20261263": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_b73d74c0fcffb58e4ebf_s20261269": [
+      [
+        0,
+        120
+      ]
+    ],
+    "coverage_probe_3a5effa32e93c353aa1a_s20261270": [
+      [
+        0,
+        132
+      ]
+    ],
+    "coverage_probe_f958ce7934cf433d40ab_s20261271": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_5b9f190c1977c5de13be_s20261272": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_897c07328aafc91f0ab4_s20261273": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_3807b511e3b2da64666a_s20261274": [
+      [
+        0,
+        139
+      ]
+    ],
+    "coverage_probe_27989688621a4b9029c3_s20261275": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_4c8f0230107b091faf68_s20261276": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_1078357e074ca743a9b3_s20261035": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_6c6a56396ad99fbb220b_s20261036": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_2c99f0855db183259671_s20261037": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_800d0dc889eb42c62f66_s20261038": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_db7f803a20ac1306c693_s20261041": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_9303140b132f54692887_s20261042": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_ca03eaab03b6e2a4e37a_s20261048": [
+      [
+        0,
+        117
+      ]
+    ],
+    "coverage_probe_662b082bbf8fbb9f391c_s20261049": [
+      [
+        0,
+        138
+      ]
+    ],
+    "coverage_probe_a415418e0c9726d93622_s20261050": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_b4a450e091708a74d38e_s20261051": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_c08dbeefd79a9103b682_s20261052": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_12369f056f79e9d23c9c_s20261053": [
+      [
+        0,
+        139
+      ]
+    ],
+    "coverage_probe_0e09e60bed8558209c22_s20261054": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_5376a3af02888e0a211b_s20261055": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_cf0b9d6dd980bbf322b9_s20261061": [
+      [
+        0,
+        117
+      ]
+    ],
+    "coverage_probe_e48421195d63d2180108_s20261062": [
+      [
+        0,
+        138
+      ]
+    ],
+    "coverage_probe_ba300a18a941e1fbc250_s20261063": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_7b60660cb680d24aac89_s20261064": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_65b513269ac0bdc99e28_s20261065": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_f8580ba2b5bcead1a829_s20261066": [
+      [
+        0,
+        139
+      ]
+    ],
+    "coverage_probe_84904d07904a51e5a6bd_s20261067": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_a7cfcaf35178b32d775d_s20261068": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_14476e58c955d6b18801_s20261074": [
+      [
+        0,
+        119
+      ]
+    ],
+    "coverage_probe_e74103518fe7d2cec3b0_s20261075": [
+      [
+        0,
+        133
+      ]
+    ],
+    "coverage_probe_7a2f59b301cd0f9bfb61_s20261076": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_d885894b5a63cae79162_s20261077": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_c78fce8755d49a198e52_s20261079": [
+      [
+        0,
+        139
+      ]
+    ],
+    "coverage_probe_1d16e5f8cc3c439f892e_s20261080": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_fa47791c1f41c5f9e507_s20261081": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_b966cef3cdae6a74609a_s20261087": [
+      [
+        0,
+        119
+      ]
+    ],
+    "coverage_probe_f5068e2f28ee56c086c9_s20261088": [
+      [
+        0,
+        133
+      ]
+    ],
+    "coverage_probe_749dd381eafb555f159e_s20261089": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_4ecfa647b6cb0cb796d5_s20261090": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_bf3ebfa2c90bab2849e2_s20261091": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_36050f881365b61f05ca_s20261093": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_81ee53f6151ecddc2b0e_s20261100": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_a6159707b8d211e58e00_s20261101": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_0a0143dc87367cb4f594_s20261102": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_0ae09f47326e19bcf61f_s20261103": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_ebc99fd3027359cc1d0d_s20261105": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_38125a23d3f9ea5e1fc8_s20261106": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_89cb98c7ada1c9f191f9_s20261107": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_45353d8d2e27aab3bec0_s20261126": [
+      [
+        0,
+        119
+      ]
+    ],
+    "coverage_probe_632e3ca2ed68d6938769_s20261127": [
+      [
+        0,
+        132
+      ]
+    ],
+    "coverage_probe_8d7e1cfd10078c338897_s20261128": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_55953e48cce97f561b84_s20261129": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_d27aa72d2bf9ac1f409e_s20261131": [
+      [
+        0,
+        139
+      ]
+    ],
+    "coverage_probe_25208a837809e85c9719_s20261132": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_1fc1bec9550912c0ef21_s20261133": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_56a531143a1adf41c731_s20261139": [
+      [
+        0,
+        119
+      ]
+    ],
+    "coverage_probe_644f2e6cabb140732653_s20261140": [
+      [
+        0,
+        132
+      ]
+    ],
+    "coverage_probe_3b8b93d86f8ab442be42_s20261141": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_216f6bffcf3d5902bcc5_s20261142": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_1d3aea75509fcf263398_s20261143": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_23312d873d7a72b442e2_s20261144": [
+      [
+        0,
+        139
+      ]
+    ],
+    "coverage_probe_44b54d906fc91a7c852d_s20261145": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_78b37f8caf21030504aa_s20261146": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_c357ac63d27a977fdd12_s20261152": [
+      [
+        0,
+        119
+      ]
+    ],
+    "coverage_probe_3c159337ecefedd1d627_s20261153": [
+      [
+        0,
+        133
+      ]
+    ],
+    "coverage_probe_9c3a5b2f726029bca2f2_s20261154": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_9f3bfc1055e02c334a62_s20261155": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_8da4c40b7cca915e6a35_s20261156": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_512ac899f60699de1107_s20261157": [
+      [
+        0,
+        139
+      ]
+    ],
+    "coverage_probe_3a5cbb202723afce1b11_s20261159": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_9936eddb28852b65155b_s20261165": [
+      [
+        0,
+        119
+      ]
+    ],
+    "coverage_probe_7b34518910d025fc2394_s20261166": [
+      [
+        0,
+        133
+      ]
+    ],
+    "coverage_probe_4ed4ade1e7a8837dd108_s20261167": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_0f2653623a9e87baf771_s20261168": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_f7fe664fa0fbb89792aa_s20261169": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_17a8e00555248d2530d9_s20261170": [
+      [
+        0,
+        139
+      ]
+    ],
+    "coverage_probe_d3a267a4435dd812f31e_s20261171": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_808cd0b63b9257b9dcbf_s20261172": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_6064ef17c19f4d02442a_s20261243": [
+      [
+        0,
+        120
+      ]
+    ],
+    "coverage_probe_8bcdc16cd6edadc06098_s20261244": [
+      [
+        0,
+        131
+      ]
+    ],
+    "coverage_probe_1197f69b97619bf0d1ea_s20261245": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_82db8e1b452eacf22b61_s20261246": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_966d0253ce403a6553ad_s20261247": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_d601ae486f920529cb9b_s20261248": [
+      [
+        0,
+        139
+      ]
+    ],
+    "coverage_probe_764d8abef85582a3088f_s20261249": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_cfc57409e8525b15b029_s20261250": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_2b3b5ef1acd5d61b1f5d_s20261256": [
+      [
+        0,
+        120
+      ]
+    ],
+    "coverage_probe_79765b99e9abdfe5852b_s20261257": [
+      [
+        0,
+        132
+      ]
+    ],
+    "coverage_probe_33f7bf6e892ca7a2e6bf_s20261258": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_fd4d59d6af37f3899910_s20261259": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_b68a57d2504060aa8fbf_s20261260": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_6cfd936b7abc0cc58773_s20261261": [
+      [
+        0,
+        139
+      ]
+    ],
+    "coverage_probe_0bd7024644547704d847_s20261262": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_321137379d45b0ae2a7d_s20261263": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_16e72053409874c75dfc_s20261269": [
+      [
+        0,
+        120
+      ]
+    ],
+    "coverage_probe_b7e87b0302b3e0e77fee_s20261270": [
+      [
+        0,
+        132
+      ]
+    ],
+    "coverage_probe_c8400125bcb51ef8bd28_s20261271": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_514488076b9c20a319e6_s20261272": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_2332af5d7398b8b7b475_s20261273": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_f7741f0c836fd5ffafcc_s20261274": [
+      [
+        0,
+        139
+      ]
+    ],
+    "coverage_probe_d8c29d60ef24c81a1870_s20261275": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_21e9a7e2b125d84ea1d5_s20261276": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_391969e52fe4dff72b1c_s20261035": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_289d95d87b2e370a195d_s20261036": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_05a0d76062488abdf9aa_s20261037": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_cbf912e91097225f9195_s20261038": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_4152dc1fc3bcc372b8fe_s20261039": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_fbce0b48f733837b1e56_s20261040": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_9095b719fd4e9ecf51f1_s20261048": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_a21d12ce299c1fab14e5_s20261049": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_a810c8291b15adae22fd_s20261050": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_95c20dcbf1f3571f9809_s20261051": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_d9bd66909b975a924908_s20261052": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_c74bac367dc0f6c7606c_s20261053": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_533ad9a9d445a1ee44f2_s20261061": [
+      [
+        0,
+        117
+      ]
+    ],
+    "coverage_probe_e0ea22ae32243dfd1b6b_s20261062": [
+      [
+        0,
+        138
+      ]
+    ],
+    "coverage_probe_e0caf7c5254de29a509e_s20261063": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_24b4ec03ef199a6f0224_s20261064": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_63e8c4fdca0daee4254f_s20261065": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_c6859279e748667b417e_s20261066": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_47a742ea170f3e5ba107_s20261074": [
+      [
+        0,
+        119
+      ]
+    ],
+    "coverage_probe_a981e20356ad61687514_s20261075": [
+      [
+        0,
+        133
+      ]
+    ],
+    "coverage_probe_c81d4849188f2e552696_s20261076": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_0c2e2669fdada77707e8_s20261077": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_2c36cacfd0c34a55aee2_s20261078": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_e080adbc0239f5068aae_s20261079": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_675fbfe84113d0f4b238_s20261087": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_9bf0846bbc436618329d_s20261088": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_ee13348b442782f47d99_s20261089": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_40f45053a68da5a8c387_s20261090": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_4df331089638f71d0370_s20261091": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_96e47f1b25ecb25da29b_s20261092": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_25b69a0d33a55b2f5a65_s20261126": [
+      [
+        0,
+        119
+      ]
+    ],
+    "coverage_probe_3862b9ce2fd9a1f0af81_s20261127": [
+      [
+        0,
+        132
+      ]
+    ],
+    "coverage_probe_f705f254ce8a396dfe01_s20261128": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_c4a59f9301a77a0b3c96_s20261129": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_7697db20fb033d20e8ae_s20261131": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_f49404e086217eb83b09_s20261139": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_aa8455fe6fa4d339980c_s20261140": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_21cdbaabf6135951c64a_s20261141": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_9c4e3f31a15c8103544e_s20261142": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_80e5b230ed081abb1d3a_s20261143": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_6b4e5b631e283bcc1d73_s20261144": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_26a14c3ab4cab5eaea8b_s20261152": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_3fd0743c147f9674acc3_s20261153": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_c88371a53afd4f70cf4a_s20261154": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_e33e707a9db0b4653571_s20261155": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_da3d1374c419e63d03ad_s20261156": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_3dc2ece3b118bc052ce3_s20261165": [
+      [
+        0,
+        119
+      ]
+    ],
+    "coverage_probe_5e9f87bd2ef1cbd1caf6_s20261166": [
+      [
+        0,
+        133
+      ]
+    ],
+    "coverage_probe_39cdd19bbbc938236a4d_s20261167": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_50ca632ee6760ecdaf69_s20261168": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_bc9e6ff0feeabe547627_s20261169": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_868de3b9bcc17c39100d_s20261170": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_d8ef9223906170b554e0_s20261243": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_b962fbb6f22469ada594_s20261244": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_c732f8654b3fc163c7d4_s20261245": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_b2578c2a9e3e3a3441eb_s20261246": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_679278ff8ae9af401e83_s20261247": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_5df744a8d9d11ea2266c_s20261248": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_dabacaef14eefdec14a1_s20261256": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_e3c95946b756191e7efc_s20261257": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_464af2b6637e59c5b4eb_s20261258": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_cfa7686f7d54297f6297_s20261259": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_3eaba8e7888e9d50418c_s20261261": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_b701daa2ad70bc0fb57a_s20261269": [
+      [
+        0,
+        120
+      ]
+    ],
+    "coverage_probe_a321a3fb6b82ce5fc3e8_s20261270": [
+      [
+        0,
+        132
+      ]
+    ],
+    "coverage_probe_fe7c111d2b98facd17dc_s20261271": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_440e5b9d54c899fca84e_s20261272": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_fa5a9da6c176682b8660_s20261273": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_32058e072f833ebbc821_s20261035": [
+      [
+        0,
+        117
+      ]
+    ],
+    "coverage_probe_124481d54345fa9e1168_s20261036": [
+      [
+        0,
+        138
+      ]
+    ],
+    "coverage_probe_3ed421a0737af67941b6_s20261037": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_17e1df040eb8eae0c12e_s20261038": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_3a0c5ae60dd6909b44fa_s20261039": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_9e56e35f48ecb4dd1971_s20261040": [
+      [
+        0,
+        139
+      ]
+    ],
+    "coverage_probe_9250752d98bdfe173e01_s20261041": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_8c51c24f677a81801bb8_s20261042": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_ed785fba5fc348420e51_s20261048": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_77584e57555ef2485a0e_s20261049": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_31e50cc5f9d1f9387d47_s20261050": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_a6d5e9c3f0694ca0b9c7_s20261051": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_4a0566359e2bdaebdb52_s20261052": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_5829bde1091e1ee69312_s20261053": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_5561761eec12830c83a4_s20261054": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_d5bb1c50a7a61e254872_s20261055": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_88404287704dce6da8ae_s20261061": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_c2da17f26e14b622b065_s20261062": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_651b63930aab173ab590_s20261063": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_afd006fe202a4ca24c62_s20261064": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_e0d8d45330345d246d0e_s20261065": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_c1b0440c4f7a58f6363b_s20261066": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_a4758371b5584bb3fc54_s20261067": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_0bf832082eb8b6038020_s20261068": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_9276705ed670c40584c5_s20261074": [
+      [
+        0,
+        125
+      ]
+    ],
+    "coverage_probe_b5c7ddd64df60e493b1f_s20261075": [
+      [
+        0,
+        139
+      ]
+    ],
+    "coverage_probe_06f7ac92d6c3dc86f001_s20261076": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_f1e9228a9955497e52e3_s20261077": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_e775bb1811674eb20ec1_s20261078": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_8129eaed82d6f6f52488_s20261079": [
+      [
+        0,
+        145
+      ]
+    ],
+    "coverage_probe_fd49b89c0b694eec77ee_s20261080": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_6356a6c046fa515b25f6_s20261081": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_dbe7eae3d1a39415d044_s20261087": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_bdfc6c9b69b47f5639e0_s20261088": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_7b3285606455499789bd_s20261089": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_821074d259cd7e4d5950_s20261090": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_83ac038277c06254a483_s20261091": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_a6d714c716c358baae0b_s20261092": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_c59d53600896d1b463b8_s20261093": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_43c5db61523cbb6e3049_s20261094": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_f808062ae2c5e504719f_s20261113": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_43d5d023ed5956fb06d4_s20261114": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_bcd9cfbed594549e7566_s20261115": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_bcedb6f332b1c05cbbf1_s20261116": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_1ca92b36fcffe728e699_s20261117": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_3283b75aa66a7ab063da_s20261118": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_8ba1e1c66a9bac202229_s20261119": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_cffaeef2d468ecfdc5b6_s20261120": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_e14f36f80b8e1790d79c_s20261126": [
+      [
+        0,
+        125
+      ]
+    ],
+    "coverage_probe_9193dcd3f8e7c091c26f_s20261127": [
+      [
+        0,
+        138
+      ]
+    ],
+    "coverage_probe_7550299346f9e58bfcc5_s20261128": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_26e3ecacf69aa9fe18f2_s20261129": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_c6e2aaf9e4b422ff624f_s20261130": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_064ba31a5f26faa0cd99_s20261131": [
+      [
+        0,
+        145
+      ]
+    ],
+    "coverage_probe_f7de9d6959bf2179e9d5_s20261132": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_383a7a7135f4a9f47660_s20261133": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_0533d498266611082b3a_s20261139": [
+      [
+        0,
+        125
+      ]
+    ],
+    "coverage_probe_b8ff09ea7b9613f998d2_s20261140": [
+      [
+        0,
+        140
+      ]
+    ],
+    "coverage_probe_d8612d64454f7d0aadf8_s20261141": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_fb90b89ce8e1c28c044c_s20261142": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_88367e95835a8b3bd9e5_s20261143": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_53aed60b154228f7c50c_s20261144": [
+      [
+        0,
+        145
+      ]
+    ],
+    "coverage_probe_59df1e1dd47b49515404_s20261145": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_6554b14b5abb816c5ea5_s20261146": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_16a7aaf5af7feb7d1171_s20261152": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_d702b9bcb4c8ec8d57eb_s20261153": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_016254dce00187c42f32_s20261154": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_b7466d9f4331154e1c2c_s20261155": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_a0eab53d4b080c17a124_s20261156": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_0a3551a2010f5798097d_s20261157": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_92e047e60d31ce713dc8_s20261158": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_3d1168a0ade4f65e615b_s20261159": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_53fffe6bb7ee4761abc6_s20261165": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_c5dc5d611570f2d8a8da_s20261166": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_e79539209d368eb01091_s20261167": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_a4917b18060945d23a0b_s20261168": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_5b273db21b7746239963_s20261169": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_9fa7a89af7cbcd528355_s20261170": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_783666618e161d0f51d9_s20261171": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_aec388d25a177b64299b_s20261172": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_335aff5aa8c8df6eea63_s20261243": [
+      [
+        0,
+        120
+      ]
+    ],
+    "coverage_probe_237f65401ff870305ced_s20261244": [
+      [
+        0,
+        132
+      ]
+    ],
+    "coverage_probe_e43d23e6e912e1eb0057_s20261245": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_4c29d01de1f3f838596e_s20261246": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_0c5c6874f34c9bddd9fb_s20261247": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_7dd2d0fc55655988bc6e_s20261248": [
+      [
+        0,
+        139
+      ]
+    ],
+    "coverage_probe_04dd55b6c36b9ebbb56c_s20261249": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_1038a2250041cc070076_s20261250": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_d4ba486186fc1847efa0_s20261256": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_13282ce9a25db215aec2_s20261257": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_e2c3b108b4f62a1713aa_s20261258": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_8b85a858747a9dbc379b_s20261259": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_a836dfbeca17f961b69f_s20261260": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_4a7015a43a26d4e838ff_s20261261": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_13bcec69ed6d7a8c41aa_s20261262": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_de94a175bcf01f9fa874_s20261263": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_b719e8a3c50963ea714a_s20261269": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_79764bd2258a62ff88be_s20261270": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_671cf89c3716985e7ac1_s20261271": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_1f365fa30457bb9a55c0_s20261272": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_ba5f453320f5a0207c0a_s20261273": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_6bbea7635316f73b3e2d_s20261274": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_d4b3cee26eba71ef4735_s20261275": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_3139e002fe026bc9eefe_s20261276": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_5c034ee9e24d553ddafe_s20361022": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_dec480d3e8c0c7cda30d_s20361023": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_24e57da9b9806d117f5d_s20361024": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_d89e544bbaa4ee267bfb_s20361035": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_7fdc5bb75bb0b4f16978_s20361036": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_1a10d3bcab95cff528a7_s20361037": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_ab389482a33c74a356ce_s20361048": [
+      [
+        0,
+        159
+      ]
+    ],
+    "coverage_probe_03e7efafc9752a9aa786_s20361049": [
+      [
+        0,
+        204
+      ]
+    ],
+    "coverage_probe_87b91c681160924f1931_s20361050": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_082858633a3dcf376541_s20361061": [
+      [
+        0,
+        153
+      ]
+    ],
+    "coverage_probe_49a16f91505ea6363b4d_s20361062": [
+      [
+        0,
+        204
+      ]
+    ],
+    "coverage_probe_3403ae0575762601a9e8_s20361063": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_59d1777789cb66784843_s20361074": [
+      [
+        0,
+        157
+      ]
+    ],
+    "coverage_probe_6ad7474b57c27efbd108_s20361075": [
+      [
+        0,
+        190
+      ]
+    ],
+    "coverage_probe_aa2928dabf62e9118942_s20361087": [
+      [
+        0,
+        157
+      ]
+    ],
+    "coverage_probe_d75f9ce61c4ebdccd789_s20361088": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_c344dc9484785f361313_s20361022": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_f760b607c5c5dc795958_s20361023": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_8a9e8f167a728061423b_s20361024": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_69226ceb755cf336b0ea_s20361035": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_930905af79175e8a731d_s20361036": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_a7d3fadd296c7889c680_s20361037": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_d89c0e33591e9e71ae49_s20361048": [
+      [
+        0,
+        153
+      ]
+    ],
+    "coverage_probe_4027e2ad385e5127748c_s20361049": [
+      [
+        0,
+        204
+      ]
+    ],
+    "coverage_probe_3109fbfdccac820caccc_s20361061": [
+      [
+        0,
+        153
+      ]
+    ],
+    "coverage_probe_f4be15b58a2e7bfa92f8_s20361062": [
+      [
+        0,
+        204
+      ]
+    ],
+    "coverage_probe_1a7ec29f495f7da8507c_s20361063": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_a6ec94ebeacd52f8e178_s20361074": [
+      [
+        0,
+        157
+      ]
+    ],
+    "coverage_probe_88c656bcc547696470f2_s20361087": [
+      [
+        0,
+        157
+      ]
+    ],
+    "coverage_probe_f14a26cbbb3bda339ede_s20361088": [
+      [
+        0,
+        190
+      ]
+    ],
+    "coverage_probe_8b37bd5fcfae825d95fc_s20361089": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_5c8def4166850badcd37_s20361022": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_8fcbbb9300245cb4a2e3_s20361023": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_0be9ff4bc4424dfaefdf_s20361035": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_ef6d587971d8dedce4ad_s20361048": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_e313d30b83c8e5150187_s20361061": [
+      [
+        0,
+        159
+      ]
+    ],
+    "coverage_probe_dc374da4d3ef2708aca4_s20361074": [
+      [
+        0,
+        157
+      ]
+    ],
+    "coverage_probe_7b2bd24f3235ee8fcc06_s20361087": [
+      [
+        0,
+        61
+      ]
+    ],
+    "coverage_probe_db51041ff935f73ba516_s20361088": [
+      [
+        0,
+        61
+      ]
+    ]
+  },
+  "cross_split_window_hashes": 4104,
+  "excluded_intervals_count": 47263,
+  "approximate_duplicate_limit": "No exhaustive approximate/time-warp duplicate proof; scenario, repeat, physical exact windows checked."
+}

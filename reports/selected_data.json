@@ -1,0 +1,36 @@
+{
+  "counts": {
+    "train": {
+      "episodes": 631,
+      "segments": 634,
+      "transitions": 579238,
+      "groups": 243,
+      "short_segments": 2,
+      "native_windows_stride5": 110254,
+      "eval25_stride1": 551428,
+      "eval50_stride1": 535635
+    },
+    "validation": {
+      "episodes": 300,
+      "segments": 303,
+      "transitions": 265033,
+      "groups": 198,
+      "short_segments": 3,
+      "native_windows_stride5": 50351,
+      "eval25_stride1": 251830,
+      "eval50_stride1": 244330
+    },
+    "test": {
+      "episodes": 299,
+      "segments": 302,
+      "transitions": 263754,
+      "groups": 197,
+      "short_segments": 3,
+      "native_windows_stride5": 50103,
+      "eval25_stride1": 250595,
+      "eval50_stride1": 243120
+    }
+  },
+  "cross_split_full_window_duplicates_float32": 0,
+  "selection_sha256": "575af440e94a902a658721476be1ca0a95f524991acb516a46aa364ee496b0ab"
+}

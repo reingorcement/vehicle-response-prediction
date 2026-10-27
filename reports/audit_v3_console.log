@@ -1,0 +1,26 @@
+Verifying receipts and all arrays for 1238 episodes
+Overlaps 234 same scenarios 0 duplicates 8
+Traceback (most recent call last):
+  File "/mnt/sdb2/Workspace/zhangyu/03_vehicle_prediction/scripts/audit.py", line 49, in <module>
+    print(json.dumps(summary,indent=2),flush=True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zhangyu/.conda/envs/wm-control/lib/python3.11/json/__init__.py", line 238, in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+  File "/home/zhangyu/.conda/envs/wm-control/lib/python3.11/json/encoder.py", line 202, in encode
+    chunks = list(chunks)
+             ^^^^^^^^^^^^
+  File "/home/zhangyu/.conda/envs/wm-control/lib/python3.11/json/encoder.py", line 432, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "/home/zhangyu/.conda/envs/wm-control/lib/python3.11/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/home/zhangyu/.conda/envs/wm-control/lib/python3.11/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/home/zhangyu/.conda/envs/wm-control/lib/python3.11/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/home/zhangyu/.conda/envs/wm-control/lib/python3.11/json/encoder.py", line 439, in _iterencode
+    o = _default(o)
+        ^^^^^^^^^^^
+  File "/home/zhangyu/.conda/envs/wm-control/lib/python3.11/json/encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type int64 is not JSON serializable

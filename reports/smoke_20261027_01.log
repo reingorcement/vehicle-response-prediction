@@ -1,0 +1,46 @@
+Loading verified manifest
+Number of samples to train on = 440
+Traceback (most recent call last):
+  File "/mnt/sdb2/Workspace/zhangyu/03_vehicle_prediction/scripts/train.py", line 67, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/mnt/sdb2/Workspace/zhangyu/03_vehicle_prediction/scripts/train.py", line 61, in main
+    result=fitting.fit(model,train,val,n_its=nits,T=26,batch_size=batch,stride=stride,val_freq=freq,optimizer=optimizer,device=args.device,val_fun=validation)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/sdb2/Workspace/zhangyu/03_vehicle_prediction/vendor/deepSI/deepSI/fitting.py", line 114, in fit
+    with torch.no_grad(): NRMS_val.append((val_fun(model, *arrays_val)).cpu().numpy()**0.5)
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/sdb2/Workspace/zhangyu/03_vehicle_prediction/scripts/train.py", line 47, in validation
+    up,yp,uf,yf=[a[i:i+512] for a in arrays];pred=m(up,yp,uf)
+                                                  ^^^^^^^^^^^
+  File "/home/zhangyu/.conda/envs/wm-control/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zhangyu/.conda/envs/wm-control/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/sdb2/Workspace/zhangyu/03_vehicle_prediction/vendor/deepSI/deepSI/models.py", line 144, in forward
+    x = self.encoder(upast, ypast)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zhangyu/.conda/envs/wm-control/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zhangyu/.conda/envs/wm-control/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/sdb2/Workspace/zhangyu/03_vehicle_prediction/vendor/deepSI/deepSI/normalization.py", line 37, in forward
+    return self.fun((upast-self.umean)/self.ustd, (ypast-self.ymean)/self.ystd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zhangyu/.conda/envs/wm-control/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zhangyu/.conda/envs/wm-control/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/sdb2/Workspace/zhangyu/03_vehicle_prediction/vendor/deepSI/deepSI/networks.py", line 59, in forward
+    net_in = torch.cat([a.view(a.shape[0], -1) for a in ars],dim=1) #flattens everything
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/sdb2/Workspace/zhangyu/03_vehicle_prediction/vendor/deepSI/deepSI/networks.py", line 59, in <listcomp>
+    net_in = torch.cat([a.view(a.shape[0], -1) for a in ars],dim=1) #flattens everything
+                        ^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: view size is not compatible with input tensor's size and stride (at least one dimension spans across two contiguous subspaces). Use .reshape(...) instead.
