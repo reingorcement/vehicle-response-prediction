@@ -5,3 +5,8 @@ runs/
 exports/
 /reproduction/
 *.pyc
+.env
+.env.*
+/data/
+/dataset/
+/carsim_data/
