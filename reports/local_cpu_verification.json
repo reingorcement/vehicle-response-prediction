@@ -1,0 +1,38 @@
+{
+  "device": "cpu",
+  "max_abs_golden_difference": 7.62939453125e-06,
+  "rtol": 0.0002,
+  "atol": 2e-05,
+  "latency": {
+    "encode": {
+      "p50_ms": 0.1008,
+      "p95_ms": 0.18091500000000013,
+      "p99_ms": 0.24990599999999963
+    },
+    "step": {
+      "p50_ms": 0.1283,
+      "p95_ms": 0.21235500000000004,
+      "p99_ms": 0.26905199999999996
+    },
+    "rollout25": {
+      "p50_ms": 1.08475,
+      "p95_ms": 1.5759450000000002,
+      "p99_ms": 2.5318409999999916
+    },
+    "predict25": {
+      "p50_ms": 1.22215,
+      "p95_ms": 1.6071900000000003,
+      "p99_ms": 1.739722
+    }
+  },
+  "torch": "2.10.0+cu128",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "cpu": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+  "threads": 1,
+  "batch": 1,
+  "dtype": "float32",
+  "samples": 300,
+  "warmup": 30,
+  "package_source": "E:\\zhuomian\\01_\u5b9e\u4e60\u9879\u76ee\\03_wmpre-control\\vehicle-response-prediction\\exports\\subnet_v51_20261027_seed42_release",
+  "passed": true
+}

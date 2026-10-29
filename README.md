@@ -1,6 +1,23 @@
 # 03_vehicle_prediction — v5.1
 
-独立车辆响应预测工程，固定 deepSI commit `3851ebda19144c658e0efc9beed25d3c916ed8d5` 的原生离散 MLP-SUBNET。10 状态、5 最终动作、20 ms、20 步历史、16 维隐状态、26 标签（当前＋25 步未来）、feedthrough=False。不运行 CarSim，不实现或训练强化学习控制器。
+## Python + CarSim 操纵稳定性控制（服务器训练）
+
+新入口为 `stability_control`：驾驶员给定期望转向和车速，独立纵向 PI 产生基准转矩，SAC 学习零和四轮转矩修正与附加转向。当前车辆反馈与未来 0.1/0.3/0.5 秒 beta/横摆响应共同进入策略，预测器冻结，实际方向盘限制 ±81°。原始 CarSim 输入输出持续记录。本流程不使用 MATLAB/Simulink。
+
+**正式训练在 Windows 服务器执行。** 本次本机只完成代码审查、离线测试和无参数更新的 CarSim 短程验证；未训练新策略。完整环境、配置、训练/续训/评估命令见 [服务器交付说明](docs/STABILITY_SERVER.md)，验证见 [本次审查与基线记录](reports/stability_validation_20261030.json)。
+
+```powershell
+conda env create -f environment.yml
+conda activate vehicle-response-rl
+python scripts/prepare_pretrained.py
+python scripts/check_stability.py --config configs/stability_server.yaml
+```
+
+设置 YAML 中服务器的 CarSim 数据库路径后再做原生检查。`train_stability.py` 默认也是检查；只有显式 `--mode train` 才会更新 SAC。反馈 SAC 和预测 SAC 使用独立配置、独立训练，不能复用旧圆轨迹策略。所需 `rl_yuran` 源码和冻结预测器压缩包已随仓库提供，不依赖本机 E 盘目录。
+
+历史圆轨迹原型保留在 `control_integration` / `train_joint.py`，说明见 [旧集成记录](docs/RL_YURAN_JOINT_TRAINING.md)。它曾完成 1000 回合但未实现稳定跟踪，见 [历史结果](reports/sac_results_20261030/results.json)。该原型的目标与本次操稳任务不同，新入口拒绝载入其 checkpoint。
+
+以下是独立预测器工程的说明：deepSI 原生 MLP-SUBNET，10 状态、5 最终输入、20 ms、20 步历史，冻结包无需原训练数据即可推理。
 
 ## 拉取到本地使用
 
@@ -21,6 +38,8 @@ python scripts/offline_example.py exports/subnet_v51_20261027_seed42_release
 `artifacts/` 中的 ZIP 和校验文件会随普通 `git clone` 下载，无需 Git LFS；解压脚本校验内容且不会覆盖不同版本。权重维持原 best，续训未改善验证指标。预测器输出 `[B,25,10]` SI 状态和可选六维 beta/AVz 特征；不能将新特征直接拼到旧 actor 输入而仍假定旧策略权重兼容。
 
 ## 服务器工程与监督训练记录
+
+以下保留上游服务器的历史记录与 `.venv/bin/python` 命令。本机 CarSim/SAC 工程统一使用上方的 `vehicle-response-rl` conda 环境。
 
 数据根目录：`/mnt/sdb2/Workspace/zhangyu/dataset/carsim_data`。唯一候选来源为 `manifests/prediction_stage1_joint.jsonl`；不递归混入诊断、归档或历史 RL 数据。原始数据和旧工程只读。所有实验使用唯一 run id，目录存在即失败。
 

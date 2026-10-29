@@ -1,0 +1,13 @@
+# Python 3.11; install the appropriate PyTorch 2.10 wheel for your CPU/CUDA first.
+# Uses the existing rl_yuran network modules directly; does not use its legacy CLI.
+torch==2.10.0
+numpy==2.4.6
+scipy==1.17.1
+matplotlib==3.11.2
+nonlinear-benchmarks==0.1.2
+cloudpickle==3.1.2
+tqdm==4.70.1
+PyYAML>=6.0,<7
+pandas>=2.2,<4
+rich>=13,<16
+pytest==9.1.1

@@ -1,0 +1,115 @@
+--- a/pycarsimlib/core.py
++++ b/pycarsimlib/core.py
+@@ -6,6 +6,7 @@
+ import platform
+ import shutil
+ import re
++import math
+ from pycarsimlib.api import vs_solver
+ from datetime import timedelta
+ from ctypes import cdll
+@@ -74,6 +75,8 @@
+ 
+     def _is_system_available(self):
+         """ check if the carsim library is available in the system. """
++        if not self.path_to_vs_dll or not os.path.isfile(self.path_to_vs_dll):
++            raise FileNotFoundError(f"CarSim solver library not found: {self.path_to_vs_dll}")
+         # dealing with different os
+         current_os = platform.system()
+         if self.path_to_vs_dll is not None \
+@@ -225,24 +228,27 @@
+ 
+     def step(self, action, delta_time):
+         """ step run of carsim for delta_time with given action """
+-        _loop_num = delta_time // timedelta(seconds=self.t_step)
++        if not self.t_step or not math.isfinite(self.t_step) or self.t_step <= 0:
++            raise ValueError(f"Invalid CarSim solver step: {self.t_step}")
++        steps = delta_time.total_seconds() / self.t_step
++        _loop_num = round(steps)
++        if _loop_num < 1 or not math.isclose(steps, _loop_num, rel_tol=0, abs_tol=1e-7):
++            raise ValueError("delta_time must be a positive integer multiple of the solver step")
++        # Validate before changing simulation time, and retain the exact applied command.
++        import_array = [float(action[key]) for key in self.import_label_array]
++        if not all(math.isfinite(value) for value in import_array):
++            raise ValueError("CarSim command contains NaN/Inf")
++        status = 0
+ 
+         for _ in range(_loop_num):
+ 
+             # Run the integration loop
+             self.t_current += self.t_step  # increment the time
+ 
+-            # reshape dict to list
+-            import_array = []
+-            for key in self.import_label_array:
+-                if key in action:
+-                    import_array.append(action[key])
+-                else:
+-                    logger.error("Invalid format of carsim action.")
+-                    raise AttributeError
+-
+             # call vs_api function
+             status, self.export_array = self.solver_api.integrate_io(self.t_current, import_array, self.export_array)
++            if status:
++                break  # Never call the solver again after it reports completion/failure.
+ 
+         return dict(zip(self.export_label_array, self.export_array)), status, self.t_current
+ 
+--- a/pycarsimlib/api/vs_solver.py
++++ b/pycarsimlib/api/vs_solver.py
+@@ -73,10 +73,11 @@
+             libfiletype = 'DLLFILE'
+ 
+         for line in sim_file:
++            line = line.strip()
+             if line.lstrip().startswith('PROGDIR'):
+                 prog_dir = self.get_parameter_value(line)
+                 if prog_dir == '.':
+-                  prog_dir = os.getcwd()
++                  prog_dir = os.path.dirname(os.path.abspath(path_to_sim_file))
+             elif line.lstrip().startswith(libfiletype):
+                 dll_path = self.get_parameter_value(line)
+             elif line.lstrip().startswith('VEHICLE_CODE'):
+@@ -87,6 +88,19 @@
+                 product_ver = self.get_parameter_value(line)
+ 
+         sim_file.close()
++
++        # An explicit DLL/SO declaration is sufficient even without VEHICLE_CODE.
++        if dll_path is not None:
++            dll_path = dll_path.strip('"')
++            if not os.path.isabs(dll_path):
++                dll_path = os.path.join(os.path.dirname(os.path.abspath(path_to_sim_file)), dll_path)
++            return os.path.normpath(dll_path)
++        if prog_dir is None:
++            raise ValueError(f"simfile needs DLLFILE/SOFILE or PROGDIR: {path_to_sim_file}")
++        prog_dir = prog_dir.strip('"')
++        if not os.path.isabs(prog_dir):
++            prog_dir = os.path.join(os.path.dirname(os.path.abspath(path_to_sim_file)), prog_dir)
++        veh_code = veh_code or "carsim"
+ 
+         if "tire" in veh_code:
+             if platform == 'linux':
+--- a/pycarsimlib/envs/circular_test0.py
++++ b/pycarsimlib/envs/circular_test0.py
+@@ -21,9 +21,9 @@
+     REF_PATH_PARAMS_FILE = r"E:\Carsim2022\pycarsimlib-master\pycarsimlib\configs\scenario_datas\Circular_v0.csv"
+     env_name = "CircularEnv"
+ 
+-    def __init__(self, set_obs_noise=False):
++    def __init__(self, set_obs_noise=False, carsim_manager=None):
+         # 初始化carsim管理器
+-        self.carsim_manager = CarsimManager(
++        self.carsim_manager = carsim_manager if carsim_manager is not None else CarsimManager(
+             carsim_db_dir=self.CARSIM_DB_DIR,
+             vehicle_type=self.VEHICLE_TYPE,
+         )
+@@ -394,7 +394,7 @@
+             "preview_X_error": match_preview_point.x - car_x,
+             "preview_Y_error": match_preview_point.y - car_y,
+             "preview_V_error": match_preview_point.ref_speed - car_speed,
+-            "preview_Yaw_error": normalize_yaw(projection_point.heading - car_yaw),
++            "preview_Yaw_error": normalize_yaw(match_preview_point.heading - car_yaw),
+         }
+ 
+         return preview_error

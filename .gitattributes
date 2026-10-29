@@ -1,0 +1,9 @@
+# Checkpoint/source identities must survive Windows Git checkout.
+* text=auto eol=lf
+# Preserve byte-for-byte provenance hashes of bundled upstream sources/backups.
+/vendor/rl_yuran_runtime/** -text
+/local_patches/original/** -text
+*.zip binary
+*.png binary
+*.jpg binary
+*.pdf binary

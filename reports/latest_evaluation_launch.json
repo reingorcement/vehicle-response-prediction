@@ -1,0 +1,17 @@
+{
+  "evaluation_directory": "E:\\zhuomian\\01_实习项目\\03_wmpre-control\\vehicle-response-prediction\\runs\\carsim_sac_eval_20261030_010622",
+  "training_run": "E:\\zhuomian\\01_实习项目\\03_wmpre-control\\vehicle-response-prediction\\runs\\carsim_sac_frozen_81deg_20261029_213724_resume01",
+  "parent_training_run": "E:\\zhuomian\\01_实习项目\\03_wmpre-control\\vehicle-response-prediction\\runs\\carsim_sac_frozen_81deg_20261029_213724",
+  "checkpoint": "E:\\zhuomian\\01_实习项目\\03_wmpre-control\\vehicle-response-prediction\\runs\\carsim_sac_frozen_81deg_20261029_213724_resume01\\last.pt",
+  "checkpoint_sha256_before": "29814d62036ef6d6cf74de6d3f52de871da6b2d969ca6faa056c22f501676335",
+  "episodes": 20,
+  "seed": 20261030,
+  "mode": "deterministic_policy_no_parameter_updates",
+  "started_at": "2026-10-30T01:06:22.6376183+08:00",
+  "stdout": "E:\\zhuomian\\01_实习项目\\03_wmpre-control\\vehicle-response-prediction\\runs\\_launch\\carsim_sac_eval_20261030_010622\\stdout.log",
+  "stderr": "E:\\zhuomian\\01_实习项目\\03_wmpre-control\\vehicle-response-prediction\\runs\\_launch\\carsim_sac_eval_20261030_010622\\stderr.log",
+  "status": "completed",
+  "sac_updates_during_evaluation": 0,
+  "checkpoint_sha256_after": "29814d62036ef6d6cf74de6d3f52de871da6b2d969ca6faa056c22f501676335",
+  "results_report": "E:\\zhuomian\\01_实习项目\\03_wmpre-control\\vehicle-response-prediction\\reports\\sac_results_20261030\\results.json"
+}

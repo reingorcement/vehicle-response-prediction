@@ -1,0 +1,182 @@
+{
+  "date": "2026-10-29",
+  "upstream_commit": "9ee2e2bb1bba5f836ee646f3721f702ffd261659",
+  "branch": "local/rl-yuran-integration",
+  "implementation": "frozen SUBNET + prediction-augmented SAC; separate supervised episode fine-tuning",
+  "rl_root": "E:\\zhuomian\\01_实习项目\\03_wmpre-control\\rl_yuran",
+  "state_dim": 30,
+  "action_dim": 5,
+  "tests": {
+    "passed": 15,
+    "failed": 0,
+    "report": "reports/local_integration_tests.xml"
+  },
+  "cpu_predictor": {
+    "device": "cpu",
+    "max_abs_golden_difference": 7.62939453125e-06,
+    "rtol": 0.0002,
+    "atol": 2e-05,
+    "latency": {
+      "encode": {
+        "p50_ms": 0.1008,
+        "p95_ms": 0.18091500000000013,
+        "p99_ms": 0.24990599999999963
+      },
+      "step": {
+        "p50_ms": 0.1283,
+        "p95_ms": 0.21235500000000004,
+        "p99_ms": 0.26905199999999996
+      },
+      "rollout25": {
+        "p50_ms": 1.08475,
+        "p95_ms": 1.5759450000000002,
+        "p99_ms": 2.5318409999999916
+      },
+      "predict25": {
+        "p50_ms": 1.22215,
+        "p95_ms": 1.6071900000000003,
+        "p99_ms": 1.739722
+      }
+    },
+    "torch": "2.10.0+cu128",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "cpu": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+    "threads": 1,
+    "batch": 1,
+    "dtype": "float32",
+    "samples": 300,
+    "warmup": 30,
+    "package_source": "E:\\zhuomian\\01_实习项目\\03_wmpre-control\\vehicle-response-prediction\\exports\\subnet_v51_20261027_seed42_release",
+    "passed": true
+  },
+  "cuda_predictor": {
+    "device": "cuda:0",
+    "max_abs_golden_difference": 7.62939453125e-06,
+    "rtol": 0.0002,
+    "atol": 2e-05,
+    "latency": {
+      "encode": {
+        "p50_ms": 0.48945000000000005,
+        "p95_ms": 0.847615,
+        "p99_ms": 1.1604179999999988
+      },
+      "step": {
+        "p50_ms": 0.66435,
+        "p95_ms": 0.9157150000000001,
+        "p99_ms": 1.0609059999999992
+      },
+      "rollout25": {
+        "p50_ms": 5.0957,
+        "p95_ms": 6.395280000000001,
+        "p99_ms": 7.843826
+      },
+      "predict25": {
+        "p50_ms": 5.197850000000001,
+        "p95_ms": 6.56861,
+        "p99_ms": 7.9648689999999975
+      }
+    },
+    "torch": "2.10.0+cu128",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "cpu": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+    "threads": 1,
+    "batch": 1,
+    "dtype": "float32",
+    "samples": 300,
+    "warmup": 30,
+    "package_source": "E:\\zhuomian\\01_实习项目\\03_wmpre-control\\vehicle-response-prediction\\exports\\subnet_v51_20261027_seed42_release",
+    "passed": true,
+    "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU"
+  },
+  "cpu_smoke": {
+    "status": "completed",
+    "backend": "synthetic_smoke",
+    "episodes": 2,
+    "total_steps": 160,
+    "sac_updates": 129,
+    "predictor_unchanged": true,
+    "evaluation": false,
+    "physical_validation": false
+  },
+  "cuda_smoke": {
+    "status": "completed",
+    "backend": "synthetic_smoke",
+    "episodes": 2,
+    "total_steps": 160,
+    "sac_updates": 129,
+    "predictor_unchanged": true,
+    "evaluation": false,
+    "carsim_executed": false
+  },
+  "resume_smoke": {
+    "status": "completed",
+    "backend": "synthetic_smoke",
+    "episodes": 2,
+    "total_steps": 320,
+    "sac_updates": 289,
+    "predictor_unchanged": true,
+    "evaluation": false,
+    "physical_validation": false
+  },
+  "evaluation_smoke": {
+    "status": "completed",
+    "backend": "synthetic_smoke",
+    "episodes": 2,
+    "total_steps": 320,
+    "sac_updates": 129,
+    "predictor_unchanged": true,
+    "evaluation": true,
+    "carsim_executed": false
+  },
+  "finetune_export": {
+    "device": "cpu",
+    "max_abs_golden_difference": 0.0,
+    "rtol": 0.0002,
+    "atol": 2e-05,
+    "latency": {
+      "encode": {
+        "p50_ms": 0.1028,
+        "p95_ms": 0.13449500000000006,
+        "p99_ms": 0.20963299999999999
+      },
+      "step": {
+        "p50_ms": 0.13175,
+        "p95_ms": 0.19673500000000008,
+        "p99_ms": 0.25224699999999983
+      },
+      "rollout25": {
+        "p50_ms": 1.08955,
+        "p95_ms": 1.490815,
+        "p99_ms": 1.8395039999999994
+      },
+      "predict25": {
+        "p50_ms": 1.1830500000000002,
+        "p95_ms": 1.905565,
+        "p99_ms": 1.9913709999999998
+      }
+    },
+    "torch": "2.10.0+cu128",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "cpu": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+    "threads": 1,
+    "batch": 1,
+    "dtype": "float32",
+    "samples": 300,
+    "warmup": 30,
+    "package_source": "E:\\zhuomian\\01_实习项目\\03_wmpre-control\\vehicle-response-prediction\\runs\\local_predictor_finetune_export_check\\package",
+    "passed": true
+  },
+  "local_patches": {
+    "pycarsimlib/core.py": {
+      "original_sha256": "3abda298607520b547c38072dfb688ea4b21f2070b4c5923e002b8060a5e4cf2",
+      "modified_sha256": "bfe7df7bb1d1aa0e5257df8c37355a455105515bce7cee8fe9174fcb437056ca"
+    },
+    "pycarsimlib/api/vs_solver.py": {
+      "original_sha256": "08a288250b21479e8fd5181d7b7669be4625bbce77def7727a493a702c6430d7",
+      "modified_sha256": "780a93becc81797cd7afb8ec0131b8a7c090d93c17c8be165a220dc3128ccad1"
+    }
+  },
+  "carsim_executed": false,
+  "remaining_input": "CarSim database directory containing simfile.sim; confirm actual signal order and vehicle setup",
+  "synthetic_runs_are_not_vehicle_validation": true
+}

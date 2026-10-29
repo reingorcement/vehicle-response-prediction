@@ -1,0 +1,49 @@
+{
+  "environment_name": "vehicle-response-rl",
+  "environment_type": "conda",
+  "prefix": "D:\\Miniconda3\\envs\\vehicle-response-rl",
+  "python_executable": "D:\\Miniconda3\\envs\\vehicle-response-rl\\python.exe",
+  "python_version": "3.11.17",
+  "torch": "2.10.0+cu128",
+  "cuda_available": true,
+  "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "packages": {
+    "torch": "2.10.0+cu128",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "pandas": "3.1.0",
+    "matplotlib": "3.11.2",
+    "PyYAML": "6.0.3",
+    "rich": "15.0.0",
+    "nonlinear-benchmarks": "0.1.2",
+    "pytest": "9.1.1"
+  },
+  "package_locations": {
+    "torch": "D:\\Miniconda3\\envs\\vehicle-response-rl\\Lib\\site-packages\\torch\\__init__.py",
+    "numpy": "D:\\Miniconda3\\envs\\vehicle-response-rl\\Lib\\site-packages\\numpy\\__init__.py",
+    "scipy": "D:\\Miniconda3\\envs\\vehicle-response-rl\\Lib\\site-packages\\scipy\\__init__.py",
+    "pandas": "D:\\Miniconda3\\envs\\vehicle-response-rl\\Lib\\site-packages\\pandas\\__init__.py",
+    "matplotlib": "D:\\Miniconda3\\envs\\vehicle-response-rl\\Lib\\site-packages\\matplotlib\\__init__.py",
+    "yaml": "D:\\Miniconda3\\envs\\vehicle-response-rl\\Lib\\site-packages\\yaml\\__init__.py",
+    "rich": "D:\\Miniconda3\\envs\\vehicle-response-rl\\Lib\\site-packages\\rich\\__init__.py",
+    "nonlinear_benchmarks": "D:\\Miniconda3\\envs\\vehicle-response-rl\\Lib\\site-packages\\nonlinear_benchmarks\\__init__.py"
+  },
+  "independent_site_packages": true,
+  "golden_checks": {
+    "cpu": {
+      "passed": true,
+      "max_abs_difference": 7.62939453125e-06
+    },
+    "cuda:0": {
+      "passed": true,
+      "max_abs_difference": 7.62939453125e-06
+    }
+  },
+  "predictor_sha256": "b0bfd6cc7aab3f76fbc479a4ee78016540de2cddba94411f8f453004f972714c",
+  "training_started": false,
+  "carsim_started": false,
+  "pip_check": "passed",
+  "launcher_check": "passed",
+  "interface_tests_passed": 11,
+  "interface_tests_report": "reports/conda_interface_tests.xml"
+}
