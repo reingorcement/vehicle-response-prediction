@@ -1,0 +1,23 @@
+{
+  "pid": 37384,
+  "started_at": "2026-11-02T02:11:57.731770+08:00",
+  "command": [
+    "D:\\Apps\\MiniConda\\envs\\vehicle-response-rl\\python.exe",
+    "-u",
+    "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\scripts\\evaluate_stability_interventions.py",
+    "--config",
+    "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\reports\\channel_diagnosis_20261102_020850\\configs\\C.yaml",
+    "--checkpoint",
+    "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\sac_predictive_1016caowen_20261030_155347\\last.pt",
+    "--intervention",
+    "steering_only",
+    "--episodes",
+    "1",
+    "--run-dir",
+    "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\channel_diagnosis_20261102_020850\\C_steering_only"
+  ],
+  "stdout": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\reports\\channel_diagnosis_20261102_020850\\logs\\C_steering_only.stdout.log",
+  "stderr": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\reports\\channel_diagnosis_20261102_020850\\logs\\C_steering_only.stderr.log",
+  "exit_code": 0,
+  "ended_at": "2026-11-02T02:12:09.744434+08:00"
+}

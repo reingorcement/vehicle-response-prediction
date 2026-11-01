@@ -1,0 +1,21 @@
+{
+  "plot_source_sha256": "f1f497b898ac951b8ac6b3ccfd92ee4a8503101583fb4d33533596930c44995f",
+  "files": [
+    "A_actions.png",
+    "amplitude_phase.png",
+    "B_actions.png",
+    "C_actions.png",
+    "D_actions.png",
+    "mse_effects.png",
+    "sideslip_timeseries.png",
+    "yaw_timeseries.png"
+  ],
+  "residual_columns": [
+    "FL Nm",
+    "FR Nm",
+    "RL Nm",
+    "RR Nm",
+    "steering deg"
+  ],
+  "phase_convention": "positive means actual yaw leads applied driver reference"
+}

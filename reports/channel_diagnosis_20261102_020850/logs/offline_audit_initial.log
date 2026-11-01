@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "D:\ZY\03_wm-control\vehicle-response-prediction\scripts\audit_stability_interventions.py", line 87, in <module>
+    audit(parser.parse_args().manifest)
+  File "D:\ZY\03_wm-control\vehicle-response-prediction\scripts\audit_stability_interventions.py", line 49, in audit
+    assert max_actor<=1e-6 and max_plan<=1e-8 and max_allocation<=1e-8, dict(case=case['code'],mode=mode,actor=max_actor,plan=max_plan,allocation=max_allocation)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'case': 'A', 'mode': 'zero_residual', 'actor': 0.0, 'plan': 4.450481796425265e-07, 'allocation': 0.0}

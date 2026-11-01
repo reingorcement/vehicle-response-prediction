@@ -1,0 +1,106 @@
+{
+  "schema": "channel_diagnosis_matrix_v1",
+  "created_at": "2026-11-02T02:08:50.814979+08:00",
+  "run_root": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\channel_diagnosis_20261102_020850",
+  "report_dir": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\reports\\channel_diagnosis_20261102_020850",
+  "python": "D:\\Apps\\MiniConda\\envs\\vehicle-response-rl\\python.exe",
+  "checkpoint": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\sac_predictive_1016caowen_20261030_155347\\last.pt",
+  "checkpoint_sha256": "902fc49aae60b9be6da2e69482f1365c31dc5b82facc2a20cc28b40bc9c3fac7",
+  "git_head": "9b7610ba85f8b049623da4eee47c79fab62b5dd5",
+  "source_index": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\reports\\stability_server_20261031\\run_index.json",
+  "source_index_sha256": "fd67d84bdb427e6f3424c071d16afcf8ae6904405cd0aedce439f3f829c554d1",
+  "new_source_hashes": {
+    "scripts/evaluate_stability_interventions.py": "8d79e5c0b5a7eea8371a069eac84704ef869a9ee8740374ad2262547d075fccb",
+    "scripts/analyze_stability_interventions.py": "32e1167a92851a790a0689d63c72a638e1284e1f0f69351c94c6bdbd678a5bfa",
+    "scripts/run_stability_intervention_matrix.py": "6d50148612ae0f12c5d5fac59c606e00c316ae135800150af797a40ac3bae7d3",
+    "tests/test_stability_interventions.py": "6816b5da90896d66bd9f0abacc83d9acc61e8dfc6fc1eacfb88d5b5b40ba63e3"
+  },
+  "cases": [
+    {
+      "code": "A",
+      "source_case": "anchor_v30_a35_f03",
+      "config": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\reports\\channel_diagnosis_20261102_020850\\configs\\A.yaml",
+      "source_runs": {
+        "baseline": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\pressure_20261031_180025_anchor_v30_a35_f03_baseline",
+        "evaluate": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\pressure_20261031_180025_anchor_v30_a35_f03_evaluate"
+      },
+      "source_config_sha256": "569e93c03a3155e4ba3cb0f47c01844baf0b78a2c9c091fcb2ebe7530f0b4fb7",
+      "config_sha256": "836b673dc5f22eee9e816947ffc532dea01ba0afbcdd33b9be20a18ecde87729",
+      "original_npz_sha256": {
+        "baseline": "39f570ef0d266d045bba87622f4d0613304843b6068767dbdc4da2bee4545818",
+        "evaluate": "ca3938891270143ab0b882905eb1a7e8f0b4d23abc762980a0cc225694b495c6"
+      },
+      "runs": {
+        "zero_residual": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\channel_diagnosis_20261102_020850\\A_zero_residual",
+        "full_policy": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\channel_diagnosis_20261102_020850\\A_full_policy",
+        "steering_only": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\channel_diagnosis_20261102_020850\\A_steering_only",
+        "torque_only": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\channel_diagnosis_20261102_020850\\A_torque_only"
+      }
+    },
+    {
+      "code": "B",
+      "source_case": "boundary_v55_a35_f03",
+      "config": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\reports\\channel_diagnosis_20261102_020850\\configs\\B.yaml",
+      "source_runs": {
+        "baseline": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\pressure_refine_20261031_1810_boundary_v55_a35_f03_baseline",
+        "evaluate": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\pressure_refine_20261031_1810_boundary_v55_a35_f03_evaluate"
+      },
+      "source_config_sha256": "e962af2054a69e9a1d25d2b1ffda562ad634280b51d455a5970e833954b6b488",
+      "config_sha256": "cb91936fa478acffa13c8f59f2c8d3a1ac23c11aef0e34cc7ecb84cdf34aea20",
+      "original_npz_sha256": {
+        "baseline": "b51fb4a6460e831c1e82832f6cbf67525bb722c1958d32a69600fa43fabb1e6b",
+        "evaluate": "3130c74a5bea5007eb0f9d2aa25a25525d6182daedfb882204f5f93813f2d7f6"
+      },
+      "runs": {
+        "zero_residual": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\channel_diagnosis_20261102_020850\\B_zero_residual",
+        "full_policy": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\channel_diagnosis_20261102_020850\\B_full_policy",
+        "steering_only": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\channel_diagnosis_20261102_020850\\B_steering_only",
+        "torque_only": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\channel_diagnosis_20261102_020850\\B_torque_only"
+      }
+    },
+    {
+      "code": "C",
+      "source_case": "speed_v70_a35_f03",
+      "config": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\reports\\channel_diagnosis_20261102_020850\\configs\\C.yaml",
+      "source_runs": {
+        "baseline": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\pressure_20261031_180025_speed_v70_a35_f03_baseline",
+        "evaluate": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\pressure_20261031_180025_speed_v70_a35_f03_evaluate"
+      },
+      "source_config_sha256": "e8d3b08cfbf1fc1269cd0208723a135a299d7ca65c4e89669b63cc88e851ed32",
+      "config_sha256": "07e73c56a8dd4b4e956fd8c2ffe38b645f9e14aabd675fe3183d9cc035d9525d",
+      "original_npz_sha256": {
+        "baseline": "0845200e5cc26d3752518886426ecb8afef0fe1df02ea54b5023827617e5bd37",
+        "evaluate": "00df6e699d4ecab7d2bc9d9606095f894397eef5b1493a125d85d71c07b04f99"
+      },
+      "runs": {
+        "zero_residual": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\channel_diagnosis_20261102_020850\\C_zero_residual",
+        "full_policy": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\channel_diagnosis_20261102_020850\\C_full_policy",
+        "steering_only": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\channel_diagnosis_20261102_020850\\C_steering_only",
+        "torque_only": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\channel_diagnosis_20261102_020850\\C_torque_only"
+      }
+    },
+    {
+      "code": "D",
+      "source_case": "frequency_v60_a50_f07",
+      "config": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\reports\\channel_diagnosis_20261102_020850\\configs\\D.yaml",
+      "source_runs": {
+        "baseline": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\pressure_20261031_180025_frequency_v60_a50_f07_baseline",
+        "evaluate": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\pressure_20261031_180025_frequency_v60_a50_f07_evaluate"
+      },
+      "source_config_sha256": "2233d25b47c90ba6df9d65cb0b3f332e2cd97f4b6ff122c99aedeecb06dae4b2",
+      "config_sha256": "250ee864e82fe62f48f6838f6769ff43625cda1dffc7a3ffc0c1885b14d07106",
+      "original_npz_sha256": {
+        "baseline": "8b470dba7ffd3e0e6d03486cc2fba8aad4b8cc1077fc7e40ca91b3cdddb96c08",
+        "evaluate": "6cdcc2b4f9a4d983451ca5c98291ea18bc956519f896376012dff28f95e4d3d9"
+      },
+      "runs": {
+        "zero_residual": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\channel_diagnosis_20261102_020850\\D_zero_residual",
+        "full_policy": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\channel_diagnosis_20261102_020850\\D_full_policy",
+        "steering_only": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\channel_diagnosis_20261102_020850\\D_steering_only",
+        "torque_only": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\channel_diagnosis_20261102_020850\\D_torque_only"
+      }
+    }
+  ],
+  "execution_order": "A zero/full, B zero/full, C zero/full, D zero/full; then each case steering/torque",
+  "constraint": "mu=0.9; unchanged original implementation; frozen networks; native lock is never bypassed"
+}

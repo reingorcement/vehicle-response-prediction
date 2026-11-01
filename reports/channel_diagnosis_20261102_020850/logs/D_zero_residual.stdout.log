@@ -1,0 +1,27 @@
++-----------------------------------------------------------------------------+
+|                                                                             |
+| IMPORT IMP_MY_OUT_D1_L Replace 0.0! 1                                       |
+| IMPORT IMP_MY_OUT_D1_R Replace 0.0! 1                                       |
+| IMPORT IMP_MY_OUT_D2_L Replace 0.0! 1                                       |
+| IMPORT IMP_MY_OUT_D2_R Replace 0.0! 1                                       |
+| IMPORT IMP_STEER_SW Replace 0.0! 1                                          |
+| EXPORT Throttle Replace 0.0! 1                                              |
+| EXPORT XCG_TM Replace 0.0! 1                                                |
+| EXPORT YCG_TM Replace 0.0! 1                                                |
+| EXPORT Yaw Replace 0.0! 1                                                   |
+| EXPORT Pitch Replace 0.0! 1                                                 |
+| EXPORT Roll Replace 0.0! 1                                                  |
+| EXPORT Vx Replace 0.0! 1                                                    |
+| EXPORT Vy Replace 0.0! 1                                                    |
+| EXPORT Beta Replace 0.0! 1                                                  |
+| EXPORT Ax Replace 0.0! 1                                                    |
+| EXPORT Ay Replace 0.0! 1                                                    |
+| EXPORT Steer_SW Replace 0.0! 1                                              |
+| EXPORT AVz Replace 0.0! 1                                                   |
+| EXPORT AVy_L1 Replace 0.0! 1                                                |
+| EXPORT AVy_R1 Replace 0.0! 1                                                |
+| EXPORT AVy_L2 Replace 0.0! 1                                                |
+| EXPORT AVy_R2 Replace 0.0! 1                                                |
+|                                                                             |
++-----------------------------------------------------------------------------+
+{"episode": 1, "scenario_seed": 3444837047, "length": 1000, "intervention": "zero_residual", "termination_reason": "time_limit", "terminated": false, "truncated": true, "native_status": 0, "valid_duration_s": 20.0, "actual_duration_s": 20.0, "initial_time_s": 0.02, "final_native_time_s": 20.02, "invalid_final_transition": false, "recorded_reward_sum": 984.7149076270902, "terminal_fragment_reward": null, "new_updates": 0, "predictor_updates": 0, "npz_sha256": "8dafce1f331530a12b1905ce5030388db0adcd9fc0bb8b3eb0fe460337c555cb"}

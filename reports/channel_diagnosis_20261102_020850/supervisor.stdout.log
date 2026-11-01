@@ -1,0 +1,37 @@
+{"stage": "A_check", "pid": 25376, "started_at": "2026-11-02T02:09:13.724168+08:00"}
+{"stage": "B_check", "pid": 15108, "started_at": "2026-11-02T02:09:19.757641+08:00"}
+{"stage": "C_check", "pid": 35852, "started_at": "2026-11-02T02:09:23.790100+08:00"}
+{"stage": "D_check", "pid": 36148, "started_at": "2026-11-02T02:09:28.011300+08:00"}
+{"stage": "A_zero_residual", "pid": 24204, "started_at": "2026-11-02T02:09:32.041617+08:00"}
+{"stage": "A_zero_residual", "yaw_rms": 0.010232511828815549}
+{"stage": "A_full_policy", "pid": 10736, "started_at": "2026-11-02T02:09:44.232232+08:00"}
+{"stage": "A_full_policy", "yaw_rms": 0.004352983790413417}
+{"stage": "B_zero_residual", "pid": 33480, "started_at": "2026-11-02T02:09:56.416619+08:00"}
+{"stage": "B_zero_residual", "yaw_rms": 0.0202144902289438}
+{"stage": "B_full_policy", "pid": 15144, "started_at": "2026-11-02T02:10:08.586264+08:00"}
+{"stage": "B_full_policy", "yaw_rms": 0.020504274549134373}
+{"stage": "C_zero_residual", "pid": 26176, "started_at": "2026-11-02T02:10:20.758466+08:00"}
+{"stage": "C_zero_residual", "yaw_rms": 0.034745937724878516}
+{"stage": "C_full_policy", "pid": 19644, "started_at": "2026-11-02T02:10:32.927528+08:00"}
+{"stage": "C_full_policy", "yaw_rms": 0.037244745004902734}
+{"stage": "D_zero_residual", "pid": 27944, "started_at": "2026-11-02T02:10:45.088741+08:00"}
+{"stage": "D_zero_residual", "yaw_rms": 0.03703644017992705}
+{"stage": "D_full_policy", "pid": 12224, "started_at": "2026-11-02T02:10:57.251245+08:00"}
+{"stage": "D_full_policy", "yaw_rms": 0.029298421474252937}
+{"stage": "A_steering_only", "pid": 14324, "started_at": "2026-11-02T02:11:09.415208+08:00"}
+{"stage": "A_steering_only", "yaw_rms": 0.005876974008466078}
+{"stage": "A_torque_only", "pid": 37612, "started_at": "2026-11-02T02:11:21.495188+08:00"}
+{"stage": "A_torque_only", "yaw_rms": 0.008581257511127602}
+{"stage": "B_steering_only", "pid": 1888, "started_at": "2026-11-02T02:11:33.576965+08:00"}
+{"stage": "B_steering_only", "yaw_rms": 0.02195588359941858}
+{"stage": "B_torque_only", "pid": 36024, "started_at": "2026-11-02T02:11:45.659035+08:00"}
+{"stage": "B_torque_only", "yaw_rms": 0.019182998420917672}
+{"stage": "C_steering_only", "pid": 37384, "started_at": "2026-11-02T02:11:57.731770+08:00"}
+{"stage": "C_steering_only", "yaw_rms": 0.03799979696761289}
+{"stage": "C_torque_only", "pid": 39576, "started_at": "2026-11-02T02:12:09.807001+08:00"}
+{"stage": "C_torque_only", "yaw_rms": 0.03466108115982177}
+{"stage": "D_steering_only", "pid": 43216, "started_at": "2026-11-02T02:12:21.880114+08:00"}
+{"stage": "D_steering_only", "yaw_rms": 0.03579093814746257}
+{"stage": "D_torque_only", "pid": 34212, "started_at": "2026-11-02T02:12:33.952423+08:00"}
+{"stage": "D_torque_only", "yaw_rms": 0.03215911011733934}
+{"status": "completed", "episodes": 16, "report": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\reports\\channel_diagnosis_20261102_020850"}

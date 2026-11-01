@@ -1,0 +1,11 @@
+{
+  "executable": "D:\\Apps\\MiniConda\\envs\\vehicle-response-rl\\python.exe",
+  "command": [
+    "-u",
+    "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\scripts\\run_stability_intervention_matrix.py",
+    "--manifest",
+    "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\reports\\channel_diagnosis_20261102_020850\\manifest.json"
+  ],
+  "started_at": "2026-11-02T02:09:10.7512853+08:00",
+  "pid": 30628
+}

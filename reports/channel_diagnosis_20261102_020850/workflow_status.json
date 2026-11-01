@@ -1,0 +1,397 @@
+{
+  "status": "completed",
+  "started_at": "2026-11-02T02:09:13.723163+08:00",
+  "completed": [
+    {
+      "stage": "A_zero_residual",
+      "yaw_rms": 0.010232511828815549
+    },
+    {
+      "stage": "A_full_policy",
+      "yaw_rms": 0.004352983790413417
+    },
+    {
+      "stage": "B_zero_residual",
+      "yaw_rms": 0.0202144902289438
+    },
+    {
+      "stage": "B_full_policy",
+      "yaw_rms": 0.020504274549134373
+    },
+    {
+      "stage": "C_zero_residual",
+      "yaw_rms": 0.034745937724878516
+    },
+    {
+      "stage": "C_full_policy",
+      "yaw_rms": 0.037244745004902734
+    },
+    {
+      "stage": "D_zero_residual",
+      "yaw_rms": 0.03703644017992705
+    },
+    {
+      "stage": "D_full_policy",
+      "yaw_rms": 0.029298421474252937
+    },
+    {
+      "stage": "A_steering_only",
+      "yaw_rms": 0.005876974008466078
+    },
+    {
+      "stage": "A_torque_only",
+      "yaw_rms": 0.008581257511127602
+    },
+    {
+      "stage": "B_steering_only",
+      "yaw_rms": 0.02195588359941858
+    },
+    {
+      "stage": "B_torque_only",
+      "yaw_rms": 0.019182998420917672
+    },
+    {
+      "stage": "C_steering_only",
+      "yaw_rms": 0.03799979696761289
+    },
+    {
+      "stage": "C_torque_only",
+      "yaw_rms": 0.03466108115982177
+    },
+    {
+      "stage": "D_steering_only",
+      "yaw_rms": 0.03579093814746257
+    },
+    {
+      "stage": "D_torque_only",
+      "yaw_rms": 0.03215911011733934
+    }
+  ],
+  "failures": [],
+  "reproduction_gates": [
+    {
+      "stage": "A_zero_residual",
+      "passed": true,
+      "original_run": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\pressure_20261031_180025_anchor_v30_a35_f03_baseline",
+      "original_npz_sha256": "39f570ef0d266d045bba87622f4d0613304843b6068767dbdc4da2bee4545818",
+      "original_yaw_rms": 0.010232511828815549,
+      "observed_yaw_rms": 0.010232511828815549,
+      "absolute_difference": 0.0,
+      "rms_tolerance": 0.0001,
+      "matching_shape": true,
+      "same_configuration": true,
+      "same_original_implementation_and_native_identity": true,
+      "trace_checks": {
+        "time": {
+          "max_abs_difference": 0.0,
+          "tolerance": 1e-08,
+          "passed": true
+        },
+        "driver_steering_deg": {
+          "max_abs_difference": 0.0,
+          "tolerance": 1e-08,
+          "passed": true
+        },
+        "target_speed_mps": {
+          "max_abs_difference": 0.0,
+          "tolerance": 1e-08,
+          "passed": true
+        },
+        "yaw_rate_reference_rad_s": {
+          "max_abs_difference": 0.0,
+          "tolerance": 0.0001,
+          "passed": true
+        },
+        "initial_state": {
+          "max_abs_difference": 0.0,
+          "tolerance": 1e-06,
+          "passed": true
+        }
+      }
+    },
+    {
+      "stage": "A_full_policy",
+      "passed": true,
+      "original_run": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\pressure_20261031_180025_anchor_v30_a35_f03_evaluate",
+      "original_npz_sha256": "ca3938891270143ab0b882905eb1a7e8f0b4d23abc762980a0cc225694b495c6",
+      "original_yaw_rms": 0.004352983790413417,
+      "observed_yaw_rms": 0.004352983790413417,
+      "absolute_difference": 0.0,
+      "rms_tolerance": 0.0001,
+      "matching_shape": true,
+      "same_configuration": true,
+      "same_original_implementation_and_native_identity": true,
+      "trace_checks": {
+        "time": {
+          "max_abs_difference": 0.0,
+          "tolerance": 1e-08,
+          "passed": true
+        },
+        "driver_steering_deg": {
+          "max_abs_difference": 0.0,
+          "tolerance": 1e-08,
+          "passed": true
+        },
+        "target_speed_mps": {
+          "max_abs_difference": 0.0,
+          "tolerance": 1e-08,
+          "passed": true
+        },
+        "yaw_rate_reference_rad_s": {
+          "max_abs_difference": 0.0,
+          "tolerance": 0.0001,
+          "passed": true
+        },
+        "initial_state": {
+          "max_abs_difference": 0.0,
+          "tolerance": 1e-06,
+          "passed": true
+        }
+      }
+    },
+    {
+      "stage": "B_zero_residual",
+      "passed": true,
+      "original_run": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\pressure_refine_20261031_1810_boundary_v55_a35_f03_baseline",
+      "original_npz_sha256": "b51fb4a6460e831c1e82832f6cbf67525bb722c1958d32a69600fa43fabb1e6b",
+      "original_yaw_rms": 0.0202144902289438,
+      "observed_yaw_rms": 0.0202144902289438,
+      "absolute_difference": 0.0,
+      "rms_tolerance": 0.000101072451144719,
+      "matching_shape": true,
+      "same_configuration": true,
+      "same_original_implementation_and_native_identity": true,
+      "trace_checks": {
+        "time": {
+          "max_abs_difference": 0.0,
+          "tolerance": 1e-08,
+          "passed": true
+        },
+        "driver_steering_deg": {
+          "max_abs_difference": 0.0,
+          "tolerance": 1e-08,
+          "passed": true
+        },
+        "target_speed_mps": {
+          "max_abs_difference": 0.0,
+          "tolerance": 1e-08,
+          "passed": true
+        },
+        "yaw_rate_reference_rad_s": {
+          "max_abs_difference": 0.0,
+          "tolerance": 0.0001,
+          "passed": true
+        },
+        "initial_state": {
+          "max_abs_difference": 0.0,
+          "tolerance": 1e-06,
+          "passed": true
+        }
+      }
+    },
+    {
+      "stage": "B_full_policy",
+      "passed": true,
+      "original_run": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\pressure_refine_20261031_1810_boundary_v55_a35_f03_evaluate",
+      "original_npz_sha256": "3130c74a5bea5007eb0f9d2aa25a25525d6182daedfb882204f5f93813f2d7f6",
+      "original_yaw_rms": 0.020504274549134373,
+      "observed_yaw_rms": 0.020504274549134373,
+      "absolute_difference": 0.0,
+      "rms_tolerance": 0.00010252137274567187,
+      "matching_shape": true,
+      "same_configuration": true,
+      "same_original_implementation_and_native_identity": true,
+      "trace_checks": {
+        "time": {
+          "max_abs_difference": 0.0,
+          "tolerance": 1e-08,
+          "passed": true
+        },
+        "driver_steering_deg": {
+          "max_abs_difference": 0.0,
+          "tolerance": 1e-08,
+          "passed": true
+        },
+        "target_speed_mps": {
+          "max_abs_difference": 0.0,
+          "tolerance": 1e-08,
+          "passed": true
+        },
+        "yaw_rate_reference_rad_s": {
+          "max_abs_difference": 0.0,
+          "tolerance": 0.0001,
+          "passed": true
+        },
+        "initial_state": {
+          "max_abs_difference": 0.0,
+          "tolerance": 1e-06,
+          "passed": true
+        }
+      }
+    },
+    {
+      "stage": "C_zero_residual",
+      "passed": true,
+      "original_run": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\pressure_20261031_180025_speed_v70_a35_f03_baseline",
+      "original_npz_sha256": "0845200e5cc26d3752518886426ecb8afef0fe1df02ea54b5023827617e5bd37",
+      "original_yaw_rms": 0.034745937724878516,
+      "observed_yaw_rms": 0.034745937724878516,
+      "absolute_difference": 0.0,
+      "rms_tolerance": 0.00017372968862439258,
+      "matching_shape": true,
+      "same_configuration": true,
+      "same_original_implementation_and_native_identity": true,
+      "trace_checks": {
+        "time": {
+          "max_abs_difference": 0.0,
+          "tolerance": 1e-08,
+          "passed": true
+        },
+        "driver_steering_deg": {
+          "max_abs_difference": 0.0,
+          "tolerance": 1e-08,
+          "passed": true
+        },
+        "target_speed_mps": {
+          "max_abs_difference": 0.0,
+          "tolerance": 1e-08,
+          "passed": true
+        },
+        "yaw_rate_reference_rad_s": {
+          "max_abs_difference": 0.0,
+          "tolerance": 0.0001,
+          "passed": true
+        },
+        "initial_state": {
+          "max_abs_difference": 0.0,
+          "tolerance": 1e-06,
+          "passed": true
+        }
+      }
+    },
+    {
+      "stage": "C_full_policy",
+      "passed": true,
+      "original_run": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\pressure_20261031_180025_speed_v70_a35_f03_evaluate",
+      "original_npz_sha256": "00df6e699d4ecab7d2bc9d9606095f894397eef5b1493a125d85d71c07b04f99",
+      "original_yaw_rms": 0.037244745004902734,
+      "observed_yaw_rms": 0.037244745004902734,
+      "absolute_difference": 0.0,
+      "rms_tolerance": 0.00018622372502451366,
+      "matching_shape": true,
+      "same_configuration": true,
+      "same_original_implementation_and_native_identity": true,
+      "trace_checks": {
+        "time": {
+          "max_abs_difference": 0.0,
+          "tolerance": 1e-08,
+          "passed": true
+        },
+        "driver_steering_deg": {
+          "max_abs_difference": 0.0,
+          "tolerance": 1e-08,
+          "passed": true
+        },
+        "target_speed_mps": {
+          "max_abs_difference": 0.0,
+          "tolerance": 1e-08,
+          "passed": true
+        },
+        "yaw_rate_reference_rad_s": {
+          "max_abs_difference": 0.0,
+          "tolerance": 0.0001,
+          "passed": true
+        },
+        "initial_state": {
+          "max_abs_difference": 0.0,
+          "tolerance": 1e-06,
+          "passed": true
+        }
+      }
+    },
+    {
+      "stage": "D_zero_residual",
+      "passed": true,
+      "original_run": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\pressure_20261031_180025_frequency_v60_a50_f07_baseline",
+      "original_npz_sha256": "8b470dba7ffd3e0e6d03486cc2fba8aad4b8cc1077fc7e40ca91b3cdddb96c08",
+      "original_yaw_rms": 0.03703644017992705,
+      "observed_yaw_rms": 0.03703644017992705,
+      "absolute_difference": 0.0,
+      "rms_tolerance": 0.00018518220089963524,
+      "matching_shape": true,
+      "same_configuration": true,
+      "same_original_implementation_and_native_identity": true,
+      "trace_checks": {
+        "time": {
+          "max_abs_difference": 0.0,
+          "tolerance": 1e-08,
+          "passed": true
+        },
+        "driver_steering_deg": {
+          "max_abs_difference": 0.0,
+          "tolerance": 1e-08,
+          "passed": true
+        },
+        "target_speed_mps": {
+          "max_abs_difference": 0.0,
+          "tolerance": 1e-08,
+          "passed": true
+        },
+        "yaw_rate_reference_rad_s": {
+          "max_abs_difference": 0.0,
+          "tolerance": 0.0001,
+          "passed": true
+        },
+        "initial_state": {
+          "max_abs_difference": 0.0,
+          "tolerance": 1e-06,
+          "passed": true
+        }
+      }
+    },
+    {
+      "stage": "D_full_policy",
+      "passed": true,
+      "original_run": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\pressure_20261031_180025_frequency_v60_a50_f07_evaluate",
+      "original_npz_sha256": "6cdcc2b4f9a4d983451ca5c98291ea18bc956519f896376012dff28f95e4d3d9",
+      "original_yaw_rms": 0.029298421474252937,
+      "observed_yaw_rms": 0.029298421474252937,
+      "absolute_difference": 0.0,
+      "rms_tolerance": 0.00014649210737126468,
+      "matching_shape": true,
+      "same_configuration": true,
+      "same_original_implementation_and_native_identity": true,
+      "trace_checks": {
+        "time": {
+          "max_abs_difference": 0.0,
+          "tolerance": 1e-08,
+          "passed": true
+        },
+        "driver_steering_deg": {
+          "max_abs_difference": 0.0,
+          "tolerance": 1e-08,
+          "passed": true
+        },
+        "target_speed_mps": {
+          "max_abs_difference": 0.0,
+          "tolerance": 1e-08,
+          "passed": true
+        },
+        "yaw_rate_reference_rad_s": {
+          "max_abs_difference": 0.0,
+          "tolerance": 0.0001,
+          "passed": true
+        },
+        "initial_state": {
+          "max_abs_difference": 0.0,
+          "tolerance": 1e-06,
+          "passed": true
+        }
+      }
+    }
+  ],
+  "current": "D_torque_only",
+  "checked_at": "2026-11-02T02:12:33.950421+08:00",
+  "ended_at": "2026-11-02T02:12:46.809412+08:00",
+  "checkpoint_after": "902fc49aae60b9be6da2e69482f1365c31dc5b82facc2a20cc28b40bc9c3fac7"
+}

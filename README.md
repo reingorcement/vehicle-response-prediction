@@ -39,6 +39,8 @@ python scripts/offline_example.py exports/subnet_v51_20261027_seed42_release
 
 ## CarSim 2024.1 SAC 服务器实验结果
 
+2026 年 11 月 2 日已完成冻结策略的 16 回合通道干预诊断：高速低频退化主要出现在附加转向通道，转矩及交互抵消部分损失。原实现、预测计划和 μ=0.9 保持不变，新增网络更新为零。详见 [通道诊断报告](reports/channel_diagnosis_20261102_020850/README.md) 与 [原始记录 Release](https://github.com/reingorcement/vehicle-response-prediction/releases/tag/channel-diagnosis-20261102)。
+
 已完成 2026 年 10 月 30 至 31 日的 1000 回合 predictive SAC 训练、20 回合确定性评估和固定 μ=0.9 的压力验证。30 km/h 原工况横摆跟踪 RMS 降低 57.46%，但同波形下 55 至 80 km/h 存在局部退化。详细结果、幅值与相位分析、预测输入假设诊断及复算命令见 [实验报告](reports/stability_server_20261031/README.md)。完整原始回合、原生输出和最终 SAC 检查点见 [实验 Release](https://github.com/reingorcement/vehicle-response-prediction/releases/tag/stability-server-20261031)。
 
 ## 服务器工程与监督训练记录

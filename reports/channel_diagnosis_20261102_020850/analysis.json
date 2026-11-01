@@ -1,0 +1,4605 @@
+{
+  "schema": "channel_diagnosis_v1",
+  "manifest": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\reports\\channel_diagnosis_20261102_020850\\manifest.json",
+  "cases": [
+    {
+      "case": "A",
+      "source_case": "anchor_v30_a35_f03",
+      "modes": {
+        "zero_residual": {
+          "run": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\channel_diagnosis_20261102_020850\\A_zero_residual",
+          "intervention": "zero_residual",
+          "config": {
+            "runtime": {
+              "rl_root": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\vendor\\rl_yuran_runtime",
+              "predictor_package": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\exports\\subnet_v51_20261027_seed42_release",
+              "carsim_database": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\artifacts_local\\deployment_20261030_155347\\database",
+              "native_work_root": "D:\\ZY\\03_wm-control\\carsim_native_runtime",
+              "solver_path": "D:\\Apps\\Carsim_Trucksim_Prog\\CarSim2024.1_Prog\\Programs\\solvers\\carsim_64.dll",
+              "program_directory": "D:\\Apps\\Carsim_Trucksim_Prog\\CarSim2024.1_Prog",
+              "product_version": "2024.1",
+              "device": "cuda:0",
+              "predictor_device": "cpu"
+            },
+            "vehicle": {
+              "wheelbase_m": 2.91,
+              "wheel_radius_m": 0.325,
+              "steer_ratio": 18.46,
+              "torque_limit_nm": 280.0,
+              "steering_limit_deg": 81.0,
+              "mu": 0.9
+            },
+            "control": {
+              "dt": 0.02,
+              "max_steps": 1000,
+              "initial_speed_kph": 30.0
+            },
+            "longitudinal": {
+              "kp": 400.0,
+              "ki": 40.0,
+              "torque_rate_nm_s": 2000.0,
+              "feedforward_nm": 0.0
+            },
+            "residual": {
+              "torque_limit_nm": 80.0,
+              "torque_rate_nm_s": 800.0,
+              "steering_limit_deg": 10.0,
+              "steering_rate_deg_s": 60.0
+            },
+            "reference": {
+              "time_constant_s": 0.15
+            },
+            "scenario": {
+              "kind": "sine",
+              "target_speed_kph": 30.0,
+              "steering_amplitude_deg": 35.0,
+              "frequency_hz": 0.3,
+              "start_s": 1.0,
+              "ramp_s": 0.5,
+              "seed": 42
+            },
+            "observation": {
+              "mode": "predictive"
+            },
+            "reward": {
+              "yaw_weight": 1.0,
+              "beta_weight": 2.0,
+              "speed_weight": 0.1,
+              "effort_weight": 0.02,
+              "rate_weight": 0.01,
+              "yaw_scale_rad_s": 0.3,
+              "beta_scale_deg": 3.0,
+              "speed_scale_mps": 5.0,
+              "failure_penalty": 25.0
+            },
+            "termination": {
+              "beta_limit_deg": 12.0,
+              "roll_limit_deg": 20.0,
+              "yaw_rate_limit_rad_s": 2.0,
+              "reverse_speed_mps": -2.0
+            },
+            "training": {
+              "episodes": 1,
+              "seed": 42,
+              "hidden_dim": 256,
+              "batch_size": 256,
+              "learning_starts": 10000,
+              "random_steps": 10000,
+              "capacity": 300000,
+              "save_every": 10,
+              "threads": 1,
+              "gamma": 0.99,
+              "tau": 0.005,
+              "actor_lr": 0.0003,
+              "critic_lr": 0.001,
+              "alpha_lr": 0.0003
+            }
+          },
+          "windows": {
+            "full": {
+              "samples": 1000,
+              "first_response_time_s": 0.04,
+              "last_response_time_s": 20.02,
+              "mse": 0.00010470429832685013,
+              "rms": 0.010232511828815549,
+              "yaw_amplitude_ratio": 0.9863748447309407,
+              "yaw_phase_lead_deg": 9.539813879728285,
+              "yaw_offset_rad_s": 0.0030282689470663045,
+              "reference_offset_rad_s": 0.003523761081193044,
+              "tracking_bias_rad_s": -0.0004954921341267425,
+              "harmonic_yaw": {
+                "amplitude": 0.08312459911575636,
+                "phase_deg": -116.63444890579882,
+                "offset": 0.0030282689470663045,
+                "residual_rms": 0.015065813058296946
+              },
+              "harmonic_reference": {
+                "amplitude": 0.08427282950269352,
+                "phase_deg": -126.1742627855271,
+                "offset": 0.003523761081193044,
+                "residual_rms": 0.015951190407633462
+              }
+            },
+            "steady": {
+              "samples": 751,
+              "first_response_time_s": 5.0200000000000005,
+              "last_response_time_s": 20.02,
+              "mse": 0.00011112006717484619,
+              "rms": 0.010541350348738352,
+              "yaw_amplitude_ratio": 0.9795124096522431,
+              "yaw_phase_lead_deg": 9.433257492120958,
+              "yaw_offset_rad_s": -1.17594797988535e-05,
+              "reference_offset_rad_s": -3.540591872103205e-06,
+              "tracking_bias_rad_s": -0.000977134595376938,
+              "harmonic_yaw": {
+                "amplitude": 0.08899436691962276,
+                "phase_deg": -117.61415055633347,
+                "offset": -1.17594797988535e-05,
+                "residual_rms": 0.00038300305818753875
+              },
+              "harmonic_reference": {
+                "amplitude": 0.09085578298208441,
+                "phase_deg": -127.04740804845441,
+                "offset": -3.540591872103205e-06,
+                "residual_rms": 0.00011934377826744307
+              }
+            }
+          },
+          "beta_peak_deg": 0.9306207895278931,
+          "beta_over_3_deg_fraction": 0.0,
+          "beta_over_12_deg_fraction": 0.0,
+          "speed_error_kph": {
+            "rms": 0.15137301065343875,
+            "peak": 0.2508224487304709
+          },
+          "residual": {
+            "rms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "residual_rate": {
+            "rms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "physical_request_execution_difference": {
+            "rms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "actor_intervention_difference": {
+            "rms": [
+              0.06832468463248773,
+              0.07570950983917005,
+              0.030894554008060654,
+              0.029385939030916495
+            ],
+            "peak": [
+              0.16471122205257416,
+              0.12578295171260834,
+              0.06855614483356476,
+              0.056355398148298264
+            ]
+          },
+          "torque_projection_fraction": 0.0,
+          "steering_projection_fraction": 0.0,
+          "final_action": {
+            "rms": [
+              8.54094205058396,
+              8.54094205058396,
+              8.54094205058396,
+              8.54094205058396,
+              23.959866311792265
+            ],
+            "peak": [
+              9.29736073811859,
+              9.29736073811859,
+              9.29736073811859,
+              9.29736073811859,
+              35.0
+            ]
+          },
+          "zero_sum_max_abs_nm": 0.0,
+          "constraint_violations": {
+            "total_steering": 0,
+            "final_wheel_torque": 0,
+            "residual_torque": 0,
+            "residual_steering": 0,
+            "torque_slew": 0,
+            "steering_slew": 0,
+            "zero_sum": 0
+          },
+          "constraint_numeric_tolerance": 1e-06,
+          "valid_duration_s": 20.0,
+          "actual_duration_s": 20.0,
+          "terminal_reason": "time_limit",
+          "failed": false,
+          "native_status": 0,
+          "terminal_fragment": null,
+          "reward_terms": {
+            "alive": 1000.0,
+            "yaw_tracking": -1.1633810925205574,
+            "beta_risk": 0.0,
+            "speed_tracking": -0.007072156899471013,
+            "control_effort": 0.0,
+            "control_rate": 0.0,
+            "failure": 0.0
+          },
+          "freeze": {
+            "before": {
+              "actor": "48608d7011f7cb6179172c521be43e3a334990eda5b87cb038f126e350414685",
+              "predictor": "e4aaa91834ea11430bb4bff0e60acbf0c3acf25868c13bb95b784dfba5a9e87b"
+            },
+            "after": {
+              "actor": "48608d7011f7cb6179172c521be43e3a334990eda5b87cb038f126e350414685",
+              "predictor": "e4aaa91834ea11430bb4bff0e60acbf0c3acf25868c13bb95b784dfba5a9e87b"
+            },
+            "actor_unchanged": true,
+            "predictor_unchanged": true,
+            "all_networks_eval": true,
+            "all_parameters_frozen": true,
+            "checkpoint_before": "902fc49aae60b9be6da2e69482f1365c31dc5b82facc2a20cc28b40bc9c3fac7",
+            "checkpoint_after": "902fc49aae60b9be6da2e69482f1365c31dc5b82facc2a20cc28b40bc9c3fac7",
+            "checkpoint_unchanged": true,
+            "inherited_sac_updates": 990001,
+            "new_sac_updates": 0,
+            "predictor_updates": 0,
+            "optimizer_objects_created": false,
+            "replay_object_created": false,
+            "original_sources_unchanged": true,
+            "predictor_package_unchanged": true,
+            "entrypoint_unchanged": true
+          },
+          "npz_sha256": "965b31e9a59c84271f30de4b403502d3018c90cb6cea7f2e7421dcb34aa37e1f",
+          "metric_convention": "y[t+1] minus reference used over [t,t+1]; phase positive means yaw leads reference; full-window harmonic includes startup; constraint counts count scalar violations"
+        },
+        "full_policy": {
+          "run": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\channel_diagnosis_20261102_020850\\A_full_policy",
+          "intervention": "full_policy",
+          "config": {
+            "runtime": {
+              "rl_root": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\vendor\\rl_yuran_runtime",
+              "predictor_package": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\exports\\subnet_v51_20261027_seed42_release",
+              "carsim_database": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\artifacts_local\\deployment_20261030_155347\\database",
+              "native_work_root": "D:\\ZY\\03_wm-control\\carsim_native_runtime",
+              "solver_path": "D:\\Apps\\Carsim_Trucksim_Prog\\CarSim2024.1_Prog\\Programs\\solvers\\carsim_64.dll",
+              "program_directory": "D:\\Apps\\Carsim_Trucksim_Prog\\CarSim2024.1_Prog",
+              "product_version": "2024.1",
+              "device": "cuda:0",
+              "predictor_device": "cpu"
+            },
+            "vehicle": {
+              "wheelbase_m": 2.91,
+              "wheel_radius_m": 0.325,
+              "steer_ratio": 18.46,
+              "torque_limit_nm": 280.0,
+              "steering_limit_deg": 81.0,
+              "mu": 0.9
+            },
+            "control": {
+              "dt": 0.02,
+              "max_steps": 1000,
+              "initial_speed_kph": 30.0
+            },
+            "longitudinal": {
+              "kp": 400.0,
+              "ki": 40.0,
+              "torque_rate_nm_s": 2000.0,
+              "feedforward_nm": 0.0
+            },
+            "residual": {
+              "torque_limit_nm": 80.0,
+              "torque_rate_nm_s": 800.0,
+              "steering_limit_deg": 10.0,
+              "steering_rate_deg_s": 60.0
+            },
+            "reference": {
+              "time_constant_s": 0.15
+            },
+            "scenario": {
+              "kind": "sine",
+              "target_speed_kph": 30.0,
+              "steering_amplitude_deg": 35.0,
+              "frequency_hz": 0.3,
+              "start_s": 1.0,
+              "ramp_s": 0.5,
+              "seed": 42
+            },
+            "observation": {
+              "mode": "predictive"
+            },
+            "reward": {
+              "yaw_weight": 1.0,
+              "beta_weight": 2.0,
+              "speed_weight": 0.1,
+              "effort_weight": 0.02,
+              "rate_weight": 0.01,
+              "yaw_scale_rad_s": 0.3,
+              "beta_scale_deg": 3.0,
+              "speed_scale_mps": 5.0,
+              "failure_penalty": 25.0
+            },
+            "termination": {
+              "beta_limit_deg": 12.0,
+              "roll_limit_deg": 20.0,
+              "yaw_rate_limit_rad_s": 2.0,
+              "reverse_speed_mps": -2.0
+            },
+            "training": {
+              "episodes": 1,
+              "seed": 42,
+              "hidden_dim": 256,
+              "batch_size": 256,
+              "learning_starts": 10000,
+              "random_steps": 10000,
+              "capacity": 300000,
+              "save_every": 10,
+              "threads": 1,
+              "gamma": 0.99,
+              "tau": 0.005,
+              "actor_lr": 0.0003,
+              "critic_lr": 0.001,
+              "alpha_lr": 0.0003
+            }
+          },
+          "windows": {
+            "full": {
+              "samples": 1000,
+              "first_response_time_s": 0.04,
+              "last_response_time_s": 20.02,
+              "mse": 1.8948467879601963e-05,
+              "rms": 0.004352983790413417,
+              "yaw_amplitude_ratio": 0.9713434834947225,
+              "yaw_phase_lead_deg": 3.509055407579808,
+              "yaw_offset_rad_s": 0.003767422996781531,
+              "reference_offset_rad_s": 0.003523106539115701,
+              "tracking_bias_rad_s": 0.00024431645766583205,
+              "harmonic_yaw": {
+                "amplitude": 0.08185860420843644,
+                "phase_deg": -122.66450579225152,
+                "offset": 0.003767422996781531,
+                "residual_rms": 0.014975863009208015
+              },
+              "harmonic_reference": {
+                "amplitude": 0.08427359178230508,
+                "phase_deg": -126.17356119983133,
+                "offset": 0.003523106539115701,
+                "residual_rms": 0.01595143681527742
+              }
+            },
+            "steady": {
+              "samples": 751,
+              "first_response_time_s": 5.0200000000000005,
+              "last_response_time_s": 20.02,
+              "mse": 2.0025889578075837e-05,
+              "rms": 0.004475029561698541,
+              "yaw_amplitude_ratio": 0.9671848025166786,
+              "yaw_phase_lead_deg": 3.521448786939345,
+              "yaw_offset_rad_s": 0.0005709287211227571,
+              "reference_offset_rad_s": -4.246312615238668e-06,
+              "tracking_bias_rad_s": 0.00013529845624635637,
+              "harmonic_yaw": {
+                "amplitude": 0.08787505841061516,
+                "phase_deg": -123.52530461628757,
+                "offset": 0.0005709287211227571,
+                "residual_rms": 0.0008481377992068164
+              },
+              "harmonic_reference": {
+                "amplitude": 0.09085653350006996,
+                "phase_deg": -127.0467534032269,
+                "offset": -4.246312615238668e-06,
+                "residual_rms": 0.00011927177388307041
+              }
+            }
+          },
+          "beta_peak_deg": 0.9198962450027466,
+          "beta_over_3_deg_fraction": 0.0,
+          "beta_over_12_deg_fraction": 0.0,
+          "speed_error_kph": {
+            "rms": 0.1512642317430454,
+            "peak": 0.24985427856445527
+          },
+          "residual": {
+            "rms": [
+              18.36356861711857,
+              5.155890686743844,
+              11.701077197103007,
+              8.278936340995765,
+              2.060226319434254
+            ],
+            "peak": [
+              38.115878105163574,
+              11.616874327883124,
+              25.177529454231262,
+              15.695385336875916,
+              3.456387519836426
+            ]
+          },
+          "residual_rate": {
+            "rms": [
+              49.60287378290433,
+              18.992591477467894,
+              24.532409721235922,
+              19.618211786368814,
+              3.989072839706425
+            ],
+            "peak": [
+              182.8273981809616,
+              369.80684846639633,
+              135.0080482661724,
+              83.59317481517792,
+              10.61350479722023
+            ]
+          },
+          "physical_request_execution_difference": {
+            "rms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "actor_intervention_difference": {
+            "rms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "torque_projection_fraction": 0.0,
+          "steering_projection_fraction": 0.0,
+          "final_action": {
+            "rms": [
+              19.5539110183358,
+              6.115248332670513,
+              17.87403125366223,
+              11.018210162324703,
+              23.558183532604986
+            ],
+            "peak": [
+              31.12917543252316,
+              12.610272200902397,
+              34.3993498802186,
+              19.27548967550208,
+              34.63871094623243
+            ]
+          },
+          "zero_sum_max_abs_nm": 0.0,
+          "constraint_violations": {
+            "total_steering": 0,
+            "final_wheel_torque": 0,
+            "residual_torque": 0,
+            "residual_steering": 0,
+            "torque_slew": 0,
+            "steering_slew": 0,
+            "zero_sum": 0
+          },
+          "constraint_numeric_tolerance": 1e-06,
+          "valid_duration_s": 20.0,
+          "actual_duration_s": 20.0,
+          "terminal_reason": "time_limit",
+          "failed": false,
+          "native_status": 0,
+          "terminal_fragment": null,
+          "reward_terms": {
+            "alive": 1000.0,
+            "yaw_tracking": -0.21053853199557745,
+            "beta_risk": 0.0,
+            "speed_tracking": -0.007061996236053622,
+            "control_effort": -0.6468203798383738,
+            "control_rate": -0.02953823489190486,
+            "failure": 0.0
+          },
+          "freeze": {
+            "before": {
+              "actor": "48608d7011f7cb6179172c521be43e3a334990eda5b87cb038f126e350414685",
+              "predictor": "e4aaa91834ea11430bb4bff0e60acbf0c3acf25868c13bb95b784dfba5a9e87b"
+            },
+            "after": {
+              "actor": "48608d7011f7cb6179172c521be43e3a334990eda5b87cb038f126e350414685",
+              "predictor": "e4aaa91834ea11430bb4bff0e60acbf0c3acf25868c13bb95b784dfba5a9e87b"
+            },
+            "actor_unchanged": true,
+            "predictor_unchanged": true,
+            "all_networks_eval": true,
+            "all_parameters_frozen": true,
+            "checkpoint_before": "902fc49aae60b9be6da2e69482f1365c31dc5b82facc2a20cc28b40bc9c3fac7",
+            "checkpoint_after": "902fc49aae60b9be6da2e69482f1365c31dc5b82facc2a20cc28b40bc9c3fac7",
+            "checkpoint_unchanged": true,
+            "inherited_sac_updates": 990001,
+            "new_sac_updates": 0,
+            "predictor_updates": 0,
+            "optimizer_objects_created": false,
+            "replay_object_created": false,
+            "original_sources_unchanged": true,
+            "predictor_package_unchanged": true,
+            "entrypoint_unchanged": true
+          },
+          "npz_sha256": "8497a6b36bccbef394999773e3ad69acc8ffa9ec52e58b0dac42667156cb72b1",
+          "metric_convention": "y[t+1] minus reference used over [t,t+1]; phase positive means yaw leads reference; full-window harmonic includes startup; constraint counts count scalar violations"
+        },
+        "steering_only": {
+          "run": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\channel_diagnosis_20261102_020850\\A_steering_only",
+          "intervention": "steering_only",
+          "config": {
+            "runtime": {
+              "rl_root": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\vendor\\rl_yuran_runtime",
+              "predictor_package": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\exports\\subnet_v51_20261027_seed42_release",
+              "carsim_database": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\artifacts_local\\deployment_20261030_155347\\database",
+              "native_work_root": "D:\\ZY\\03_wm-control\\carsim_native_runtime",
+              "solver_path": "D:\\Apps\\Carsim_Trucksim_Prog\\CarSim2024.1_Prog\\Programs\\solvers\\carsim_64.dll",
+              "program_directory": "D:\\Apps\\Carsim_Trucksim_Prog\\CarSim2024.1_Prog",
+              "product_version": "2024.1",
+              "device": "cuda:0",
+              "predictor_device": "cpu"
+            },
+            "vehicle": {
+              "wheelbase_m": 2.91,
+              "wheel_radius_m": 0.325,
+              "steer_ratio": 18.46,
+              "torque_limit_nm": 280.0,
+              "steering_limit_deg": 81.0,
+              "mu": 0.9
+            },
+            "control": {
+              "dt": 0.02,
+              "max_steps": 1000,
+              "initial_speed_kph": 30.0
+            },
+            "longitudinal": {
+              "kp": 400.0,
+              "ki": 40.0,
+              "torque_rate_nm_s": 2000.0,
+              "feedforward_nm": 0.0
+            },
+            "residual": {
+              "torque_limit_nm": 80.0,
+              "torque_rate_nm_s": 800.0,
+              "steering_limit_deg": 10.0,
+              "steering_rate_deg_s": 60.0
+            },
+            "reference": {
+              "time_constant_s": 0.15
+            },
+            "scenario": {
+              "kind": "sine",
+              "target_speed_kph": 30.0,
+              "steering_amplitude_deg": 35.0,
+              "frequency_hz": 0.3,
+              "start_s": 1.0,
+              "ramp_s": 0.5,
+              "seed": 42
+            },
+            "observation": {
+              "mode": "predictive"
+            },
+            "reward": {
+              "yaw_weight": 1.0,
+              "beta_weight": 2.0,
+              "speed_weight": 0.1,
+              "effort_weight": 0.02,
+              "rate_weight": 0.01,
+              "yaw_scale_rad_s": 0.3,
+              "beta_scale_deg": 3.0,
+              "speed_scale_mps": 5.0,
+              "failure_penalty": 25.0
+            },
+            "termination": {
+              "beta_limit_deg": 12.0,
+              "roll_limit_deg": 20.0,
+              "yaw_rate_limit_rad_s": 2.0,
+              "reverse_speed_mps": -2.0
+            },
+            "training": {
+              "episodes": 1,
+              "seed": 42,
+              "hidden_dim": 256,
+              "batch_size": 256,
+              "learning_starts": 10000,
+              "random_steps": 10000,
+              "capacity": 300000,
+              "save_every": 10,
+              "threads": 1,
+              "gamma": 0.99,
+              "tau": 0.005,
+              "actor_lr": 0.0003,
+              "critic_lr": 0.001,
+              "alpha_lr": 0.0003
+            }
+          },
+          "windows": {
+            "full": {
+              "samples": 1000,
+              "first_response_time_s": 0.04,
+              "last_response_time_s": 20.02,
+              "mse": 3.453882349618584e-05,
+              "rms": 0.005876974008466078,
+              "yaw_amplitude_ratio": 0.9660902826650638,
+              "yaw_phase_lead_deg": 5.0837928093692994,
+              "yaw_offset_rad_s": 0.003939200747917309,
+              "reference_offset_rad_s": 0.0035235069901319595,
+              "tracking_bias_rad_s": 0.00041569375778534936,
+              "harmonic_yaw": {
+                "amplitude": 0.08141632658344758,
+                "phase_deg": -121.08994855189056,
+                "offset": 0.003939200747917309,
+                "residual_rms": 0.014950617093097975
+              },
+              "harmonic_reference": {
+                "amplitude": 0.08427403529911501,
+                "phase_deg": -126.17374136125984,
+                "offset": 0.0035235069901319595,
+                "residual_rms": 0.01595144829365362
+              }
+            },
+            "steady": {
+              "samples": 751,
+              "first_response_time_s": 5.0200000000000005,
+              "last_response_time_s": 20.02,
+              "mse": 3.6462135072724447e-05,
+              "rms": 0.006038388449969449,
+              "yaw_amplitude_ratio": 0.9616910478664645,
+              "yaw_phase_lead_deg": 5.01958448430986,
+              "yaw_offset_rad_s": 0.0007644247747744248,
+              "reference_offset_rad_s": -3.84874748675379e-06,
+              "tracking_bias_rad_s": 0.0001711717935305853,
+              "harmonic_yaw": {
+                "amplitude": 0.08737629717878562,
+                "phase_deg": -122.02732021428736,
+                "offset": 0.0007644247747744248,
+                "residual_rms": 0.000589014335961911
+              },
+              "harmonic_reference": {
+                "amplitude": 0.09085693099944323,
+                "phase_deg": -127.04690469859722,
+                "offset": -3.84874748675379e-06,
+                "residual_rms": 0.00011920735644186683
+              }
+            }
+          },
+          "beta_peak_deg": 0.917951226234436,
+          "beta_over_3_deg_fraction": 0.0,
+          "beta_over_12_deg_fraction": 0.0,
+          "speed_error_kph": {
+            "rms": 0.15117575508471387,
+            "peak": 0.24979934692383027
+          },
+          "residual": {
+            "rms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.9190952127395626
+            ],
+            "peak": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              3.194456100463867
+            ]
+          },
+          "residual_rate": {
+            "rms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              3.7196586311742394
+            ],
+            "peak": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              9.299825876951218
+            ]
+          },
+          "physical_request_execution_difference": {
+            "rms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "actor_intervention_difference": {
+            "rms": [
+              0.05659633007682555,
+              0.047167787173480864,
+              0.035497797571690394,
+              0.0
+            ],
+            "peak": [
+              0.12668408453464508,
+              0.1035047098994255,
+              0.07555817067623138,
+              0.0
+            ]
+          },
+          "torque_projection_fraction": 0.0,
+          "steering_projection_fraction": 0.0,
+          "final_action": {
+            "rms": [
+              8.53025494963072,
+              8.53025494963072,
+              8.53025494963072,
+              8.53025494963072,
+              23.50666039903482
+            ],
+            "peak": [
+              9.273154131571552,
+              9.273154131571552,
+              9.273154131571552,
+              9.273154131571552,
+              34.562122144192806
+            ]
+          },
+          "zero_sum_max_abs_nm": 0.0,
+          "constraint_violations": {
+            "total_steering": 0,
+            "final_wheel_torque": 0,
+            "residual_torque": 0,
+            "residual_steering": 0,
+            "torque_slew": 0,
+            "steering_slew": 0,
+            "zero_sum": 0
+          },
+          "constraint_numeric_tolerance": 1e-06,
+          "valid_duration_s": 20.0,
+          "actual_duration_s": 20.0,
+          "terminal_reason": "time_limit",
+          "failed": false,
+          "native_status": 0,
+          "terminal_fragment": null,
+          "reward_terms": {
+            "alive": 1000.0,
+            "yaw_tracking": -0.3837647055131763,
+            "beta_risk": 0.0,
+            "speed_tracking": -0.007053737322664633,
+            "control_effort": -0.36829264355599045,
+            "control_rate": -0.019216472683984725,
+            "failure": 0.0
+          },
+          "freeze": {
+            "before": {
+              "actor": "48608d7011f7cb6179172c521be43e3a334990eda5b87cb038f126e350414685",
+              "predictor": "e4aaa91834ea11430bb4bff0e60acbf0c3acf25868c13bb95b784dfba5a9e87b"
+            },
+            "after": {
+              "actor": "48608d7011f7cb6179172c521be43e3a334990eda5b87cb038f126e350414685",
+              "predictor": "e4aaa91834ea11430bb4bff0e60acbf0c3acf25868c13bb95b784dfba5a9e87b"
+            },
+            "actor_unchanged": true,
+            "predictor_unchanged": true,
+            "all_networks_eval": true,
+            "all_parameters_frozen": true,
+            "checkpoint_before": "902fc49aae60b9be6da2e69482f1365c31dc5b82facc2a20cc28b40bc9c3fac7",
+            "checkpoint_after": "902fc49aae60b9be6da2e69482f1365c31dc5b82facc2a20cc28b40bc9c3fac7",
+            "checkpoint_unchanged": true,
+            "inherited_sac_updates": 990001,
+            "new_sac_updates": 0,
+            "predictor_updates": 0,
+            "optimizer_objects_created": false,
+            "replay_object_created": false,
+            "original_sources_unchanged": true,
+            "predictor_package_unchanged": true,
+            "entrypoint_unchanged": true
+          },
+          "npz_sha256": "f3c7d27ec05d9d455f4bcf42242125b54ff8a102cadce08b21815a518958db9e",
+          "metric_convention": "y[t+1] minus reference used over [t,t+1]; phase positive means yaw leads reference; full-window harmonic includes startup; constraint counts count scalar violations"
+        },
+        "torque_only": {
+          "run": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\channel_diagnosis_20261102_020850\\A_torque_only",
+          "intervention": "torque_only",
+          "config": {
+            "runtime": {
+              "rl_root": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\vendor\\rl_yuran_runtime",
+              "predictor_package": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\exports\\subnet_v51_20261027_seed42_release",
+              "carsim_database": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\artifacts_local\\deployment_20261030_155347\\database",
+              "native_work_root": "D:\\ZY\\03_wm-control\\carsim_native_runtime",
+              "solver_path": "D:\\Apps\\Carsim_Trucksim_Prog\\CarSim2024.1_Prog\\Programs\\solvers\\carsim_64.dll",
+              "program_directory": "D:\\Apps\\Carsim_Trucksim_Prog\\CarSim2024.1_Prog",
+              "product_version": "2024.1",
+              "device": "cuda:0",
+              "predictor_device": "cpu"
+            },
+            "vehicle": {
+              "wheelbase_m": 2.91,
+              "wheel_radius_m": 0.325,
+              "steer_ratio": 18.46,
+              "torque_limit_nm": 280.0,
+              "steering_limit_deg": 81.0,
+              "mu": 0.9
+            },
+            "control": {
+              "dt": 0.02,
+              "max_steps": 1000,
+              "initial_speed_kph": 30.0
+            },
+            "longitudinal": {
+              "kp": 400.0,
+              "ki": 40.0,
+              "torque_rate_nm_s": 2000.0,
+              "feedforward_nm": 0.0
+            },
+            "residual": {
+              "torque_limit_nm": 80.0,
+              "torque_rate_nm_s": 800.0,
+              "steering_limit_deg": 10.0,
+              "steering_rate_deg_s": 60.0
+            },
+            "reference": {
+              "time_constant_s": 0.15
+            },
+            "scenario": {
+              "kind": "sine",
+              "target_speed_kph": 30.0,
+              "steering_amplitude_deg": 35.0,
+              "frequency_hz": 0.3,
+              "start_s": 1.0,
+              "ramp_s": 0.5,
+              "seed": 42
+            },
+            "observation": {
+              "mode": "predictive"
+            },
+            "reward": {
+              "yaw_weight": 1.0,
+              "beta_weight": 2.0,
+              "speed_weight": 0.1,
+              "effort_weight": 0.02,
+              "rate_weight": 0.01,
+              "yaw_scale_rad_s": 0.3,
+              "beta_scale_deg": 3.0,
+              "speed_scale_mps": 5.0,
+              "failure_penalty": 25.0
+            },
+            "termination": {
+              "beta_limit_deg": 12.0,
+              "roll_limit_deg": 20.0,
+              "yaw_rate_limit_rad_s": 2.0,
+              "reverse_speed_mps": -2.0
+            },
+            "training": {
+              "episodes": 1,
+              "seed": 42,
+              "hidden_dim": 256,
+              "batch_size": 256,
+              "learning_starts": 10000,
+              "random_steps": 10000,
+              "capacity": 300000,
+              "save_every": 10,
+              "threads": 1,
+              "gamma": 0.99,
+              "tau": 0.005,
+              "actor_lr": 0.0003,
+              "critic_lr": 0.001,
+              "alpha_lr": 0.0003
+            }
+          },
+          "windows": {
+            "full": {
+              "samples": 1000,
+              "first_response_time_s": 0.04,
+              "last_response_time_s": 20.02,
+              "mse": 7.36379804722839e-05,
+              "rms": 0.008581257511127602,
+              "yaw_amplitude_ratio": 0.986703069034214,
+              "yaw_phase_lead_deg": 7.875751637027577,
+              "yaw_offset_rad_s": 0.0023164162817329277,
+              "reference_offset_rad_s": 0.0035234400159503865,
+              "tracking_bias_rad_s": -0.0012070237342174583,
+              "harmonic_yaw": {
+                "amplitude": 0.08315145694788706,
+                "phase_deg": -118.29836377682395,
+                "offset": 0.0023164162817329277,
+                "residual_rms": 0.015154379705854589
+              },
+              "harmonic_reference": {
+                "amplitude": 0.08427201612869796,
+                "phase_deg": -126.17411541385154,
+                "offset": 0.0035234400159503865,
+                "residual_rms": 0.015951089239301813
+              }
+            },
+            "steady": {
+              "samples": 751,
+              "first_response_time_s": 5.0200000000000005,
+              "last_response_time_s": 20.02,
+              "mse": 7.86785129318518e-05,
+              "rms": 0.008870090920157008,
+              "yaw_amplitude_ratio": 0.9808068868883101,
+              "yaw_phase_lead_deg": 7.8006936703715155,
+              "yaw_offset_rad_s": -0.0007824389422887434,
+              "reference_offset_rad_s": -3.845559332971149e-06,
+              "tracking_bias_rad_s": -0.001583115920108219,
+              "harmonic_yaw": {
+                "amplitude": 0.08911120579684469,
+                "phase_deg": -119.24659225375936,
+                "offset": -0.0007824389422887434,
+                "residual_rms": 0.0006782667315020084
+              },
+              "harmonic_reference": {
+                "amplitude": 0.09085499601206641,
+                "phase_deg": -127.04728592413086,
+                "offset": -3.845559332971149e-06,
+                "residual_rms": 0.00011945639637483432
+              }
+            }
+          },
+          "beta_peak_deg": 0.9312334060668945,
+          "beta_over_3_deg_fraction": 0.0,
+          "beta_over_12_deg_fraction": 0.0,
+          "speed_error_kph": {
+            "rms": 0.15151361101077562,
+            "peak": 0.2511520385742209
+          },
+          "residual": {
+            "rms": [
+              18.317594759765754,
+              6.420493372099378,
+              9.671355067088294,
+              13.687431250725028,
+              0.0
+            ],
+            "peak": [
+              39.7129225730896,
+              12.803137302398682,
+              17.033434510231018,
+              22.265155911445618,
+              0.0
+            ]
+          },
+          "residual_rate": {
+            "rms": [
+              49.303793785022286,
+              18.813352077974987,
+              27.237216610270313,
+              28.280027816252257,
+              0.0
+            ],
+            "peak": [
+              225.717693567276,
+              369.80684846639633,
+              135.0080482661724,
+              90.02131223678589,
+              0.0
+            ]
+          },
+          "physical_request_execution_difference": {
+            "rms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "actor_intervention_difference": {
+            "rms": [
+              0.0,
+              0.0,
+              0.0,
+              0.029276051025441525
+            ],
+            "peak": [
+              0.0,
+              0.0,
+              0.0,
+              0.050733331590890884
+            ]
+          },
+          "torque_projection_fraction": 0.0,
+          "steering_projection_fraction": 0.0,
+          "final_action": {
+            "rms": [
+              22.777800159213236,
+              4.950469452860067,
+              12.19101411482891,
+              16.06174690541141,
+              23.959866311792265
+            ],
+            "peak": [
+              45.505067284902005,
+              11.069777444377483,
+              26.31855433781951,
+              28.620308423042392,
+              35.0
+            ]
+          },
+          "zero_sum_max_abs_nm": 0.0,
+          "constraint_violations": {
+            "total_steering": 0,
+            "final_wheel_torque": 0,
+            "residual_torque": 0,
+            "residual_steering": 0,
+            "torque_slew": 0,
+            "steering_slew": 0,
+            "zero_sum": 0
+          },
+          "constraint_numeric_tolerance": 1e-06,
+          "valid_duration_s": 20.0,
+          "actual_duration_s": 20.0,
+          "terminal_reason": "time_limit",
+          "failed": false,
+          "native_status": 0,
+          "terminal_fragment": null,
+          "reward_terms": {
+            "alive": 1000.0,
+            "yaw_tracking": -0.8181997830253765,
+            "beta_risk": 0.0,
+            "speed_tracking": -0.007085300716519935,
+            "control_effort": -0.25688980312546417,
+            "control_rate": -0.00845006296868873,
+            "failure": 0.0
+          },
+          "freeze": {
+            "before": {
+              "actor": "48608d7011f7cb6179172c521be43e3a334990eda5b87cb038f126e350414685",
+              "predictor": "e4aaa91834ea11430bb4bff0e60acbf0c3acf25868c13bb95b784dfba5a9e87b"
+            },
+            "after": {
+              "actor": "48608d7011f7cb6179172c521be43e3a334990eda5b87cb038f126e350414685",
+              "predictor": "e4aaa91834ea11430bb4bff0e60acbf0c3acf25868c13bb95b784dfba5a9e87b"
+            },
+            "actor_unchanged": true,
+            "predictor_unchanged": true,
+            "all_networks_eval": true,
+            "all_parameters_frozen": true,
+            "checkpoint_before": "902fc49aae60b9be6da2e69482f1365c31dc5b82facc2a20cc28b40bc9c3fac7",
+            "checkpoint_after": "902fc49aae60b9be6da2e69482f1365c31dc5b82facc2a20cc28b40bc9c3fac7",
+            "checkpoint_unchanged": true,
+            "inherited_sac_updates": 990001,
+            "new_sac_updates": 0,
+            "predictor_updates": 0,
+            "optimizer_objects_created": false,
+            "replay_object_created": false,
+            "original_sources_unchanged": true,
+            "predictor_package_unchanged": true,
+            "entrypoint_unchanged": true
+          },
+          "npz_sha256": "b774f33b01a754226c128d84cbc4048f6b5f9e45a5e2ff8987216f2b130ba55b",
+          "metric_convention": "y[t+1] minus reference used over [t,t+1]; phase positive means yaw leads reference; full-window harmonic includes startup; constraint counts count scalar violations"
+        }
+      },
+      "comparable_full_duration": true,
+      "mse_effects": {
+        "full": {
+          "J0": 0.00010470429832685013,
+          "JS": 3.453882349618584e-05,
+          "JT": 7.36379804722839e-05,
+          "JST": 1.8948467879601963e-05,
+          "steering": -7.016547483066428e-05,
+          "torque": -3.1066317854566225e-05,
+          "interaction": 1.547596223798235e-05,
+          "combined": -8.575583044724817e-05
+        },
+        "steady": {
+          "J0": 0.00011112006717484619,
+          "JS": 3.6462135072724447e-05,
+          "JT": 7.86785129318518e-05,
+          "JST": 2.0025889578075837e-05,
+          "steering": -7.465793210212175e-05,
+          "torque": -3.244155424299439e-05,
+          "interaction": 1.6005308748345785e-05,
+          "combined": -9.109417759677036e-05
+        }
+      }
+    },
+    {
+      "case": "B",
+      "source_case": "boundary_v55_a35_f03",
+      "modes": {
+        "zero_residual": {
+          "run": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\channel_diagnosis_20261102_020850\\B_zero_residual",
+          "intervention": "zero_residual",
+          "config": {
+            "runtime": {
+              "rl_root": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\vendor\\rl_yuran_runtime",
+              "predictor_package": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\exports\\subnet_v51_20261027_seed42_release",
+              "carsim_database": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\artifacts_local\\deployment_20261030_155347\\database",
+              "native_work_root": "D:\\ZY\\03_wm-control\\carsim_native_runtime",
+              "solver_path": "D:\\Apps\\Carsim_Trucksim_Prog\\CarSim2024.1_Prog\\Programs\\solvers\\carsim_64.dll",
+              "program_directory": "D:\\Apps\\Carsim_Trucksim_Prog\\CarSim2024.1_Prog",
+              "product_version": "2024.1",
+              "device": "cuda:0",
+              "predictor_device": "cpu"
+            },
+            "vehicle": {
+              "wheelbase_m": 2.91,
+              "wheel_radius_m": 0.325,
+              "steer_ratio": 18.46,
+              "torque_limit_nm": 280.0,
+              "steering_limit_deg": 81.0,
+              "mu": 0.9
+            },
+            "control": {
+              "dt": 0.02,
+              "max_steps": 1000,
+              "initial_speed_kph": 55.0
+            },
+            "longitudinal": {
+              "kp": 400.0,
+              "ki": 40.0,
+              "torque_rate_nm_s": 2000.0,
+              "feedforward_nm": 0.0
+            },
+            "residual": {
+              "torque_limit_nm": 80.0,
+              "torque_rate_nm_s": 800.0,
+              "steering_limit_deg": 10.0,
+              "steering_rate_deg_s": 60.0
+            },
+            "reference": {
+              "time_constant_s": 0.15
+            },
+            "scenario": {
+              "kind": "sine",
+              "target_speed_kph": 55.0,
+              "steering_amplitude_deg": 35.0,
+              "frequency_hz": 0.3,
+              "start_s": 1.0,
+              "ramp_s": 0.5,
+              "seed": 42
+            },
+            "observation": {
+              "mode": "predictive"
+            },
+            "reward": {
+              "yaw_weight": 1.0,
+              "beta_weight": 2.0,
+              "speed_weight": 0.1,
+              "effort_weight": 0.02,
+              "rate_weight": 0.01,
+              "yaw_scale_rad_s": 0.3,
+              "beta_scale_deg": 3.0,
+              "speed_scale_mps": 5.0,
+              "failure_penalty": 25.0
+            },
+            "termination": {
+              "beta_limit_deg": 12.0,
+              "roll_limit_deg": 20.0,
+              "yaw_rate_limit_rad_s": 2.0,
+              "reverse_speed_mps": -2.0
+            },
+            "training": {
+              "episodes": 1,
+              "seed": 42,
+              "hidden_dim": 256,
+              "batch_size": 256,
+              "learning_starts": 10000,
+              "random_steps": 10000,
+              "capacity": 300000,
+              "save_every": 10,
+              "threads": 1,
+              "gamma": 0.99,
+              "tau": 0.005,
+              "actor_lr": 0.0003,
+              "critic_lr": 0.001,
+              "alpha_lr": 0.0003
+            }
+          },
+          "windows": {
+            "full": {
+              "samples": 1000,
+              "first_response_time_s": 0.04,
+              "last_response_time_s": 20.02,
+              "mse": 0.0004086256152160643,
+              "rms": 0.0202144902289438,
+              "yaw_amplitude_ratio": 0.8676670176089214,
+              "yaw_phase_lead_deg": 7.246477700733919,
+              "yaw_offset_rad_s": 0.005050334829792197,
+              "reference_offset_rad_s": 0.006461028762566416,
+              "tracking_bias_rad_s": -0.0014106939327742257,
+              "harmonic_yaw": {
+                "amplitude": 0.13402767514652536,
+                "phase_deg": -118.92092733832938,
+                "offset": 0.005050334829792197,
+                "residual_rms": 0.02458514712143014
+              },
+              "harmonic_reference": {
+                "amplitude": 0.15446902144082061,
+                "phase_deg": -126.1674050390633,
+                "offset": 0.006461028762566416,
+                "residual_rms": 0.02923630443195471
+              }
+            },
+            "steady": {
+              "samples": 751,
+              "first_response_time_s": 5.0200000000000005,
+              "last_response_time_s": 20.02,
+              "mse": 0.00044744913633787897,
+              "rms": 0.021152993555000176,
+              "yaw_amplitude_ratio": 0.8630028446018646,
+              "yaw_phase_lead_deg": 7.178527408212858,
+              "yaw_offset_rad_s": -8.923422463710806e-06,
+              "reference_offset_rad_s": -6.449629215060648e-06,
+              "tracking_bias_rad_s": -0.0020101422207096232,
+              "harmonic_yaw": {
+                "amplitude": 0.14371839144421858,
+                "phase_deg": -119.86226313982503,
+                "offset": -8.923422463710806e-06,
+                "residual_rms": 0.0002812264525736036
+              },
+              "harmonic_reference": {
+                "amplitude": 0.16653292899691569,
+                "phase_deg": -127.04079054803788,
+                "offset": -6.449629215060648e-06,
+                "residual_rms": 0.0002304157743099205
+              }
+            }
+          },
+          "beta_peak_deg": 0.3752821087837219,
+          "beta_over_3_deg_fraction": 0.0,
+          "beta_over_12_deg_fraction": 0.0,
+          "speed_error_kph": {
+            "rms": 0.28998083696724947,
+            "peak": 0.48409919738769175
+          },
+          "residual": {
+            "rms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "residual_rate": {
+            "rms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "physical_request_execution_difference": {
+            "rms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "actor_intervention_difference": {
+            "rms": [
+              0.09245213045765657,
+              0.08212003468245521,
+              0.028979080333324036,
+              0.03837883959306421
+            ],
+            "peak": [
+              0.19524915516376495,
+              0.15341253578662872,
+              0.0744706466794014,
+              0.07491344213485718
+            ]
+          },
+          "torque_projection_fraction": 0.0,
+          "steering_projection_fraction": 0.0,
+          "final_action": {
+            "rms": [
+              16.36100560381357,
+              16.36100560381357,
+              16.36100560381357,
+              16.36100560381357,
+              23.959866311792265
+            ],
+            "peak": [
+              18.041339026556905,
+              18.041339026556905,
+              18.041339026556905,
+              18.041339026556905,
+              35.0
+            ]
+          },
+          "zero_sum_max_abs_nm": 0.0,
+          "constraint_violations": {
+            "total_steering": 0,
+            "final_wheel_torque": 0,
+            "residual_torque": 0,
+            "residual_steering": 0,
+            "torque_slew": 0,
+            "steering_slew": 0,
+            "zero_sum": 0
+          },
+          "constraint_numeric_tolerance": 1e-06,
+          "valid_duration_s": 20.0,
+          "actual_duration_s": 20.0,
+          "terminal_reason": "time_limit",
+          "failed": false,
+          "native_status": 0,
+          "terminal_fragment": null,
+          "reward_terms": {
+            "alive": 1000.0,
+            "yaw_tracking": -4.540284613511833,
+            "beta_risk": 0.0,
+            "speed_tracking": -0.025953359817353888,
+            "control_effort": 0.0,
+            "control_rate": 0.0,
+            "failure": 0.0
+          },
+          "freeze": {
+            "before": {
+              "actor": "48608d7011f7cb6179172c521be43e3a334990eda5b87cb038f126e350414685",
+              "predictor": "e4aaa91834ea11430bb4bff0e60acbf0c3acf25868c13bb95b784dfba5a9e87b"
+            },
+            "after": {
+              "actor": "48608d7011f7cb6179172c521be43e3a334990eda5b87cb038f126e350414685",
+              "predictor": "e4aaa91834ea11430bb4bff0e60acbf0c3acf25868c13bb95b784dfba5a9e87b"
+            },
+            "actor_unchanged": true,
+            "predictor_unchanged": true,
+            "all_networks_eval": true,
+            "all_parameters_frozen": true,
+            "checkpoint_before": "902fc49aae60b9be6da2e69482f1365c31dc5b82facc2a20cc28b40bc9c3fac7",
+            "checkpoint_after": "902fc49aae60b9be6da2e69482f1365c31dc5b82facc2a20cc28b40bc9c3fac7",
+            "checkpoint_unchanged": true,
+            "inherited_sac_updates": 990001,
+            "new_sac_updates": 0,
+            "predictor_updates": 0,
+            "optimizer_objects_created": false,
+            "replay_object_created": false,
+            "original_sources_unchanged": true,
+            "predictor_package_unchanged": true,
+            "entrypoint_unchanged": true
+          },
+          "npz_sha256": "f009fe58b8a93511648041d95953e5c6ff58920032afea084eb6a127b1eb70ea",
+          "metric_convention": "y[t+1] minus reference used over [t,t+1]; phase positive means yaw leads reference; full-window harmonic includes startup; constraint counts count scalar violations"
+        },
+        "full_policy": {
+          "run": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\channel_diagnosis_20261102_020850\\B_full_policy",
+          "intervention": "full_policy",
+          "config": {
+            "runtime": {
+              "rl_root": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\vendor\\rl_yuran_runtime",
+              "predictor_package": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\exports\\subnet_v51_20261027_seed42_release",
+              "carsim_database": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\artifacts_local\\deployment_20261030_155347\\database",
+              "native_work_root": "D:\\ZY\\03_wm-control\\carsim_native_runtime",
+              "solver_path": "D:\\Apps\\Carsim_Trucksim_Prog\\CarSim2024.1_Prog\\Programs\\solvers\\carsim_64.dll",
+              "program_directory": "D:\\Apps\\Carsim_Trucksim_Prog\\CarSim2024.1_Prog",
+              "product_version": "2024.1",
+              "device": "cuda:0",
+              "predictor_device": "cpu"
+            },
+            "vehicle": {
+              "wheelbase_m": 2.91,
+              "wheel_radius_m": 0.325,
+              "steer_ratio": 18.46,
+              "torque_limit_nm": 280.0,
+              "steering_limit_deg": 81.0,
+              "mu": 0.9
+            },
+            "control": {
+              "dt": 0.02,
+              "max_steps": 1000,
+              "initial_speed_kph": 55.0
+            },
+            "longitudinal": {
+              "kp": 400.0,
+              "ki": 40.0,
+              "torque_rate_nm_s": 2000.0,
+              "feedforward_nm": 0.0
+            },
+            "residual": {
+              "torque_limit_nm": 80.0,
+              "torque_rate_nm_s": 800.0,
+              "steering_limit_deg": 10.0,
+              "steering_rate_deg_s": 60.0
+            },
+            "reference": {
+              "time_constant_s": 0.15
+            },
+            "scenario": {
+              "kind": "sine",
+              "target_speed_kph": 55.0,
+              "steering_amplitude_deg": 35.0,
+              "frequency_hz": 0.3,
+              "start_s": 1.0,
+              "ramp_s": 0.5,
+              "seed": 42
+            },
+            "observation": {
+              "mode": "predictive"
+            },
+            "reward": {
+              "yaw_weight": 1.0,
+              "beta_weight": 2.0,
+              "speed_weight": 0.1,
+              "effort_weight": 0.02,
+              "rate_weight": 0.01,
+              "yaw_scale_rad_s": 0.3,
+              "beta_scale_deg": 3.0,
+              "speed_scale_mps": 5.0,
+              "failure_penalty": 25.0
+            },
+            "termination": {
+              "beta_limit_deg": 12.0,
+              "roll_limit_deg": 20.0,
+              "yaw_rate_limit_rad_s": 2.0,
+              "reverse_speed_mps": -2.0
+            },
+            "training": {
+              "episodes": 1,
+              "seed": 42,
+              "hidden_dim": 256,
+              "batch_size": 256,
+              "learning_starts": 10000,
+              "random_steps": 10000,
+              "capacity": 300000,
+              "save_every": 10,
+              "threads": 1,
+              "gamma": 0.99,
+              "tau": 0.005,
+              "actor_lr": 0.0003,
+              "critic_lr": 0.001,
+              "alpha_lr": 0.0003
+            }
+          },
+          "windows": {
+            "full": {
+              "samples": 1000,
+              "first_response_time_s": 0.04,
+              "last_response_time_s": 20.02,
+              "mse": 0.00042042527478627955,
+              "rms": 0.020504274549134373,
+              "yaw_amplitude_ratio": 0.8363492769652362,
+              "yaw_phase_lead_deg": 4.544233061260883,
+              "yaw_offset_rad_s": 0.005818476289727974,
+              "reference_offset_rad_s": 0.006459758169262606,
+              "tracking_bias_rad_s": -0.0006412818795346282,
+              "harmonic_yaw": {
+                "amplitude": 0.12919814044801825,
+                "phase_deg": -121.62380299712045,
+                "offset": 0.005818476289727974,
+                "residual_rms": 0.023620028614282394
+              },
+              "harmonic_reference": {
+                "amplitude": 0.1544786897130163,
+                "phase_deg": -126.16803605838133,
+                "offset": 0.006459758169262606,
+                "residual_rms": 0.029238595055732324
+              }
+            },
+            "steady": {
+              "samples": 751,
+              "first_response_time_s": 5.0200000000000005,
+              "last_response_time_s": 20.02,
+              "mse": 0.0004606224284418474,
+              "rms": 0.021462116122177875,
+              "yaw_amplitude_ratio": 0.8323518988136672,
+              "yaw_phase_lead_deg": 4.550322494577443,
+              "yaw_offset_rad_s": 0.0008329857751296632,
+              "reference_offset_rad_s": -7.995889527295796e-06,
+              "tracking_bias_rad_s": -0.0009417103250315583,
+              "harmonic_yaw": {
+                "amplitude": 0.1386222511417907,
+                "phase_deg": -122.49113080388783,
+                "offset": 0.0008329857751296632,
+                "residual_rms": 0.0007674471640847383
+              },
+              "harmonic_reference": {
+                "amplitude": 0.16654284244364184,
+                "phase_deg": -127.04145329846527,
+                "offset": -7.995889527295796e-06,
+                "residual_rms": 0.00022793327539898225
+              }
+            }
+          },
+          "beta_peak_deg": 0.3755533993244171,
+          "beta_over_3_deg_fraction": 0.0,
+          "beta_over_12_deg_fraction": 0.0,
+          "speed_error_kph": {
+            "rms": 0.287129479364245,
+            "peak": 0.47579765319823863
+          },
+          "residual": {
+            "rms": [
+              23.155465994818634,
+              8.337301161272757,
+              9.873919150406968,
+              10.944713041305246,
+              1.4723034278147622
+            ],
+            "peak": [
+              40.07277488708496,
+              13.669660091400146,
+              24.394006729125977,
+              21.48768126964569,
+              2.752314507961273
+            ]
+          },
+          "residual_rate": {
+            "rms": [
+              52.45530878754264,
+              19.97187113558981,
+              29.034014492968364,
+              19.97687694702589,
+              2.3937291816985624
+            ],
+            "peak": [
+              254.96356189250946,
+              450.45699179172516,
+              105.96868395805359,
+              97.41878695786,
+              6.729688961058855
+            ]
+          },
+          "physical_request_execution_difference": {
+            "rms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "actor_intervention_difference": {
+            "rms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "torque_projection_fraction": 0.0,
+          "steering_projection_fraction": 0.0,
+          "final_action": {
+            "rms": [
+              35.32973948070037,
+              9.356972315302858,
+              19.417214610202137,
+              12.658478648607861,
+              22.9952149834882
+            ],
+            "peak": [
+              56.77583419481896,
+              17.48706229527776,
+              41.96980296240898,
+              21.641550223032475,
+              34.41367771476507
+            ]
+          },
+          "zero_sum_max_abs_nm": 0.0,
+          "constraint_violations": {
+            "total_steering": 0,
+            "final_wheel_torque": 0,
+            "residual_torque": 0,
+            "residual_steering": 0,
+            "torque_slew": 0,
+            "steering_slew": 0,
+            "zero_sum": 0
+          },
+          "constraint_numeric_tolerance": 1e-06,
+          "valid_duration_s": 20.0,
+          "actual_duration_s": 20.0,
+          "terminal_reason": "time_limit",
+          "failed": false,
+          "native_status": 0,
+          "terminal_fragment": null,
+          "reward_terms": {
+            "alive": 1000.0,
+            "yaw_tracking": -4.671391942069778,
+            "beta_risk": 0.0,
+            "speed_tracking": -0.025445474666661208,
+            "control_effort": -0.538239308291546,
+            "control_rate": -0.016537320774979512,
+            "failure": 0.0
+          },
+          "freeze": {
+            "before": {
+              "actor": "48608d7011f7cb6179172c521be43e3a334990eda5b87cb038f126e350414685",
+              "predictor": "e4aaa91834ea11430bb4bff0e60acbf0c3acf25868c13bb95b784dfba5a9e87b"
+            },
+            "after": {
+              "actor": "48608d7011f7cb6179172c521be43e3a334990eda5b87cb038f126e350414685",
+              "predictor": "e4aaa91834ea11430bb4bff0e60acbf0c3acf25868c13bb95b784dfba5a9e87b"
+            },
+            "actor_unchanged": true,
+            "predictor_unchanged": true,
+            "all_networks_eval": true,
+            "all_parameters_frozen": true,
+            "checkpoint_before": "902fc49aae60b9be6da2e69482f1365c31dc5b82facc2a20cc28b40bc9c3fac7",
+            "checkpoint_after": "902fc49aae60b9be6da2e69482f1365c31dc5b82facc2a20cc28b40bc9c3fac7",
+            "checkpoint_unchanged": true,
+            "inherited_sac_updates": 990001,
+            "new_sac_updates": 0,
+            "predictor_updates": 0,
+            "optimizer_objects_created": false,
+            "replay_object_created": false,
+            "original_sources_unchanged": true,
+            "predictor_package_unchanged": true,
+            "entrypoint_unchanged": true
+          },
+          "npz_sha256": "0b92a51d1b93c093936c3117b78d5cf6a42aa49a149db1dd12a3fc5030e43b30",
+          "metric_convention": "y[t+1] minus reference used over [t,t+1]; phase positive means yaw leads reference; full-window harmonic includes startup; constraint counts count scalar violations"
+        },
+        "steering_only": {
+          "run": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\channel_diagnosis_20261102_020850\\B_steering_only",
+          "intervention": "steering_only",
+          "config": {
+            "runtime": {
+              "rl_root": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\vendor\\rl_yuran_runtime",
+              "predictor_package": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\exports\\subnet_v51_20261027_seed42_release",
+              "carsim_database": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\artifacts_local\\deployment_20261030_155347\\database",
+              "native_work_root": "D:\\ZY\\03_wm-control\\carsim_native_runtime",
+              "solver_path": "D:\\Apps\\Carsim_Trucksim_Prog\\CarSim2024.1_Prog\\Programs\\solvers\\carsim_64.dll",
+              "program_directory": "D:\\Apps\\Carsim_Trucksim_Prog\\CarSim2024.1_Prog",
+              "product_version": "2024.1",
+              "device": "cuda:0",
+              "predictor_device": "cpu"
+            },
+            "vehicle": {
+              "wheelbase_m": 2.91,
+              "wheel_radius_m": 0.325,
+              "steer_ratio": 18.46,
+              "torque_limit_nm": 280.0,
+              "steering_limit_deg": 81.0,
+              "mu": 0.9
+            },
+            "control": {
+              "dt": 0.02,
+              "max_steps": 1000,
+              "initial_speed_kph": 55.0
+            },
+            "longitudinal": {
+              "kp": 400.0,
+              "ki": 40.0,
+              "torque_rate_nm_s": 2000.0,
+              "feedforward_nm": 0.0
+            },
+            "residual": {
+              "torque_limit_nm": 80.0,
+              "torque_rate_nm_s": 800.0,
+              "steering_limit_deg": 10.0,
+              "steering_rate_deg_s": 60.0
+            },
+            "reference": {
+              "time_constant_s": 0.15
+            },
+            "scenario": {
+              "kind": "sine",
+              "target_speed_kph": 55.0,
+              "steering_amplitude_deg": 35.0,
+              "frequency_hz": 0.3,
+              "start_s": 1.0,
+              "ramp_s": 0.5,
+              "seed": 42
+            },
+            "observation": {
+              "mode": "predictive"
+            },
+            "reward": {
+              "yaw_weight": 1.0,
+              "beta_weight": 2.0,
+              "speed_weight": 0.1,
+              "effort_weight": 0.02,
+              "rate_weight": 0.01,
+              "yaw_scale_rad_s": 0.3,
+              "beta_scale_deg": 3.0,
+              "speed_scale_mps": 5.0,
+              "failure_penalty": 25.0
+            },
+            "termination": {
+              "beta_limit_deg": 12.0,
+              "roll_limit_deg": 20.0,
+              "yaw_rate_limit_rad_s": 2.0,
+              "reverse_speed_mps": -2.0
+            },
+            "training": {
+              "episodes": 1,
+              "seed": 42,
+              "hidden_dim": 256,
+              "batch_size": 256,
+              "learning_starts": 10000,
+              "random_steps": 10000,
+              "capacity": 300000,
+              "save_every": 10,
+              "threads": 1,
+              "gamma": 0.99,
+              "tau": 0.005,
+              "actor_lr": 0.0003,
+              "critic_lr": 0.001,
+              "alpha_lr": 0.0003
+            }
+          },
+          "windows": {
+            "full": {
+              "samples": 1000,
+              "first_response_time_s": 0.04,
+              "last_response_time_s": 20.02,
+              "mse": 0.0004820608246312177,
+              "rms": 0.02195588359941858,
+              "yaw_amplitude_ratio": 0.8346655232350655,
+              "yaw_phase_lead_deg": 5.989705230819993,
+              "yaw_offset_rad_s": 0.008415550666853962,
+              "reference_offset_rad_s": 0.006459248946221768,
+              "tracking_bias_rad_s": 0.001956301720632189,
+              "harmonic_yaw": {
+                "amplitude": 0.12893703444388535,
+                "phase_deg": -120.17826742582264,
+                "offset": 0.008415550666853962,
+                "residual_rms": 0.02334112640063975
+              },
+              "harmonic_reference": {
+                "amplitude": 0.1544774893110962,
+                "phase_deg": -126.16797265664265,
+                "offset": 0.006459248946221768,
+                "residual_rms": 0.02923846558237067
+              }
+            },
+            "steady": {
+              "samples": 751,
+              "first_response_time_s": 5.0200000000000005,
+              "last_response_time_s": 20.02,
+              "mse": 0.0005250929905212808,
+              "rms": 0.022914907604467464,
+              "yaw_amplitude_ratio": 0.8298028166881074,
+              "yaw_phase_lead_deg": 5.975036400409607,
+              "yaw_offset_rad_s": 0.0035819299518022873,
+              "reference_offset_rad_s": -8.45440123922736e-06,
+              "tracking_bias_rad_s": 0.0015815613674530014,
+              "harmonic_yaw": {
+                "amplitude": 0.13819677517055998,
+                "phase_deg": -121.0663676385028,
+                "offset": 0.0035819299518022873,
+                "residual_rms": 0.0005137506747038641
+              },
+              "harmonic_reference": {
+                "amplitude": 0.1665417041148742,
+                "phase_deg": -127.0414040389124,
+                "offset": -8.45440123922736e-06,
+                "residual_rms": 0.00022804390066384568
+              }
+            }
+          },
+          "beta_peak_deg": 0.36927443742752075,
+          "beta_over_3_deg_fraction": 0.0,
+          "beta_over_12_deg_fraction": 0.0,
+          "speed_error_kph": {
+            "rms": 0.2873240033213946,
+            "peak": 0.47581481933593395
+          },
+          "residual": {
+            "rms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.3427153868602788
+            ],
+            "peak": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              2.55454421043396
+            ]
+          },
+          "residual_rate": {
+            "rms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              2.114778331461057
+            ],
+            "peak": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              6.729688961058855
+            ]
+          },
+          "physical_request_execution_difference": {
+            "rms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "actor_intervention_difference": {
+            "rms": [
+              0.09920656305080798,
+              0.04656520915739762,
+              0.031182042630598174,
+              0.0
+            ],
+            "peak": [
+              0.18335117399692535,
+              0.08393264561891556,
+              0.07441967725753784,
+              0.0
+            ]
+          },
+          "torque_projection_fraction": 0.0,
+          "steering_projection_fraction": 0.0,
+          "final_action": {
+            "rms": [
+              16.212806152454135,
+              16.212806152454135,
+              16.212806152454135,
+              16.212806152454135,
+              23.090440770265527
+            ],
+            "peak": [
+              17.862974484761406,
+              17.862974484761406,
+              17.862974484761406,
+              17.862974484761406,
+              34.470307640731335
+            ]
+          },
+          "zero_sum_max_abs_nm": 0.0,
+          "constraint_violations": {
+            "total_steering": 0,
+            "final_wheel_torque": 0,
+            "residual_torque": 0,
+            "residual_steering": 0,
+            "torque_slew": 0,
+            "steering_slew": 0,
+            "zero_sum": 0
+          },
+          "constraint_numeric_tolerance": 1e-06,
+          "valid_duration_s": 20.0,
+          "actual_duration_s": 20.0,
+          "terminal_reason": "time_limit",
+          "failed": false,
+          "native_status": 0,
+          "terminal_fragment": null,
+          "reward_terms": {
+            "alive": 1000.0,
+            "yaw_tracking": -5.356231384791313,
+            "beta_risk": 0.0,
+            "speed_tracking": -0.025479963853281728,
+            "control_effort": -0.18028846101113424,
+            "control_rate": -0.006211510265579464,
+            "failure": 0.0
+          },
+          "freeze": {
+            "before": {
+              "actor": "48608d7011f7cb6179172c521be43e3a334990eda5b87cb038f126e350414685",
+              "predictor": "e4aaa91834ea11430bb4bff0e60acbf0c3acf25868c13bb95b784dfba5a9e87b"
+            },
+            "after": {
+              "actor": "48608d7011f7cb6179172c521be43e3a334990eda5b87cb038f126e350414685",
+              "predictor": "e4aaa91834ea11430bb4bff0e60acbf0c3acf25868c13bb95b784dfba5a9e87b"
+            },
+            "actor_unchanged": true,
+            "predictor_unchanged": true,
+            "all_networks_eval": true,
+            "all_parameters_frozen": true,
+            "checkpoint_before": "902fc49aae60b9be6da2e69482f1365c31dc5b82facc2a20cc28b40bc9c3fac7",
+            "checkpoint_after": "902fc49aae60b9be6da2e69482f1365c31dc5b82facc2a20cc28b40bc9c3fac7",
+            "checkpoint_unchanged": true,
+            "inherited_sac_updates": 990001,
+            "new_sac_updates": 0,
+            "predictor_updates": 0,
+            "optimizer_objects_created": false,
+            "replay_object_created": false,
+            "original_sources_unchanged": true,
+            "predictor_package_unchanged": true,
+            "entrypoint_unchanged": true
+          },
+          "npz_sha256": "628076ecbeade13af246ce4717f4bc5ca4833af576e7bcf0d728ef2648c008ab",
+          "metric_convention": "y[t+1] minus reference used over [t,t+1]; phase positive means yaw leads reference; full-window harmonic includes startup; constraint counts count scalar violations"
+        },
+        "torque_only": {
+          "run": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\channel_diagnosis_20261102_020850\\B_torque_only",
+          "intervention": "torque_only",
+          "config": {
+            "runtime": {
+              "rl_root": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\vendor\\rl_yuran_runtime",
+              "predictor_package": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\exports\\subnet_v51_20261027_seed42_release",
+              "carsim_database": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\artifacts_local\\deployment_20261030_155347\\database",
+              "native_work_root": "D:\\ZY\\03_wm-control\\carsim_native_runtime",
+              "solver_path": "D:\\Apps\\Carsim_Trucksim_Prog\\CarSim2024.1_Prog\\Programs\\solvers\\carsim_64.dll",
+              "program_directory": "D:\\Apps\\Carsim_Trucksim_Prog\\CarSim2024.1_Prog",
+              "product_version": "2024.1",
+              "device": "cuda:0",
+              "predictor_device": "cpu"
+            },
+            "vehicle": {
+              "wheelbase_m": 2.91,
+              "wheel_radius_m": 0.325,
+              "steer_ratio": 18.46,
+              "torque_limit_nm": 280.0,
+              "steering_limit_deg": 81.0,
+              "mu": 0.9
+            },
+            "control": {
+              "dt": 0.02,
+              "max_steps": 1000,
+              "initial_speed_kph": 55.0
+            },
+            "longitudinal": {
+              "kp": 400.0,
+              "ki": 40.0,
+              "torque_rate_nm_s": 2000.0,
+              "feedforward_nm": 0.0
+            },
+            "residual": {
+              "torque_limit_nm": 80.0,
+              "torque_rate_nm_s": 800.0,
+              "steering_limit_deg": 10.0,
+              "steering_rate_deg_s": 60.0
+            },
+            "reference": {
+              "time_constant_s": 0.15
+            },
+            "scenario": {
+              "kind": "sine",
+              "target_speed_kph": 55.0,
+              "steering_amplitude_deg": 35.0,
+              "frequency_hz": 0.3,
+              "start_s": 1.0,
+              "ramp_s": 0.5,
+              "seed": 42
+            },
+            "observation": {
+              "mode": "predictive"
+            },
+            "reward": {
+              "yaw_weight": 1.0,
+              "beta_weight": 2.0,
+              "speed_weight": 0.1,
+              "effort_weight": 0.02,
+              "rate_weight": 0.01,
+              "yaw_scale_rad_s": 0.3,
+              "beta_scale_deg": 3.0,
+              "speed_scale_mps": 5.0,
+              "failure_penalty": 25.0
+            },
+            "termination": {
+              "beta_limit_deg": 12.0,
+              "roll_limit_deg": 20.0,
+              "yaw_rate_limit_rad_s": 2.0,
+              "reverse_speed_mps": -2.0
+            },
+            "training": {
+              "episodes": 1,
+              "seed": 42,
+              "hidden_dim": 256,
+              "batch_size": 256,
+              "learning_starts": 10000,
+              "random_steps": 10000,
+              "capacity": 300000,
+              "save_every": 10,
+              "threads": 1,
+              "gamma": 0.99,
+              "tau": 0.005,
+              "actor_lr": 0.0003,
+              "critic_lr": 0.001,
+              "alpha_lr": 0.0003
+            }
+          },
+          "windows": {
+            "full": {
+              "samples": 1000,
+              "first_response_time_s": 0.04,
+              "last_response_time_s": 20.02,
+              "mse": 0.0003679874284169299,
+              "rms": 0.019182998420917672,
+              "yaw_amplitude_ratio": 0.8635375306366008,
+              "yaw_phase_lead_deg": 5.802528343243978,
+              "yaw_offset_rad_s": 0.0031201006900209867,
+              "reference_offset_rad_s": 0.0064615138468215585,
+              "tracking_bias_rad_s": -0.0033414131568005696,
+              "harmonic_yaw": {
+                "amplitude": 0.13339092914190148,
+                "phase_deg": -120.3649808433663,
+                "offset": 0.0031201006900209867,
+                "residual_rms": 0.024635488391146203
+              },
+              "harmonic_reference": {
+                "amplitude": 0.15447033210422892,
+                "phase_deg": -126.16750918661026,
+                "offset": 0.0064615138468215585,
+                "residual_rms": 0.029236466825174775
+              }
+            },
+            "steady": {
+              "samples": 751,
+              "first_response_time_s": 5.0200000000000005,
+              "last_response_time_s": 20.02,
+              "mse": 0.0004050627397062154,
+              "rms": 0.020126170517667175,
+              "yaw_amplitude_ratio": 0.8595925129229529,
+              "yaw_phase_lead_deg": 5.754681730587237,
+              "yaw_offset_rad_s": -0.002035715611321237,
+              "reference_offset_rad_s": -6.005370000394805e-06,
+              "tracking_bias_rad_s": -0.0038350477582056114,
+              "harmonic_yaw": {
+                "amplitude": 0.14315151733501696,
+                "phase_deg": -121.28619783525056,
+                "offset": -0.002035715611321237,
+                "residual_rms": 0.0006647167331211496
+              },
+              "harmonic_reference": {
+                "amplitude": 0.16653416029444632,
+                "phase_deg": -127.0408795658378,
+                "offset": -6.005370000394805e-06,
+                "residual_rms": 0.0002302081389964999
+              }
+            }
+          },
+          "beta_peak_deg": 0.3829791843891144,
+          "beta_over_3_deg_fraction": 0.0,
+          "beta_over_12_deg_fraction": 0.0,
+          "speed_error_kph": {
+            "rms": 0.28965127547411545,
+            "peak": 0.4838657379150355
+          },
+          "residual": {
+            "rms": [
+              21.7259582304829,
+              8.304281271182322,
+              12.210558230676126,
+              12.315198795790549,
+              0.0
+            ],
+            "peak": [
+              45.490314960479736,
+              14.170609712600708,
+              24.326740503311157,
+              21.208534836769104,
+              0.0
+            ]
+          },
+          "residual_rate": {
+            "rms": [
+              54.2567053252149,
+              20.085138332010793,
+              36.09581154355476,
+              26.413783785141522,
+              0.0
+            ],
+            "peak": [
+              254.96356189250946,
+              450.45699179172516,
+              114.28320407867432,
+              97.41878695786,
+              0.0
+            ]
+          },
+          "physical_request_execution_difference": {
+            "rms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "actor_intervention_difference": {
+            "rms": [
+              0.0,
+              0.0,
+              0.0,
+              0.03842859282212347
+            ],
+            "peak": [
+              0.0,
+              0.0,
+              0.0,
+              0.07221538573503494
+            ]
+          },
+          "torque_projection_fraction": 0.0,
+          "steering_projection_fraction": 0.0,
+          "final_action": {
+            "rms": [
+              33.90923479854024,
+              9.695431605140708,
+              17.36822654057161,
+              19.094127648640324,
+              23.959866311792265
+            ],
+            "peak": [
+              55.6236974398294,
+              17.992967610888854,
+              42.1298926936254,
+              32.66683536834171,
+              35.0
+            ]
+          },
+          "zero_sum_max_abs_nm": 0.0,
+          "constraint_violations": {
+            "total_steering": 0,
+            "final_wheel_torque": 0,
+            "residual_torque": 0,
+            "residual_steering": 0,
+            "torque_slew": 0,
+            "steering_slew": 0,
+            "zero_sum": 0
+          },
+          "constraint_numeric_tolerance": 1e-06,
+          "valid_duration_s": 20.0,
+          "actual_duration_s": 20.0,
+          "terminal_reason": "time_limit",
+          "failed": false,
+          "native_status": 0,
+          "terminal_fragment": null,
+          "reward_terms": {
+            "alive": 1000.0,
+            "yaw_tracking": -4.088749204632554,
+            "beta_risk": 0.0,
+            "speed_tracking": -0.025894401661661105,
+            "control_effort": -0.3288047664641286,
+            "control_rate": -0.010444918826951614,
+            "failure": 0.0
+          },
+          "freeze": {
+            "before": {
+              "actor": "48608d7011f7cb6179172c521be43e3a334990eda5b87cb038f126e350414685",
+              "predictor": "e4aaa91834ea11430bb4bff0e60acbf0c3acf25868c13bb95b784dfba5a9e87b"
+            },
+            "after": {
+              "actor": "48608d7011f7cb6179172c521be43e3a334990eda5b87cb038f126e350414685",
+              "predictor": "e4aaa91834ea11430bb4bff0e60acbf0c3acf25868c13bb95b784dfba5a9e87b"
+            },
+            "actor_unchanged": true,
+            "predictor_unchanged": true,
+            "all_networks_eval": true,
+            "all_parameters_frozen": true,
+            "checkpoint_before": "902fc49aae60b9be6da2e69482f1365c31dc5b82facc2a20cc28b40bc9c3fac7",
+            "checkpoint_after": "902fc49aae60b9be6da2e69482f1365c31dc5b82facc2a20cc28b40bc9c3fac7",
+            "checkpoint_unchanged": true,
+            "inherited_sac_updates": 990001,
+            "new_sac_updates": 0,
+            "predictor_updates": 0,
+            "optimizer_objects_created": false,
+            "replay_object_created": false,
+            "original_sources_unchanged": true,
+            "predictor_package_unchanged": true,
+            "entrypoint_unchanged": true
+          },
+          "npz_sha256": "b06fced95fa77c495eaa39a0d70c4caa9a6d86161860e72c8c6c1687954c550c",
+          "metric_convention": "y[t+1] minus reference used over [t,t+1]; phase positive means yaw leads reference; full-window harmonic includes startup; constraint counts count scalar violations"
+        }
+      },
+      "comparable_full_duration": true,
+      "mse_effects": {
+        "full": {
+          "J0": 0.0004086256152160643,
+          "JS": 0.0004820608246312177,
+          "JT": 0.0003679874284169299,
+          "JST": 0.00042042527478627955,
+          "steering": 7.343520941515341e-05,
+          "torque": -4.063818679913444e-05,
+          "interaction": -2.0997363045803736e-05,
+          "combined": 1.179965957021523e-05
+        },
+        "steady": {
+          "J0": 0.00044744913633787897,
+          "JS": 0.0005250929905212808,
+          "JT": 0.0004050627397062154,
+          "JST": 0.0004606224284418474,
+          "steering": 7.764385418340181e-05,
+          "torque": -4.2386396631663545e-05,
+          "interaction": -2.208416544776981e-05,
+          "combined": 1.3173292103968459e-05
+        }
+      }
+    },
+    {
+      "case": "C",
+      "source_case": "speed_v70_a35_f03",
+      "modes": {
+        "zero_residual": {
+          "run": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\channel_diagnosis_20261102_020850\\C_zero_residual",
+          "intervention": "zero_residual",
+          "config": {
+            "runtime": {
+              "rl_root": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\vendor\\rl_yuran_runtime",
+              "predictor_package": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\exports\\subnet_v51_20261027_seed42_release",
+              "carsim_database": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\artifacts_local\\deployment_20261030_155347\\database",
+              "native_work_root": "D:\\ZY\\03_wm-control\\carsim_native_runtime",
+              "solver_path": "D:\\Apps\\Carsim_Trucksim_Prog\\CarSim2024.1_Prog\\Programs\\solvers\\carsim_64.dll",
+              "program_directory": "D:\\Apps\\Carsim_Trucksim_Prog\\CarSim2024.1_Prog",
+              "product_version": "2024.1",
+              "device": "cuda:0",
+              "predictor_device": "cpu"
+            },
+            "vehicle": {
+              "wheelbase_m": 2.91,
+              "wheel_radius_m": 0.325,
+              "steer_ratio": 18.46,
+              "torque_limit_nm": 280.0,
+              "steering_limit_deg": 81.0,
+              "mu": 0.9
+            },
+            "control": {
+              "dt": 0.02,
+              "max_steps": 1000,
+              "initial_speed_kph": 70.0
+            },
+            "longitudinal": {
+              "kp": 400.0,
+              "ki": 40.0,
+              "torque_rate_nm_s": 2000.0,
+              "feedforward_nm": 0.0
+            },
+            "residual": {
+              "torque_limit_nm": 80.0,
+              "torque_rate_nm_s": 800.0,
+              "steering_limit_deg": 10.0,
+              "steering_rate_deg_s": 60.0
+            },
+            "reference": {
+              "time_constant_s": 0.15
+            },
+            "scenario": {
+              "kind": "sine",
+              "target_speed_kph": 70.0,
+              "steering_amplitude_deg": 35.0,
+              "frequency_hz": 0.3,
+              "start_s": 1.0,
+              "ramp_s": 0.5,
+              "seed": 42
+            },
+            "observation": {
+              "mode": "predictive"
+            },
+            "reward": {
+              "yaw_weight": 1.0,
+              "beta_weight": 2.0,
+              "speed_weight": 0.1,
+              "effort_weight": 0.02,
+              "rate_weight": 0.01,
+              "yaw_scale_rad_s": 0.3,
+              "beta_scale_deg": 3.0,
+              "speed_scale_mps": 5.0,
+              "failure_penalty": 25.0
+            },
+            "termination": {
+              "beta_limit_deg": 12.0,
+              "roll_limit_deg": 20.0,
+              "yaw_rate_limit_rad_s": 2.0,
+              "reverse_speed_mps": -2.0
+            },
+            "training": {
+              "episodes": 1,
+              "seed": 42,
+              "hidden_dim": 256,
+              "batch_size": 256,
+              "learning_starts": 10000,
+              "random_steps": 10000,
+              "capacity": 300000,
+              "save_every": 10,
+              "threads": 1,
+              "gamma": 0.99,
+              "tau": 0.005,
+              "actor_lr": 0.0003,
+              "critic_lr": 0.001,
+              "alpha_lr": 0.0003
+            }
+          },
+          "windows": {
+            "full": {
+              "samples": 1000,
+              "first_response_time_s": 0.04,
+              "last_response_time_s": 20.02,
+              "mse": 0.001207280188381136,
+              "rms": 0.034745937724878516,
+              "yaw_amplitude_ratio": 0.7858153804312287,
+              "yaw_phase_lead_deg": 6.960435092358864,
+              "yaw_offset_rad_s": 0.005847200387137732,
+              "reference_offset_rad_s": 0.008220296832499899,
+              "tracking_bias_rad_s": -0.002373096445362167,
+              "harmonic_yaw": {
+                "amplitude": 0.15438849559824092,
+                "phase_deg": -119.20138394181693,
+                "offset": 0.005847200387137732,
+                "residual_rms": 0.028371613578209658
+              },
+              "harmonic_reference": {
+                "amplitude": 0.19646917004031886,
+                "phase_deg": -126.16181903417578,
+                "offset": 0.008220296832499899,
+                "residual_rms": 0.037184464484999465
+              }
+            },
+            "steady": {
+              "samples": 751,
+              "first_response_time_s": 5.0200000000000005,
+              "last_response_time_s": 20.02,
+              "mse": 0.0013251077206626292,
+              "rms": 0.036402029073427065,
+              "yaw_amplitude_ratio": 0.78147938781416,
+              "yaw_phase_lead_deg": 6.904692558326332,
+              "yaw_offset_rad_s": -9.851812156291828e-06,
+              "reference_offset_rad_s": -8.996737675792676e-06,
+              "tracking_bias_rad_s": -0.0030720117131599143,
+              "harmonic_yaw": {
+                "amplitude": 0.16553877705189773,
+                "phase_deg": -120.13052905624433,
+                "offset": -9.851812156291828e-06,
+                "residual_rms": 0.0004577008310288769
+              },
+              "harmonic_reference": {
+                "amplitude": 0.21182743861603134,
+                "phase_deg": -127.03522161457066,
+                "offset": -8.996737675792676e-06,
+                "residual_rms": 0.00033536694017565925
+              }
+            }
+          },
+          "beta_peak_deg": 0.09075533598661423,
+          "beta_over_3_deg_fraction": 0.0,
+          "beta_over_12_deg_fraction": 0.0,
+          "speed_error_kph": {
+            "rms": 0.4201613206014972,
+            "peak": 0.7091461181640568
+          },
+          "residual": {
+            "rms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "residual_rate": {
+            "rms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "physical_request_execution_difference": {
+            "rms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "actor_intervention_difference": {
+            "rms": [
+              0.11197764713174109,
+              0.08646524396333762,
+              0.026953012121652863,
+              0.04855033753201694
+            ],
+            "peak": [
+              0.21316039562225342,
+              0.16518518328666687,
+              0.06863882392644882,
+              0.09158121794462204
+            ]
+          },
+          "torque_projection_fraction": 0.0,
+          "steering_projection_fraction": 0.0,
+          "final_action": {
+            "rms": [
+              23.692885801841218,
+              23.692885801841218,
+              23.692885801841218,
+              23.692885801841218,
+              23.959866311792265
+            ],
+            "peak": [
+              26.410408782958704,
+              26.410408782958704,
+              26.410408782958704,
+              26.410408782958704,
+              35.0
+            ]
+          },
+          "zero_sum_max_abs_nm": 0.0,
+          "constraint_violations": {
+            "total_steering": 0,
+            "final_wheel_torque": 0,
+            "residual_torque": 0,
+            "residual_steering": 0,
+            "torque_slew": 0,
+            "steering_slew": 0,
+            "zero_sum": 0
+          },
+          "constraint_numeric_tolerance": 1e-06,
+          "valid_duration_s": 20.0,
+          "actual_duration_s": 20.0,
+          "terminal_reason": "time_limit",
+          "failed": false,
+          "native_status": 0,
+          "terminal_fragment": null,
+          "reward_terms": {
+            "alive": 1000.0,
+            "yaw_tracking": -13.414224315345958,
+            "beta_risk": 0.0,
+            "speed_tracking": -0.05448627633629455,
+            "control_effort": 0.0,
+            "control_rate": 0.0,
+            "failure": 0.0
+          },
+          "freeze": {
+            "before": {
+              "actor": "48608d7011f7cb6179172c521be43e3a334990eda5b87cb038f126e350414685",
+              "predictor": "e4aaa91834ea11430bb4bff0e60acbf0c3acf25868c13bb95b784dfba5a9e87b"
+            },
+            "after": {
+              "actor": "48608d7011f7cb6179172c521be43e3a334990eda5b87cb038f126e350414685",
+              "predictor": "e4aaa91834ea11430bb4bff0e60acbf0c3acf25868c13bb95b784dfba5a9e87b"
+            },
+            "actor_unchanged": true,
+            "predictor_unchanged": true,
+            "all_networks_eval": true,
+            "all_parameters_frozen": true,
+            "checkpoint_before": "902fc49aae60b9be6da2e69482f1365c31dc5b82facc2a20cc28b40bc9c3fac7",
+            "checkpoint_after": "902fc49aae60b9be6da2e69482f1365c31dc5b82facc2a20cc28b40bc9c3fac7",
+            "checkpoint_unchanged": true,
+            "inherited_sac_updates": 990001,
+            "new_sac_updates": 0,
+            "predictor_updates": 0,
+            "optimizer_objects_created": false,
+            "replay_object_created": false,
+            "original_sources_unchanged": true,
+            "predictor_package_unchanged": true,
+            "entrypoint_unchanged": true
+          },
+          "npz_sha256": "1698d30de3ce6506e1f32c3f9678b00fe1e9697d77771dea5bdc62049c43b78c",
+          "metric_convention": "y[t+1] minus reference used over [t,t+1]; phase positive means yaw leads reference; full-window harmonic includes startup; constraint counts count scalar violations"
+        },
+        "full_policy": {
+          "run": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\channel_diagnosis_20261102_020850\\C_full_policy",
+          "intervention": "full_policy",
+          "config": {
+            "runtime": {
+              "rl_root": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\vendor\\rl_yuran_runtime",
+              "predictor_package": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\exports\\subnet_v51_20261027_seed42_release",
+              "carsim_database": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\artifacts_local\\deployment_20261030_155347\\database",
+              "native_work_root": "D:\\ZY\\03_wm-control\\carsim_native_runtime",
+              "solver_path": "D:\\Apps\\Carsim_Trucksim_Prog\\CarSim2024.1_Prog\\Programs\\solvers\\carsim_64.dll",
+              "program_directory": "D:\\Apps\\Carsim_Trucksim_Prog\\CarSim2024.1_Prog",
+              "product_version": "2024.1",
+              "device": "cuda:0",
+              "predictor_device": "cpu"
+            },
+            "vehicle": {
+              "wheelbase_m": 2.91,
+              "wheel_radius_m": 0.325,
+              "steer_ratio": 18.46,
+              "torque_limit_nm": 280.0,
+              "steering_limit_deg": 81.0,
+              "mu": 0.9
+            },
+            "control": {
+              "dt": 0.02,
+              "max_steps": 1000,
+              "initial_speed_kph": 70.0
+            },
+            "longitudinal": {
+              "kp": 400.0,
+              "ki": 40.0,
+              "torque_rate_nm_s": 2000.0,
+              "feedforward_nm": 0.0
+            },
+            "residual": {
+              "torque_limit_nm": 80.0,
+              "torque_rate_nm_s": 800.0,
+              "steering_limit_deg": 10.0,
+              "steering_rate_deg_s": 60.0
+            },
+            "reference": {
+              "time_constant_s": 0.15
+            },
+            "scenario": {
+              "kind": "sine",
+              "target_speed_kph": 70.0,
+              "steering_amplitude_deg": 35.0,
+              "frequency_hz": 0.3,
+              "start_s": 1.0,
+              "ramp_s": 0.5,
+              "seed": 42
+            },
+            "observation": {
+              "mode": "predictive"
+            },
+            "reward": {
+              "yaw_weight": 1.0,
+              "beta_weight": 2.0,
+              "speed_weight": 0.1,
+              "effort_weight": 0.02,
+              "rate_weight": 0.01,
+              "yaw_scale_rad_s": 0.3,
+              "beta_scale_deg": 3.0,
+              "speed_scale_mps": 5.0,
+              "failure_penalty": 25.0
+            },
+            "termination": {
+              "beta_limit_deg": 12.0,
+              "roll_limit_deg": 20.0,
+              "yaw_rate_limit_rad_s": 2.0,
+              "reverse_speed_mps": -2.0
+            },
+            "training": {
+              "episodes": 1,
+              "seed": 42,
+              "hidden_dim": 256,
+              "batch_size": 256,
+              "learning_starts": 10000,
+              "random_steps": 10000,
+              "capacity": 300000,
+              "save_every": 10,
+              "threads": 1,
+              "gamma": 0.99,
+              "tau": 0.005,
+              "actor_lr": 0.0003,
+              "critic_lr": 0.001,
+              "alpha_lr": 0.0003
+            }
+          },
+          "windows": {
+            "full": {
+              "samples": 1000,
+              "first_response_time_s": 0.04,
+              "last_response_time_s": 20.02,
+              "mse": 0.0013871710304802273,
+              "rms": 0.037244745004902734,
+              "yaw_amplitude_ratio": 0.7555819608881619,
+              "yaw_phase_lead_deg": 5.155644920603606,
+              "yaw_offset_rad_s": 0.006595325698304796,
+              "reference_offset_rad_s": 0.008218157780543203,
+              "tracking_bias_rad_s": -0.0016228320822384047,
+              "harmonic_yaw": {
+                "amplitude": 0.1484630199996197,
+                "phase_deg": -121.00740672159682,
+                "offset": 0.006595325698304796,
+                "residual_rms": 0.02709475246280607
+              },
+              "harmonic_reference": {
+                "amplitude": 0.19648830660952554,
+                "phase_deg": -126.16305164220041,
+                "offset": 0.008218157780543203,
+                "residual_rms": 0.03718895138713764
+              }
+            },
+            "steady": {
+              "samples": 751,
+              "first_response_time_s": 5.0200000000000005,
+              "last_response_time_s": 20.02,
+              "mse": 0.0015191654783659372,
+              "rms": 0.03897647339570292,
+              "yaw_amplitude_ratio": 0.7514582026886786,
+              "yaw_phase_lead_deg": 5.1672923973097795,
+              "yaw_offset_rad_s": 0.0009133073357298349,
+              "reference_offset_rad_s": -1.1547610673678932e-05,
+              "tracking_bias_rad_s": -0.0020586667648707386,
+              "harmonic_yaw": {
+                "amplitude": 0.15919427127473568,
+                "phase_deg": -121.86919787108661,
+                "offset": 0.0009133073357298349,
+                "residual_rms": 0.0009597205746838862
+              },
+              "harmonic_reference": {
+                "amplitude": 0.2118471402735998,
+                "phase_deg": -127.03649026839638,
+                "offset": -1.1547610673678932e-05,
+                "residual_rms": 0.0003297726126262887
+              }
+            }
+          },
+          "beta_peak_deg": 0.12639878690242767,
+          "beta_over_3_deg_fraction": 0.0,
+          "beta_over_12_deg_fraction": 0.0,
+          "speed_error_kph": {
+            "rms": 0.41376515792272717,
+            "peak": 0.6916160583496037
+          },
+          "residual": {
+            "rms": [
+              28.47112459090843,
+              11.010202733050802,
+              8.65707685924689,
+              12.529819092902121,
+              1.6272968561742056
+            ],
+            "peak": [
+              48.39362978935242,
+              15.160720944404602,
+              20.966144800186157,
+              23.723265528678894,
+              3.1042981147766113
+            ]
+          },
+          "residual_rate": {
+            "rms": [
+              49.03602413515717,
+              20.647585191673137,
+              28.608660016093737,
+              18.99104336981998,
+              2.4271166154207844
+            ],
+            "peak": [
+              284.08292680978775,
+              489.7840842604637,
+              114.46268856525421,
+              135.6433965265751,
+              9.930167347192764
+            ]
+          },
+          "physical_request_execution_difference": {
+            "rms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "actor_intervention_difference": {
+            "rms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "torque_projection_fraction": 0.0,
+          "steering_projection_fraction": 0.0,
+          "final_action": {
+            "rms": [
+              48.92380334292092,
+              13.629784555208234,
+              22.6557676108607,
+              15.802555911092316,
+              22.925267117043365
+            ],
+            "peak": [
+              70.21146518919176,
+              21.69199356502933,
+              45.67592211034538,
+              26.1975075177018,
+              34.97626577744135
+            ]
+          },
+          "zero_sum_max_abs_nm": 0.0,
+          "constraint_violations": {
+            "total_steering": 0,
+            "final_wheel_torque": 0,
+            "residual_torque": 0,
+            "residual_steering": 0,
+            "torque_slew": 0,
+            "steering_slew": 0,
+            "zero_sum": 0
+          },
+          "constraint_numeric_tolerance": 1e-06,
+          "valid_duration_s": 20.0,
+          "actual_duration_s": 20.0,
+          "terminal_reason": "time_limit",
+          "failed": false,
+          "native_status": 0,
+          "terminal_fragment": null,
+          "reward_terms": {
+            "alive": 1000.0,
+            "yaw_tracking": -15.413011449780306,
+            "beta_risk": 0.0,
+            "speed_tracking": -0.05284000182432695,
+            "control_effort": -0.7194074925074113,
+            "control_rate": -0.016013770563335056,
+            "failure": 0.0
+          },
+          "freeze": {
+            "before": {
+              "actor": "48608d7011f7cb6179172c521be43e3a334990eda5b87cb038f126e350414685",
+              "predictor": "e4aaa91834ea11430bb4bff0e60acbf0c3acf25868c13bb95b784dfba5a9e87b"
+            },
+            "after": {
+              "actor": "48608d7011f7cb6179172c521be43e3a334990eda5b87cb038f126e350414685",
+              "predictor": "e4aaa91834ea11430bb4bff0e60acbf0c3acf25868c13bb95b784dfba5a9e87b"
+            },
+            "actor_unchanged": true,
+            "predictor_unchanged": true,
+            "all_networks_eval": true,
+            "all_parameters_frozen": true,
+            "checkpoint_before": "902fc49aae60b9be6da2e69482f1365c31dc5b82facc2a20cc28b40bc9c3fac7",
+            "checkpoint_after": "902fc49aae60b9be6da2e69482f1365c31dc5b82facc2a20cc28b40bc9c3fac7",
+            "checkpoint_unchanged": true,
+            "inherited_sac_updates": 990001,
+            "new_sac_updates": 0,
+            "predictor_updates": 0,
+            "optimizer_objects_created": false,
+            "replay_object_created": false,
+            "original_sources_unchanged": true,
+            "predictor_package_unchanged": true,
+            "entrypoint_unchanged": true
+          },
+          "npz_sha256": "97005b80421fce8b5cdcad893c6535f2456d88b88f8a6e020ba9fc58fd541f6a",
+          "metric_convention": "y[t+1] minus reference used over [t,t+1]; phase positive means yaw leads reference; full-window harmonic includes startup; constraint counts count scalar violations"
+        },
+        "steering_only": {
+          "run": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\channel_diagnosis_20261102_020850\\C_steering_only",
+          "intervention": "steering_only",
+          "config": {
+            "runtime": {
+              "rl_root": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\vendor\\rl_yuran_runtime",
+              "predictor_package": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\exports\\subnet_v51_20261027_seed42_release",
+              "carsim_database": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\artifacts_local\\deployment_20261030_155347\\database",
+              "native_work_root": "D:\\ZY\\03_wm-control\\carsim_native_runtime",
+              "solver_path": "D:\\Apps\\Carsim_Trucksim_Prog\\CarSim2024.1_Prog\\Programs\\solvers\\carsim_64.dll",
+              "program_directory": "D:\\Apps\\Carsim_Trucksim_Prog\\CarSim2024.1_Prog",
+              "product_version": "2024.1",
+              "device": "cuda:0",
+              "predictor_device": "cpu"
+            },
+            "vehicle": {
+              "wheelbase_m": 2.91,
+              "wheel_radius_m": 0.325,
+              "steer_ratio": 18.46,
+              "torque_limit_nm": 280.0,
+              "steering_limit_deg": 81.0,
+              "mu": 0.9
+            },
+            "control": {
+              "dt": 0.02,
+              "max_steps": 1000,
+              "initial_speed_kph": 70.0
+            },
+            "longitudinal": {
+              "kp": 400.0,
+              "ki": 40.0,
+              "torque_rate_nm_s": 2000.0,
+              "feedforward_nm": 0.0
+            },
+            "residual": {
+              "torque_limit_nm": 80.0,
+              "torque_rate_nm_s": 800.0,
+              "steering_limit_deg": 10.0,
+              "steering_rate_deg_s": 60.0
+            },
+            "reference": {
+              "time_constant_s": 0.15
+            },
+            "scenario": {
+              "kind": "sine",
+              "target_speed_kph": 70.0,
+              "steering_amplitude_deg": 35.0,
+              "frequency_hz": 0.3,
+              "start_s": 1.0,
+              "ramp_s": 0.5,
+              "seed": 42
+            },
+            "observation": {
+              "mode": "predictive"
+            },
+            "reward": {
+              "yaw_weight": 1.0,
+              "beta_weight": 2.0,
+              "speed_weight": 0.1,
+              "effort_weight": 0.02,
+              "rate_weight": 0.01,
+              "yaw_scale_rad_s": 0.3,
+              "beta_scale_deg": 3.0,
+              "speed_scale_mps": 5.0,
+              "failure_penalty": 25.0
+            },
+            "termination": {
+              "beta_limit_deg": 12.0,
+              "roll_limit_deg": 20.0,
+              "yaw_rate_limit_rad_s": 2.0,
+              "reverse_speed_mps": -2.0
+            },
+            "training": {
+              "episodes": 1,
+              "seed": 42,
+              "hidden_dim": 256,
+              "batch_size": 256,
+              "learning_starts": 10000,
+              "random_steps": 10000,
+              "capacity": 300000,
+              "save_every": 10,
+              "threads": 1,
+              "gamma": 0.99,
+              "tau": 0.005,
+              "actor_lr": 0.0003,
+              "critic_lr": 0.001,
+              "alpha_lr": 0.0003
+            }
+          },
+          "windows": {
+            "full": {
+              "samples": 1000,
+              "first_response_time_s": 0.04,
+              "last_response_time_s": 20.02,
+              "mse": 0.0014439845695798014,
+              "rms": 0.03799979696761289,
+              "yaw_amplitude_ratio": 0.757959832040467,
+              "yaw_phase_lead_deg": 6.434956128165936,
+              "yaw_offset_rad_s": 0.010567753676445128,
+              "reference_offset_rad_s": 0.008216513231687856,
+              "tracking_bias_rad_s": 0.0023512404447572736,
+              "harmonic_yaw": {
+                "amplitude": 0.14892674261172534,
+                "phase_deg": -119.72775365314887,
+                "offset": 0.010567753676445128,
+                "residual_rms": 0.02681284320507431
+              },
+              "harmonic_reference": {
+                "amplitude": 0.19648368728301452,
+                "phase_deg": -126.16270978131482,
+                "offset": 0.008216513231687856,
+                "residual_rms": 0.03718835195078891
+              }
+            },
+            "steady": {
+              "samples": 751,
+              "first_response_time_s": 5.0200000000000005,
+              "last_response_time_s": 20.02,
+              "mse": 0.0015751688350194948,
+              "rms": 0.03968839673027237,
+              "yaw_amplitude_ratio": 0.7531201967731881,
+              "yaw_phase_lead_deg": 6.449055965231253,
+              "yaw_offset_rad_s": 0.005095367334831236,
+              "reference_offset_rad_s": -1.2993572736402781e-05,
+              "tracking_bias_rad_s": 0.0019168990656642712,
+              "harmonic_yaw": {
+                "amplitude": 0.15954302638717943,
+                "phase_deg": -120.58712567004217,
+                "offset": 0.005095367334831236,
+                "residual_rms": 0.0008916675451459001
+              },
+              "harmonic_reference": {
+                "amplitude": 0.2118427139130726,
+                "phase_deg": -127.03618163527341,
+                "offset": -1.2993572736402781e-05,
+                "residual_rms": 0.0003306122475609351
+              }
+            }
+          },
+          "beta_peak_deg": 0.08960592746734619,
+          "beta_over_3_deg_fraction": 0.0,
+          "beta_over_12_deg_fraction": 0.0,
+          "speed_error_kph": {
+            "rms": 0.41498376025281314,
+            "peak": 0.690805816650385
+          },
+          "residual": {
+            "rms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.3666471363336776
+            ],
+            "peak": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              2.5175833702087402
+            ]
+          },
+          "residual_rate": {
+            "rms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.9586586754110926
+            ],
+            "peak": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              9.930167347192764
+            ]
+          },
+          "physical_request_execution_difference": {
+            "rms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "actor_intervention_difference": {
+            "rms": [
+              0.13187278981917297,
+              0.03822669514607251,
+              0.029639377561309715,
+              0.0
+            ],
+            "peak": [
+              0.21849501132965088,
+              0.06290721893310547,
+              0.06950829178094864,
+              0.0
+            ]
+          },
+          "torque_projection_fraction": 0.0,
+          "steering_projection_fraction": 0.0,
+          "final_action": {
+            "rms": [
+              23.404559096063586,
+              23.404559096063586,
+              23.404559096063586,
+              23.404559096063586,
+              23.155134890274116
+            ],
+            "peak": [
+              26.133409881591547,
+              26.133409881591547,
+              26.133409881591547,
+              26.133409881591547,
+              35.12232337619984
+            ]
+          },
+          "zero_sum_max_abs_nm": 0.0,
+          "constraint_violations": {
+            "total_steering": 0,
+            "final_wheel_torque": 0,
+            "residual_torque": 0,
+            "residual_steering": 0,
+            "torque_slew": 0,
+            "steering_slew": 0,
+            "zero_sum": 0
+          },
+          "constraint_numeric_tolerance": 1e-06,
+          "valid_duration_s": 20.0,
+          "actual_duration_s": 20.0,
+          "terminal_reason": "time_limit",
+          "failed": false,
+          "native_status": 0,
+          "terminal_fragment": null,
+          "reward_terms": {
+            "alive": 1000.0,
+            "yaw_tracking": -16.04427299533114,
+            "beta_risk": 0.0,
+            "speed_tracking": -0.05315170409677911,
+            "control_effort": -0.18677243952490435,
+            "control_rate": -0.00532825528717102,
+            "failure": 0.0
+          },
+          "freeze": {
+            "before": {
+              "actor": "48608d7011f7cb6179172c521be43e3a334990eda5b87cb038f126e350414685",
+              "predictor": "e4aaa91834ea11430bb4bff0e60acbf0c3acf25868c13bb95b784dfba5a9e87b"
+            },
+            "after": {
+              "actor": "48608d7011f7cb6179172c521be43e3a334990eda5b87cb038f126e350414685",
+              "predictor": "e4aaa91834ea11430bb4bff0e60acbf0c3acf25868c13bb95b784dfba5a9e87b"
+            },
+            "actor_unchanged": true,
+            "predictor_unchanged": true,
+            "all_networks_eval": true,
+            "all_parameters_frozen": true,
+            "checkpoint_before": "902fc49aae60b9be6da2e69482f1365c31dc5b82facc2a20cc28b40bc9c3fac7",
+            "checkpoint_after": "902fc49aae60b9be6da2e69482f1365c31dc5b82facc2a20cc28b40bc9c3fac7",
+            "checkpoint_unchanged": true,
+            "inherited_sac_updates": 990001,
+            "new_sac_updates": 0,
+            "predictor_updates": 0,
+            "optimizer_objects_created": false,
+            "replay_object_created": false,
+            "original_sources_unchanged": true,
+            "predictor_package_unchanged": true,
+            "entrypoint_unchanged": true
+          },
+          "npz_sha256": "f2da7b53a6ef12e9a6cb76c9e0e70c90bfb19f70ca0bed0a0e6f73d802dbc367",
+          "metric_convention": "y[t+1] minus reference used over [t,t+1]; phase positive means yaw leads reference; full-window harmonic includes startup; constraint counts count scalar violations"
+        },
+        "torque_only": {
+          "run": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\channel_diagnosis_20261102_020850\\C_torque_only",
+          "intervention": "torque_only",
+          "config": {
+            "runtime": {
+              "rl_root": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\vendor\\rl_yuran_runtime",
+              "predictor_package": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\exports\\subnet_v51_20261027_seed42_release",
+              "carsim_database": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\artifacts_local\\deployment_20261030_155347\\database",
+              "native_work_root": "D:\\ZY\\03_wm-control\\carsim_native_runtime",
+              "solver_path": "D:\\Apps\\Carsim_Trucksim_Prog\\CarSim2024.1_Prog\\Programs\\solvers\\carsim_64.dll",
+              "program_directory": "D:\\Apps\\Carsim_Trucksim_Prog\\CarSim2024.1_Prog",
+              "product_version": "2024.1",
+              "device": "cuda:0",
+              "predictor_device": "cpu"
+            },
+            "vehicle": {
+              "wheelbase_m": 2.91,
+              "wheel_radius_m": 0.325,
+              "steer_ratio": 18.46,
+              "torque_limit_nm": 280.0,
+              "steering_limit_deg": 81.0,
+              "mu": 0.9
+            },
+            "control": {
+              "dt": 0.02,
+              "max_steps": 1000,
+              "initial_speed_kph": 70.0
+            },
+            "longitudinal": {
+              "kp": 400.0,
+              "ki": 40.0,
+              "torque_rate_nm_s": 2000.0,
+              "feedforward_nm": 0.0
+            },
+            "residual": {
+              "torque_limit_nm": 80.0,
+              "torque_rate_nm_s": 800.0,
+              "steering_limit_deg": 10.0,
+              "steering_rate_deg_s": 60.0
+            },
+            "reference": {
+              "time_constant_s": 0.15
+            },
+            "scenario": {
+              "kind": "sine",
+              "target_speed_kph": 70.0,
+              "steering_amplitude_deg": 35.0,
+              "frequency_hz": 0.3,
+              "start_s": 1.0,
+              "ramp_s": 0.5,
+              "seed": 42
+            },
+            "observation": {
+              "mode": "predictive"
+            },
+            "reward": {
+              "yaw_weight": 1.0,
+              "beta_weight": 2.0,
+              "speed_weight": 0.1,
+              "effort_weight": 0.02,
+              "rate_weight": 0.01,
+              "yaw_scale_rad_s": 0.3,
+              "beta_scale_deg": 3.0,
+              "speed_scale_mps": 5.0,
+              "failure_penalty": 25.0
+            },
+            "termination": {
+              "beta_limit_deg": 12.0,
+              "roll_limit_deg": 20.0,
+              "yaw_rate_limit_rad_s": 2.0,
+              "reverse_speed_mps": -2.0
+            },
+            "training": {
+              "episodes": 1,
+              "seed": 42,
+              "hidden_dim": 256,
+              "batch_size": 256,
+              "learning_starts": 10000,
+              "random_steps": 10000,
+              "capacity": 300000,
+              "save_every": 10,
+              "threads": 1,
+              "gamma": 0.99,
+              "tau": 0.005,
+              "actor_lr": 0.0003,
+              "critic_lr": 0.001,
+              "alpha_lr": 0.0003
+            }
+          },
+          "windows": {
+            "full": {
+              "samples": 1000,
+              "first_response_time_s": 0.04,
+              "last_response_time_s": 20.02,
+              "mse": 0.0012013905471677515,
+              "rms": 0.03466108115982177,
+              "yaw_amplitude_ratio": 0.7795948327175599,
+              "yaw_phase_lead_deg": 5.679377834405699,
+              "yaw_offset_rad_s": 0.002924391678694519,
+              "reference_offset_rad_s": 0.008221841946589727,
+              "tracking_bias_rad_s": -0.005297450267895215,
+              "harmonic_yaw": {
+                "amplitude": 0.15316996611665726,
+                "phase_deg": -120.48279083986903,
+                "offset": 0.002924391678694519,
+                "residual_rms": 0.028422745646572947
+              },
+              "harmonic_reference": {
+                "amplitude": 0.1964738088151866,
+                "phase_deg": -126.16216867427472,
+                "offset": 0.008221841946589727,
+                "residual_rms": 0.03718509429047606
+              }
+            },
+            "steady": {
+              "samples": 751,
+              "first_response_time_s": 5.0200000000000005,
+              "last_response_time_s": 20.02,
+              "mse": 0.0013220849741189709,
+              "rms": 0.03636048643952623,
+              "yaw_amplitude_ratio": 0.7758539823439708,
+              "yaw_phase_lead_deg": 5.628173497189437,
+              "yaw_offset_rad_s": -0.0030638288266418567,
+              "reference_offset_rad_s": -7.594563244339714e-06,
+              "tracking_bias_rad_s": -0.005939893100178615,
+              "harmonic_yaw": {
+                "amplitude": 0.1643506487434633,
+                "phase_deg": -121.4073621961971,
+                "offset": -0.0030638288266418567,
+                "residual_rms": 0.0007139035593541498
+              },
+              "harmonic_reference": {
+                "amplitude": 0.21183193291982008,
+                "phase_deg": -127.03553569338654,
+                "offset": -7.594563244339714e-06,
+                "residual_rms": 0.0003344738783584983
+              }
+            }
+          },
+          "beta_peak_deg": 0.12740229070186615,
+          "beta_over_3_deg_fraction": 0.0,
+          "beta_over_12_deg_fraction": 0.0,
+          "speed_error_kph": {
+            "rms": 0.41880917830525544,
+            "peak": 0.7091735839843694
+          },
+          "residual": {
+            "rms": [
+              23.582142940419196,
+              10.316145781448506,
+              11.892868269690469,
+              12.480266632396159,
+              0.0
+            ],
+            "peak": [
+              48.38783860206604,
+              14.768590927124023,
+              20.438480377197266,
+              22.007229328155518,
+              0.0
+            ]
+          },
+          "residual_rate": {
+            "rms": [
+              46.969553119541104,
+              20.478784517765792,
+              33.16953926683957,
+              28.57645025086859,
+              0.0
+            ],
+            "peak": [
+              284.08292680978775,
+              489.7840842604637,
+              113.32616209983826,
+              135.6433965265751,
+              0.0
+            ]
+          },
+          "physical_request_execution_difference": {
+            "rms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "actor_intervention_difference": {
+            "rms": [
+              0.0,
+              0.0,
+              0.0,
+              0.050469762067669816
+            ],
+            "peak": [
+              0.0,
+              0.0,
+              0.0,
+              0.094405896961689
+            ]
+          },
+          "torque_projection_fraction": 0.0,
+          "steering_projection_fraction": 0.0,
+          "final_action": {
+            "rms": [
+              43.957423702614236,
+              14.535868932088626,
+              20.90243921931153,
+              24.70445051376605,
+              23.959866311792265
+            ],
+            "peak": [
+              65.46158509784246,
+              22.275419590208013,
+              45.472895505692975,
+              40.144059544139175,
+              35.0
+            ]
+          },
+          "zero_sum_max_abs_nm": 0.0,
+          "constraint_violations": {
+            "total_steering": 0,
+            "final_wheel_torque": 0,
+            "residual_torque": 0,
+            "residual_steering": 0,
+            "torque_slew": 0,
+            "steering_slew": 0,
+            "zero_sum": 0
+          },
+          "constraint_numeric_tolerance": 1e-06,
+          "valid_duration_s": 20.0,
+          "actual_duration_s": 20.0,
+          "terminal_reason": "time_limit",
+          "failed": false,
+          "native_status": 0,
+          "terminal_fragment": null,
+          "reward_terms": {
+            "alive": 1000.0,
+            "yaw_tracking": -13.348783857419463,
+            "beta_risk": 0.0,
+            "speed_tracking": -0.05413615056565528,
+            "control_effort": -0.37489753919623875,
+            "control_rate": -0.00887178003845553,
+            "failure": 0.0
+          },
+          "freeze": {
+            "before": {
+              "actor": "48608d7011f7cb6179172c521be43e3a334990eda5b87cb038f126e350414685",
+              "predictor": "e4aaa91834ea11430bb4bff0e60acbf0c3acf25868c13bb95b784dfba5a9e87b"
+            },
+            "after": {
+              "actor": "48608d7011f7cb6179172c521be43e3a334990eda5b87cb038f126e350414685",
+              "predictor": "e4aaa91834ea11430bb4bff0e60acbf0c3acf25868c13bb95b784dfba5a9e87b"
+            },
+            "actor_unchanged": true,
+            "predictor_unchanged": true,
+            "all_networks_eval": true,
+            "all_parameters_frozen": true,
+            "checkpoint_before": "902fc49aae60b9be6da2e69482f1365c31dc5b82facc2a20cc28b40bc9c3fac7",
+            "checkpoint_after": "902fc49aae60b9be6da2e69482f1365c31dc5b82facc2a20cc28b40bc9c3fac7",
+            "checkpoint_unchanged": true,
+            "inherited_sac_updates": 990001,
+            "new_sac_updates": 0,
+            "predictor_updates": 0,
+            "optimizer_objects_created": false,
+            "replay_object_created": false,
+            "original_sources_unchanged": true,
+            "predictor_package_unchanged": true,
+            "entrypoint_unchanged": true
+          },
+          "npz_sha256": "8d5e9a6044c196ab1ae98c4d99aa45cfa384a222fbc694a9997dde6e99fedf1d",
+          "metric_convention": "y[t+1] minus reference used over [t,t+1]; phase positive means yaw leads reference; full-window harmonic includes startup; constraint counts count scalar violations"
+        }
+      },
+      "comparable_full_duration": true,
+      "mse_effects": {
+        "full": {
+          "J0": 0.001207280188381136,
+          "JS": 0.0014439845695798014,
+          "JT": 0.0012013905471677515,
+          "JST": 0.0013871710304802273,
+          "steering": 0.00023670438119866542,
+          "torque": -5.889641213384497e-06,
+          "interaction": -5.092389788618969e-05,
+          "combined": 0.00017989084209909124
+        },
+        "steady": {
+          "J0": 0.0013251077206626292,
+          "JS": 0.0015751688350194948,
+          "JT": 0.0013220849741189709,
+          "JST": 0.0015191654783659372,
+          "steering": 0.00025006111435686555,
+          "torque": -3.0227465436583664e-06,
+          "interaction": -5.298061010989923e-05,
+          "combined": 0.00019405775770330795
+        }
+      }
+    },
+    {
+      "case": "D",
+      "source_case": "frequency_v60_a50_f07",
+      "modes": {
+        "zero_residual": {
+          "run": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\channel_diagnosis_20261102_020850\\D_zero_residual",
+          "intervention": "zero_residual",
+          "config": {
+            "runtime": {
+              "rl_root": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\vendor\\rl_yuran_runtime",
+              "predictor_package": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\exports\\subnet_v51_20261027_seed42_release",
+              "carsim_database": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\artifacts_local\\deployment_20261030_155347\\database",
+              "native_work_root": "D:\\ZY\\03_wm-control\\carsim_native_runtime",
+              "solver_path": "D:\\Apps\\Carsim_Trucksim_Prog\\CarSim2024.1_Prog\\Programs\\solvers\\carsim_64.dll",
+              "program_directory": "D:\\Apps\\Carsim_Trucksim_Prog\\CarSim2024.1_Prog",
+              "product_version": "2024.1",
+              "device": "cuda:0",
+              "predictor_device": "cpu"
+            },
+            "vehicle": {
+              "wheelbase_m": 2.91,
+              "wheel_radius_m": 0.325,
+              "steer_ratio": 18.46,
+              "torque_limit_nm": 280.0,
+              "steering_limit_deg": 81.0,
+              "mu": 0.9
+            },
+            "control": {
+              "dt": 0.02,
+              "max_steps": 1000,
+              "initial_speed_kph": 60.0
+            },
+            "longitudinal": {
+              "kp": 400.0,
+              "ki": 40.0,
+              "torque_rate_nm_s": 2000.0,
+              "feedforward_nm": 0.0
+            },
+            "residual": {
+              "torque_limit_nm": 80.0,
+              "torque_rate_nm_s": 800.0,
+              "steering_limit_deg": 10.0,
+              "steering_rate_deg_s": 60.0
+            },
+            "reference": {
+              "time_constant_s": 0.15
+            },
+            "scenario": {
+              "kind": "sine",
+              "target_speed_kph": 60.0,
+              "steering_amplitude_deg": 50.0,
+              "frequency_hz": 0.7,
+              "start_s": 1.0,
+              "ramp_s": 0.5,
+              "seed": 42
+            },
+            "observation": {
+              "mode": "predictive"
+            },
+            "reward": {
+              "yaw_weight": 1.0,
+              "beta_weight": 2.0,
+              "speed_weight": 0.1,
+              "effort_weight": 0.02,
+              "rate_weight": 0.01,
+              "yaw_scale_rad_s": 0.3,
+              "beta_scale_deg": 3.0,
+              "speed_scale_mps": 5.0,
+              "failure_penalty": 25.0
+            },
+            "termination": {
+              "beta_limit_deg": 12.0,
+              "roll_limit_deg": 20.0,
+              "yaw_rate_limit_rad_s": 2.0,
+              "reverse_speed_mps": -2.0
+            },
+            "training": {
+              "episodes": 1,
+              "seed": 42,
+              "hidden_dim": 256,
+              "batch_size": 256,
+              "learning_starts": 10000,
+              "random_steps": 10000,
+              "capacity": 300000,
+              "save_every": 10,
+              "threads": 1,
+              "gamma": 0.99,
+              "tau": 0.005,
+              "actor_lr": 0.0003,
+              "critic_lr": 0.001,
+              "alpha_lr": 0.0003
+            }
+          },
+          "windows": {
+            "full": {
+              "samples": 1000,
+              "first_response_time_s": 0.04,
+              "last_response_time_s": 20.02,
+              "mse": 0.0013716979012013148,
+              "rms": 0.03703644017992705,
+              "yaw_amplitude_ratio": 0.9521318138560477,
+              "yaw_phase_lead_deg": 13.857056137630707,
+              "yaw_offset_rad_s": 0.0009283062933557323,
+              "reference_offset_rad_s": 0.0005547310108616338,
+              "tracking_bias_rad_s": 0.0003735752824940758,
+              "harmonic_yaw": {
+                "amplitude": 0.19959644060596923,
+                "phase_deg": 81.22306385231039,
+                "offset": 0.0009283062933557323,
+                "residual_rms": 0.035364617303433724
+              },
+              "harmonic_reference": {
+                "amplitude": 0.2096311011787556,
+                "phase_deg": 67.36600771467968,
+                "offset": 0.0005547310108616338,
+                "residual_rms": 0.038237429044606606
+              }
+            },
+            "steady": {
+              "samples": 751,
+              "first_response_time_s": 5.0200000000000005,
+              "last_response_time_s": 20.02,
+              "mse": 0.0014945836808356403,
+              "rms": 0.038659845845989096,
+              "yaw_amplitude_ratio": 0.9475595275743398,
+              "yaw_phase_lead_deg": 13.996059675554534,
+              "yaw_offset_rad_s": -3.159645136863176e-06,
+              "reference_offset_rad_s": 3.2301676467783036e-06,
+              "tracking_bias_rad_s": 0.001647324773908245,
+              "harmonic_yaw": {
+                "amplitude": 0.21326753640277527,
+                "phase_deg": 80.97894952224023,
+                "offset": -3.159645136863176e-06,
+                "residual_rms": 0.001377602575743012
+              },
+              "harmonic_reference": {
+                "amplitude": 0.2250703308832949,
+                "phase_deg": 66.98288984668568,
+                "offset": 3.2301676467783036e-06,
+                "residual_rms": 0.00037393787821590605
+              }
+            }
+          },
+          "beta_peak_deg": 0.3184446394443512,
+          "beta_over_3_deg_fraction": 0.0,
+          "beta_over_12_deg_fraction": 0.0,
+          "speed_error_kph": {
+            "rms": 0.37759084335175747,
+            "peak": 0.6293952941894574
+          },
+          "residual": {
+            "rms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "residual_rate": {
+            "rms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "physical_request_execution_difference": {
+            "rms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "actor_intervention_difference": {
+            "rms": [
+              0.20034645703425663,
+              0.23132516913541748,
+              0.11594485248709098,
+              0.10914368621289838
+            ],
+            "peak": [
+              0.43672043085098267,
+              0.527050793170929,
+              0.2580191195011139,
+              0.22126063704490662
+            ]
+          },
+          "torque_projection_fraction": 0.0,
+          "steering_projection_fraction": 0.0,
+          "final_action": {
+            "rms": [
+              21.30649255070111,
+              21.30649255070111,
+              21.30649255070111,
+              21.30649255070111,
+              34.24714387063416
+            ],
+            "peak": [
+              23.53789672851583,
+              23.53789672851583,
+              23.53789672851583,
+              23.53789672851583,
+              50.0
+            ]
+          },
+          "zero_sum_max_abs_nm": 0.0,
+          "constraint_violations": {
+            "total_steering": 0,
+            "final_wheel_torque": 0,
+            "residual_torque": 0,
+            "residual_steering": 0,
+            "torque_slew": 0,
+            "steering_slew": 0,
+            "zero_sum": 0
+          },
+          "constraint_numeric_tolerance": 1e-06,
+          "valid_duration_s": 20.0,
+          "actual_duration_s": 20.0,
+          "terminal_reason": "time_limit",
+          "failed": false,
+          "native_status": 0,
+          "terminal_fragment": null,
+          "reward_terms": {
+            "alive": 1000.0,
+            "yaw_tracking": -15.241087791125738,
+            "beta_risk": 0.0,
+            "speed_tracking": -0.04400458178490474,
+            "control_effort": 0.0,
+            "control_rate": 0.0,
+            "failure": 0.0
+          },
+          "freeze": {
+            "before": {
+              "actor": "48608d7011f7cb6179172c521be43e3a334990eda5b87cb038f126e350414685",
+              "predictor": "e4aaa91834ea11430bb4bff0e60acbf0c3acf25868c13bb95b784dfba5a9e87b"
+            },
+            "after": {
+              "actor": "48608d7011f7cb6179172c521be43e3a334990eda5b87cb038f126e350414685",
+              "predictor": "e4aaa91834ea11430bb4bff0e60acbf0c3acf25868c13bb95b784dfba5a9e87b"
+            },
+            "actor_unchanged": true,
+            "predictor_unchanged": true,
+            "all_networks_eval": true,
+            "all_parameters_frozen": true,
+            "checkpoint_before": "902fc49aae60b9be6da2e69482f1365c31dc5b82facc2a20cc28b40bc9c3fac7",
+            "checkpoint_after": "902fc49aae60b9be6da2e69482f1365c31dc5b82facc2a20cc28b40bc9c3fac7",
+            "checkpoint_unchanged": true,
+            "inherited_sac_updates": 990001,
+            "new_sac_updates": 0,
+            "predictor_updates": 0,
+            "optimizer_objects_created": false,
+            "replay_object_created": false,
+            "original_sources_unchanged": true,
+            "predictor_package_unchanged": true,
+            "entrypoint_unchanged": true
+          },
+          "npz_sha256": "8dafce1f331530a12b1905ce5030388db0adcd9fc0bb8b3eb0fe460337c555cb",
+          "metric_convention": "y[t+1] minus reference used over [t,t+1]; phase positive means yaw leads reference; full-window harmonic includes startup; constraint counts count scalar violations"
+        },
+        "full_policy": {
+          "run": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\channel_diagnosis_20261102_020850\\D_full_policy",
+          "intervention": "full_policy",
+          "config": {
+            "runtime": {
+              "rl_root": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\vendor\\rl_yuran_runtime",
+              "predictor_package": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\exports\\subnet_v51_20261027_seed42_release",
+              "carsim_database": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\artifacts_local\\deployment_20261030_155347\\database",
+              "native_work_root": "D:\\ZY\\03_wm-control\\carsim_native_runtime",
+              "solver_path": "D:\\Apps\\Carsim_Trucksim_Prog\\CarSim2024.1_Prog\\Programs\\solvers\\carsim_64.dll",
+              "program_directory": "D:\\Apps\\Carsim_Trucksim_Prog\\CarSim2024.1_Prog",
+              "product_version": "2024.1",
+              "device": "cuda:0",
+              "predictor_device": "cpu"
+            },
+            "vehicle": {
+              "wheelbase_m": 2.91,
+              "wheel_radius_m": 0.325,
+              "steer_ratio": 18.46,
+              "torque_limit_nm": 280.0,
+              "steering_limit_deg": 81.0,
+              "mu": 0.9
+            },
+            "control": {
+              "dt": 0.02,
+              "max_steps": 1000,
+              "initial_speed_kph": 60.0
+            },
+            "longitudinal": {
+              "kp": 400.0,
+              "ki": 40.0,
+              "torque_rate_nm_s": 2000.0,
+              "feedforward_nm": 0.0
+            },
+            "residual": {
+              "torque_limit_nm": 80.0,
+              "torque_rate_nm_s": 800.0,
+              "steering_limit_deg": 10.0,
+              "steering_rate_deg_s": 60.0
+            },
+            "reference": {
+              "time_constant_s": 0.15
+            },
+            "scenario": {
+              "kind": "sine",
+              "target_speed_kph": 60.0,
+              "steering_amplitude_deg": 50.0,
+              "frequency_hz": 0.7,
+              "start_s": 1.0,
+              "ramp_s": 0.5,
+              "seed": 42
+            },
+            "observation": {
+              "mode": "predictive"
+            },
+            "reward": {
+              "yaw_weight": 1.0,
+              "beta_weight": 2.0,
+              "speed_weight": 0.1,
+              "effort_weight": 0.02,
+              "rate_weight": 0.01,
+              "yaw_scale_rad_s": 0.3,
+              "beta_scale_deg": 3.0,
+              "speed_scale_mps": 5.0,
+              "failure_penalty": 25.0
+            },
+            "termination": {
+              "beta_limit_deg": 12.0,
+              "roll_limit_deg": 20.0,
+              "yaw_rate_limit_rad_s": 2.0,
+              "reverse_speed_mps": -2.0
+            },
+            "training": {
+              "episodes": 1,
+              "seed": 42,
+              "hidden_dim": 256,
+              "batch_size": 256,
+              "learning_starts": 10000,
+              "random_steps": 10000,
+              "capacity": 300000,
+              "save_every": 10,
+              "threads": 1,
+              "gamma": 0.99,
+              "tau": 0.005,
+              "actor_lr": 0.0003,
+              "critic_lr": 0.001,
+              "alpha_lr": 0.0003
+            }
+          },
+          "windows": {
+            "full": {
+              "samples": 1000,
+              "first_response_time_s": 0.04,
+              "last_response_time_s": 20.02,
+              "mse": 0.0008583975008829656,
+              "rms": 0.029298421474252937,
+              "yaw_amplitude_ratio": 0.923837265295444,
+              "yaw_phase_lead_deg": 9.375350230103834,
+              "yaw_offset_rad_s": 0.009563009657034938,
+              "reference_offset_rad_s": 0.0005478595612457282,
+              "tracking_bias_rad_s": 0.009015150095789206,
+              "harmonic_yaw": {
+                "amplitude": 0.1936900408219229,
+                "phase_deg": 76.74032405472975,
+                "offset": 0.009563009657034938,
+                "residual_rms": 0.03524602618610238
+              },
+              "harmonic_reference": {
+                "amplitude": 0.2096581812598571,
+                "phase_deg": 67.36497382462592,
+                "offset": 0.0005478595612457282,
+                "residual_rms": 0.038242941990317254
+              }
+            },
+            "steady": {
+              "samples": 751,
+              "first_response_time_s": 5.0200000000000005,
+              "last_response_time_s": 20.02,
+              "mse": 0.0009558236356418524,
+              "rms": 0.030916397520439738,
+              "yaw_amplitude_ratio": 0.9220390735137981,
+              "yaw_phase_lead_deg": 9.515244725853165,
+              "yaw_offset_rad_s": 0.009435568460327226,
+              "reference_offset_rad_s": -4.136036291041423e-06,
+              "tracking_bias_rad_s": 0.010617620380410217,
+              "harmonic_yaw": {
+                "amplitude": 0.20754835862350973,
+                "phase_deg": 76.4970839584497,
+                "offset": 0.009435568460327226,
+                "residual_rms": 0.0069923131929438345
+              },
+              "harmonic_reference": {
+                "amplitude": 0.22509714022483215,
+                "phase_deg": 66.98183923259653,
+                "offset": -4.136036291041423e-06,
+                "residual_rms": 0.00036561269139780004
+              }
+            }
+          },
+          "beta_peak_deg": 0.37817054986953735,
+          "beta_over_3_deg_fraction": 0.0,
+          "beta_over_12_deg_fraction": 0.0,
+          "speed_error_kph": {
+            "rms": 0.3698764926105073,
+            "peak": 0.610691070556645
+          },
+          "residual": {
+            "rms": [
+              54.316221686360564,
+              13.442844872229035,
+              18.377705478308286,
+              29.89585305584202,
+              3.5443303493823115
+            ],
+            "peak": [
+              80.0,
+              20.739219188690186,
+              37.13441689809164,
+              53.04797887802124,
+              7.077359557151794
+            ]
+          },
+          "residual_rate": {
+            "rms": [
+              280.7787974574841,
+              90.82070978394039,
+              123.91186330233039,
+              150.31237151479755,
+              17.213375275327135
+            ],
+            "peak": [
+              711.4337235689163,
+              464.0592560172081,
+              338.37154507637024,
+              361.95384338498116,
+              46.78136110305786
+            ]
+          },
+          "physical_request_execution_difference": {
+            "rms": [
+              3.139065313188206,
+              1.0463551043960702,
+              1.04635510439607,
+              1.0463551043960697,
+              0.0
+            ],
+            "peak": [
+              10.371954441070557,
+              3.4573181470235212,
+              3.4573181470235212,
+              3.4573181470235212,
+              0.0
+            ]
+          },
+          "actor_intervention_difference": {
+            "rms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "torque_projection_fraction": 0.191,
+          "steering_projection_fraction": 0.0,
+          "final_action": {
+            "rms": [
+              66.41991848663,
+              12.484686022234948,
+              18.355694693490474,
+              34.66394795622268,
+              33.337444640473514
+            ],
+            "peak": [
+              102.71103731791197,
+              31.05990180969257,
+              38.87083497047445,
+              74.72663412094136,
+              52.7605081363159
+            ]
+          },
+          "zero_sum_max_abs_nm": 1.4210854715202004e-14,
+          "constraint_violations": {
+            "total_steering": 0,
+            "final_wheel_torque": 0,
+            "residual_torque": 0,
+            "residual_steering": 0,
+            "torque_slew": 0,
+            "steering_slew": 0,
+            "zero_sum": 0
+          },
+          "constraint_numeric_tolerance": 1e-06,
+          "valid_duration_s": 20.0,
+          "actual_duration_s": 20.0,
+          "terminal_reason": "time_limit",
+          "failed": false,
+          "native_status": 0,
+          "terminal_fragment": null,
+          "reward_terms": {
+            "alive": 1000.0,
+            "yaw_tracking": -9.537750009810727,
+            "beta_risk": 0.0,
+            "speed_tracking": -0.04222488264995399,
+            "control_effort": -2.96031530361956,
+            "control_rate": -0.6557334386905906,
+            "failure": 0.0
+          },
+          "freeze": {
+            "before": {
+              "actor": "48608d7011f7cb6179172c521be43e3a334990eda5b87cb038f126e350414685",
+              "predictor": "e4aaa91834ea11430bb4bff0e60acbf0c3acf25868c13bb95b784dfba5a9e87b"
+            },
+            "after": {
+              "actor": "48608d7011f7cb6179172c521be43e3a334990eda5b87cb038f126e350414685",
+              "predictor": "e4aaa91834ea11430bb4bff0e60acbf0c3acf25868c13bb95b784dfba5a9e87b"
+            },
+            "actor_unchanged": true,
+            "predictor_unchanged": true,
+            "all_networks_eval": true,
+            "all_parameters_frozen": true,
+            "checkpoint_before": "902fc49aae60b9be6da2e69482f1365c31dc5b82facc2a20cc28b40bc9c3fac7",
+            "checkpoint_after": "902fc49aae60b9be6da2e69482f1365c31dc5b82facc2a20cc28b40bc9c3fac7",
+            "checkpoint_unchanged": true,
+            "inherited_sac_updates": 990001,
+            "new_sac_updates": 0,
+            "predictor_updates": 0,
+            "optimizer_objects_created": false,
+            "replay_object_created": false,
+            "original_sources_unchanged": true,
+            "predictor_package_unchanged": true,
+            "entrypoint_unchanged": true
+          },
+          "npz_sha256": "136c48c1cd7b753dc268f6cceb9acebbf47492c9ac177b1e600496df659667ed",
+          "metric_convention": "y[t+1] minus reference used over [t,t+1]; phase positive means yaw leads reference; full-window harmonic includes startup; constraint counts count scalar violations"
+        },
+        "steering_only": {
+          "run": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\channel_diagnosis_20261102_020850\\D_steering_only",
+          "intervention": "steering_only",
+          "config": {
+            "runtime": {
+              "rl_root": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\vendor\\rl_yuran_runtime",
+              "predictor_package": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\exports\\subnet_v51_20261027_seed42_release",
+              "carsim_database": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\artifacts_local\\deployment_20261030_155347\\database",
+              "native_work_root": "D:\\ZY\\03_wm-control\\carsim_native_runtime",
+              "solver_path": "D:\\Apps\\Carsim_Trucksim_Prog\\CarSim2024.1_Prog\\Programs\\solvers\\carsim_64.dll",
+              "program_directory": "D:\\Apps\\Carsim_Trucksim_Prog\\CarSim2024.1_Prog",
+              "product_version": "2024.1",
+              "device": "cuda:0",
+              "predictor_device": "cpu"
+            },
+            "vehicle": {
+              "wheelbase_m": 2.91,
+              "wheel_radius_m": 0.325,
+              "steer_ratio": 18.46,
+              "torque_limit_nm": 280.0,
+              "steering_limit_deg": 81.0,
+              "mu": 0.9
+            },
+            "control": {
+              "dt": 0.02,
+              "max_steps": 1000,
+              "initial_speed_kph": 60.0
+            },
+            "longitudinal": {
+              "kp": 400.0,
+              "ki": 40.0,
+              "torque_rate_nm_s": 2000.0,
+              "feedforward_nm": 0.0
+            },
+            "residual": {
+              "torque_limit_nm": 80.0,
+              "torque_rate_nm_s": 800.0,
+              "steering_limit_deg": 10.0,
+              "steering_rate_deg_s": 60.0
+            },
+            "reference": {
+              "time_constant_s": 0.15
+            },
+            "scenario": {
+              "kind": "sine",
+              "target_speed_kph": 60.0,
+              "steering_amplitude_deg": 50.0,
+              "frequency_hz": 0.7,
+              "start_s": 1.0,
+              "ramp_s": 0.5,
+              "seed": 42
+            },
+            "observation": {
+              "mode": "predictive"
+            },
+            "reward": {
+              "yaw_weight": 1.0,
+              "beta_weight": 2.0,
+              "speed_weight": 0.1,
+              "effort_weight": 0.02,
+              "rate_weight": 0.01,
+              "yaw_scale_rad_s": 0.3,
+              "beta_scale_deg": 3.0,
+              "speed_scale_mps": 5.0,
+              "failure_penalty": 25.0
+            },
+            "termination": {
+              "beta_limit_deg": 12.0,
+              "roll_limit_deg": 20.0,
+              "yaw_rate_limit_rad_s": 2.0,
+              "reverse_speed_mps": -2.0
+            },
+            "training": {
+              "episodes": 1,
+              "seed": 42,
+              "hidden_dim": 256,
+              "batch_size": 256,
+              "learning_starts": 10000,
+              "random_steps": 10000,
+              "capacity": 300000,
+              "save_every": 10,
+              "threads": 1,
+              "gamma": 0.99,
+              "tau": 0.005,
+              "actor_lr": 0.0003,
+              "critic_lr": 0.001,
+              "alpha_lr": 0.0003
+            }
+          },
+          "windows": {
+            "full": {
+              "samples": 1000,
+              "first_response_time_s": 0.04,
+              "last_response_time_s": 20.02,
+              "mse": 0.0012809912534754915,
+              "rms": 0.03579093814746257,
+              "yaw_amplitude_ratio": 0.9232628869466797,
+              "yaw_phase_lead_deg": 12.04877805668636,
+              "yaw_offset_rad_s": 0.012396839084281977,
+              "reference_offset_rad_s": 0.0005490423886141682,
+              "tracking_bias_rad_s": 0.011847796695667788,
+              "harmonic_yaw": {
+                "amplitude": 0.1935612641733194,
+                "phase_deg": 79.41429837787341,
+                "offset": 0.012396839084281977,
+                "residual_rms": 0.034610654696114414
+              },
+              "harmonic_reference": {
+                "amplitude": 0.20964913342660763,
+                "phase_deg": 67.36552032118705,
+                "offset": 0.0005490423886141682,
+                "residual_rms": 0.03824117791151321
+              }
+            },
+            "steady": {
+              "samples": 751,
+              "first_response_time_s": 5.0200000000000005,
+              "last_response_time_s": 20.02,
+              "mse": 0.0014259451307845215,
+              "rms": 0.03776168866436618,
+              "yaw_amplitude_ratio": 0.9202475551821504,
+              "yaw_phase_lead_deg": 12.178587311100557,
+              "yaw_offset_rad_s": 0.012197148233697969,
+              "reference_offset_rad_s": -2.8377433703430377e-06,
+              "tracking_bias_rad_s": 0.013668684999956942,
+              "harmonic_yaw": {
+                "amplitude": 0.20713696120281602,
+                "phase_deg": 79.16099060903412,
+                "offset": 0.012197148233697969,
+                "residual_rms": 0.005701719664049971
+              },
+              "harmonic_reference": {
+                "amplitude": 0.22508830372476904,
+                "phase_deg": 66.98240329793357,
+                "offset": -2.8377433703430377e-06,
+                "residual_rms": 0.0003682838187251606
+              }
+            }
+          },
+          "beta_peak_deg": 0.33720430731773376,
+          "beta_over_3_deg_fraction": 0.0,
+          "beta_over_12_deg_fraction": 0.0,
+          "speed_error_kph": {
+            "rms": 0.3724379916320724,
+            "peak": 0.6152915954589887
+          },
+          "residual": {
+            "rms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              3.4335644551734306
+            ],
+            "peak": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              6.974421739578247
+            ]
+          },
+          "residual_rate": {
+            "rms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              16.559049793917158
+            ],
+            "peak": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              46.35488986968994
+            ]
+          },
+          "physical_request_execution_difference": {
+            "rms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "actor_intervention_difference": {
+            "rms": [
+              0.2607280146692662,
+              0.10514504695245659,
+              0.1466067150971922,
+              0.0
+            ],
+            "peak": [
+              0.4805099368095398,
+              0.2768472135066986,
+              0.27911025285720825,
+              0.0
+            ]
+          },
+          "torque_projection_fraction": 0.0,
+          "steering_projection_fraction": 0.0,
+          "final_action": {
+            "rms": [
+              21.01980904578446,
+              21.01980904578446,
+              21.01980904578446,
+              21.01980904578446,
+              33.36483682601742
+            ],
+            "peak": [
+              23.36930974324564,
+              23.36930974324564,
+              23.36930974324564,
+              23.36930974324564,
+              52.1999669833618
+            ]
+          },
+          "zero_sum_max_abs_nm": 0.0,
+          "constraint_violations": {
+            "total_steering": 0,
+            "final_wheel_torque": 0,
+            "residual_torque": 0,
+            "residual_steering": 0,
+            "torque_slew": 0,
+            "steering_slew": 0,
+            "zero_sum": 0
+          },
+          "constraint_numeric_tolerance": 1e-06,
+          "valid_duration_s": 20.0,
+          "actual_duration_s": 20.0,
+          "terminal_reason": "time_limit",
+          "failed": false,
+          "native_status": 0,
+          "terminal_fragment": null,
+          "reward_terms": {
+            "alive": 1000.0,
+            "yaw_tracking": -14.233236149727691,
+            "beta_risk": 0.0,
+            "speed_tracking": -0.04281174617621353,
+            "control_effort": -1.1789364867830376,
+            "control_rate": -0.3808362917742058,
+            "failure": 0.0
+          },
+          "freeze": {
+            "before": {
+              "actor": "48608d7011f7cb6179172c521be43e3a334990eda5b87cb038f126e350414685",
+              "predictor": "e4aaa91834ea11430bb4bff0e60acbf0c3acf25868c13bb95b784dfba5a9e87b"
+            },
+            "after": {
+              "actor": "48608d7011f7cb6179172c521be43e3a334990eda5b87cb038f126e350414685",
+              "predictor": "e4aaa91834ea11430bb4bff0e60acbf0c3acf25868c13bb95b784dfba5a9e87b"
+            },
+            "actor_unchanged": true,
+            "predictor_unchanged": true,
+            "all_networks_eval": true,
+            "all_parameters_frozen": true,
+            "checkpoint_before": "902fc49aae60b9be6da2e69482f1365c31dc5b82facc2a20cc28b40bc9c3fac7",
+            "checkpoint_after": "902fc49aae60b9be6da2e69482f1365c31dc5b82facc2a20cc28b40bc9c3fac7",
+            "checkpoint_unchanged": true,
+            "inherited_sac_updates": 990001,
+            "new_sac_updates": 0,
+            "predictor_updates": 0,
+            "optimizer_objects_created": false,
+            "replay_object_created": false,
+            "original_sources_unchanged": true,
+            "predictor_package_unchanged": true,
+            "entrypoint_unchanged": true
+          },
+          "npz_sha256": "19164429baad8f79ad40bc017600f3cb52c092dafc206afa8356f10d0b3dba2f",
+          "metric_convention": "y[t+1] minus reference used over [t,t+1]; phase positive means yaw leads reference; full-window harmonic includes startup; constraint counts count scalar violations"
+        },
+        "torque_only": {
+          "run": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\channel_diagnosis_20261102_020850\\D_torque_only",
+          "intervention": "torque_only",
+          "config": {
+            "runtime": {
+              "rl_root": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\vendor\\rl_yuran_runtime",
+              "predictor_package": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\exports\\subnet_v51_20261027_seed42_release",
+              "carsim_database": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\artifacts_local\\deployment_20261030_155347\\database",
+              "native_work_root": "D:\\ZY\\03_wm-control\\carsim_native_runtime",
+              "solver_path": "D:\\Apps\\Carsim_Trucksim_Prog\\CarSim2024.1_Prog\\Programs\\solvers\\carsim_64.dll",
+              "program_directory": "D:\\Apps\\Carsim_Trucksim_Prog\\CarSim2024.1_Prog",
+              "product_version": "2024.1",
+              "device": "cuda:0",
+              "predictor_device": "cpu"
+            },
+            "vehicle": {
+              "wheelbase_m": 2.91,
+              "wheel_radius_m": 0.325,
+              "steer_ratio": 18.46,
+              "torque_limit_nm": 280.0,
+              "steering_limit_deg": 81.0,
+              "mu": 0.9
+            },
+            "control": {
+              "dt": 0.02,
+              "max_steps": 1000,
+              "initial_speed_kph": 60.0
+            },
+            "longitudinal": {
+              "kp": 400.0,
+              "ki": 40.0,
+              "torque_rate_nm_s": 2000.0,
+              "feedforward_nm": 0.0
+            },
+            "residual": {
+              "torque_limit_nm": 80.0,
+              "torque_rate_nm_s": 800.0,
+              "steering_limit_deg": 10.0,
+              "steering_rate_deg_s": 60.0
+            },
+            "reference": {
+              "time_constant_s": 0.15
+            },
+            "scenario": {
+              "kind": "sine",
+              "target_speed_kph": 60.0,
+              "steering_amplitude_deg": 50.0,
+              "frequency_hz": 0.7,
+              "start_s": 1.0,
+              "ramp_s": 0.5,
+              "seed": 42
+            },
+            "observation": {
+              "mode": "predictive"
+            },
+            "reward": {
+              "yaw_weight": 1.0,
+              "beta_weight": 2.0,
+              "speed_weight": 0.1,
+              "effort_weight": 0.02,
+              "rate_weight": 0.01,
+              "yaw_scale_rad_s": 0.3,
+              "beta_scale_deg": 3.0,
+              "speed_scale_mps": 5.0,
+              "failure_penalty": 25.0
+            },
+            "termination": {
+              "beta_limit_deg": 12.0,
+              "roll_limit_deg": 20.0,
+              "yaw_rate_limit_rad_s": 2.0,
+              "reverse_speed_mps": -2.0
+            },
+            "training": {
+              "episodes": 1,
+              "seed": 42,
+              "hidden_dim": 256,
+              "batch_size": 256,
+              "learning_starts": 10000,
+              "random_steps": 10000,
+              "capacity": 300000,
+              "save_every": 10,
+              "threads": 1,
+              "gamma": 0.99,
+              "tau": 0.005,
+              "actor_lr": 0.0003,
+              "critic_lr": 0.001,
+              "alpha_lr": 0.0003
+            }
+          },
+          "windows": {
+            "full": {
+              "samples": 1000,
+              "first_response_time_s": 0.04,
+              "last_response_time_s": 20.02,
+              "mse": 0.0010342083635391575,
+              "rms": 0.03215911011733934,
+              "yaw_amplitude_ratio": 0.9525413286040708,
+              "yaw_phase_lead_deg": 11.890049290575519,
+              "yaw_offset_rad_s": -0.0017087289403861922,
+              "reference_offset_rad_s": 0.0005549781332552239,
+              "tracking_bias_rad_s": -0.0022637070736414144,
+              "harmonic_yaw": {
+                "amplitude": 0.19968812263006253,
+                "phase_deg": 79.25568899359038,
+                "offset": -0.0017087289403861922,
+                "residual_rms": 0.03574088007751648
+              },
+              "harmonic_reference": {
+                "amplitude": 0.20963722689355774,
+                "phase_deg": 67.36563970301485,
+                "offset": 0.0005549781332552239,
+                "residual_rms": 0.03823858735393812
+              }
+            },
+            "steady": {
+              "samples": 751,
+              "first_response_time_s": 5.0200000000000005,
+              "last_response_time_s": 20.02,
+              "mse": 0.0011205995540431622,
+              "rms": 0.0334753574147187,
+              "yaw_amplitude_ratio": 0.9489888356585641,
+              "yaw_phase_lead_deg": 12.019268113202315,
+              "yaw_offset_rad_s": -0.0025796100503309716,
+              "reference_offset_rad_s": 3.5073436338850517e-06,
+              "tracking_bias_rad_s": -0.0011521476634563108,
+              "harmonic_yaw": {
+                "amplitude": 0.21359485067426645,
+                "phase_deg": 79.00176662310656,
+                "offset": -0.0025796100503309716,
+                "residual_rms": 0.0017229968685828552
+              },
+              "harmonic_reference": {
+                "amplitude": 0.22507625237344264,
+                "phase_deg": 66.98249850990423,
+                "offset": 3.5073436338850517e-06,
+                "residual_rms": 0.00037216971086752174
+              }
+            }
+          },
+          "beta_peak_deg": 0.3510552942752838,
+          "beta_over_3_deg_fraction": 0.0,
+          "beta_over_12_deg_fraction": 0.0,
+          "speed_error_kph": {
+            "rms": 0.3757982393506718,
+            "peak": 0.6259757995605512
+          },
+          "residual": {
+            "rms": [
+              42.08453376758621,
+              14.887079880682148,
+              25.682984466534464,
+              30.423631381887567,
+              0.0
+            ],
+            "peak": [
+              80.0,
+              22.258296012878418,
+              43.4464767575264,
+              53.791576623916626,
+              0.0
+            ]
+          },
+          "residual_rate": {
+            "rms": [
+              201.38851284088713,
+              63.14326126879518,
+              151.17554896463508,
+              141.92280253168457,
+              0.0
+            ],
+            "peak": [
+              633.2815885543823,
+              464.0592560172081,
+              485.3426218032837,
+              293.42637956142426,
+              0.0
+            ]
+          },
+          "physical_request_execution_difference": {
+            "rms": [
+              1.8960859420756122,
+              0.6320286473585383,
+              0.6320286473585383,
+              0.632028647358538,
+              0.0
+            ],
+            "peak": [
+              7.054548263549805,
+              2.3515160878499373,
+              2.3515160878499373,
+              2.3515160878499373,
+              0.0
+            ]
+          },
+          "actor_intervention_difference": {
+            "rms": [
+              0.0,
+              0.0,
+              0.0,
+              0.10222676955743293
+            ],
+            "peak": [
+              0.0,
+              0.0,
+              0.0,
+              0.20378193259239197
+            ]
+          },
+          "torque_projection_fraction": 0.127,
+          "steering_projection_fraction": 0.0,
+          "final_action": {
+            "rms": [
+              59.14661386123281,
+              10.923324074485315,
+              14.27145973925427,
+              39.44050206555568,
+              34.24714387063416
+            ],
+            "peak": [
+              103.15859387715678,
+              26.84342126051605,
+              35.94948997497579,
+              75.84203068415344,
+              50.0
+            ]
+          },
+          "zero_sum_max_abs_nm": 1.4210854715202004e-14,
+          "constraint_violations": {
+            "total_steering": 0,
+            "final_wheel_torque": 0,
+            "residual_torque": 0,
+            "residual_steering": 0,
+            "torque_slew": 0,
+            "steering_slew": 0,
+            "zero_sum": 0
+          },
+          "constraint_numeric_tolerance": 1e-06,
+          "valid_duration_s": 20.0,
+          "actual_duration_s": 20.0,
+          "terminal_reason": "time_limit",
+          "failed": false,
+          "native_status": 0,
+          "terminal_fragment": null,
+          "reward_terms": {
+            "alive": 1000.0,
+            "yaw_tracking": -11.491204039323971,
+            "beta_risk": 0.0,
+            "speed_tracking": -0.04358775206761248,
+            "control_effort": -1.397635221632086,
+            "control_rate": -0.17097760357642539,
+            "failure": 0.0
+          },
+          "freeze": {
+            "before": {
+              "actor": "48608d7011f7cb6179172c521be43e3a334990eda5b87cb038f126e350414685",
+              "predictor": "e4aaa91834ea11430bb4bff0e60acbf0c3acf25868c13bb95b784dfba5a9e87b"
+            },
+            "after": {
+              "actor": "48608d7011f7cb6179172c521be43e3a334990eda5b87cb038f126e350414685",
+              "predictor": "e4aaa91834ea11430bb4bff0e60acbf0c3acf25868c13bb95b784dfba5a9e87b"
+            },
+            "actor_unchanged": true,
+            "predictor_unchanged": true,
+            "all_networks_eval": true,
+            "all_parameters_frozen": true,
+            "checkpoint_before": "902fc49aae60b9be6da2e69482f1365c31dc5b82facc2a20cc28b40bc9c3fac7",
+            "checkpoint_after": "902fc49aae60b9be6da2e69482f1365c31dc5b82facc2a20cc28b40bc9c3fac7",
+            "checkpoint_unchanged": true,
+            "inherited_sac_updates": 990001,
+            "new_sac_updates": 0,
+            "predictor_updates": 0,
+            "optimizer_objects_created": false,
+            "replay_object_created": false,
+            "original_sources_unchanged": true,
+            "predictor_package_unchanged": true,
+            "entrypoint_unchanged": true
+          },
+          "npz_sha256": "7ecaa9e35780b53a6a881a69d9533b47477fee17e0af630f445cf002418dcba3",
+          "metric_convention": "y[t+1] minus reference used over [t,t+1]; phase positive means yaw leads reference; full-window harmonic includes startup; constraint counts count scalar violations"
+        }
+      },
+      "comparable_full_duration": true,
+      "mse_effects": {
+        "full": {
+          "J0": 0.0013716979012013148,
+          "JS": 0.0012809912534754915,
+          "JT": 0.0010342083635391575,
+          "JST": 0.0008583975008829656,
+          "steering": -9.070664772582336e-05,
+          "torque": -0.00033748953766215726,
+          "interaction": -8.510421493036855e-05,
+          "combined": -0.0005133004003183492
+        },
+        "steady": {
+          "J0": 0.0014945836808356403,
+          "JS": 0.0014259451307845215,
+          "JT": 0.0011205995540431622,
+          "JST": 0.0009558236356418524,
+          "steering": -6.863855005111879e-05,
+          "torque": -0.00037398412679247816,
+          "interaction": -9.61373683501911e-05,
+          "combined": -0.000538760045193788
+        }
+      }
+    }
+  ],
+  "analyzer_sha256": "32e1167a92851a790a0689d63c72a638e1284e1f0f69351c94c6bdbd678a5bfa",
+  "effect_units": "(rad/s)^2; negative improves tracking",
+  "scope": "Frozen-policy closed-loop interventions, not independently trained policies or an additive vehicle model"
+}
