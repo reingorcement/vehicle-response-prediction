@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "checked_at": "2026-10-31T18:02:16.518438+08:00",
+  "cases": 12,
+  "checkpoint_sha256": "902fc49aae60b9be6da2e69482f1365c31dc5b82facc2a20cc28b40bc9c3fac7",
+  "implementation_unchanged": true,
+  "predictor_package_unchanged": true,
+  "all_configurations_compatible": true,
+  "mu": 0.9
+}

@@ -1,0 +1,1 @@
+{"status": "check_passed", "carsim_executed": false, "sac_updates": 0, "predictor_updates": 0, "device": "cuda:0", "predictor_device": "cpu", "state_dim": 38, "action_dim": 4, "action_finite": true, "prediction_shape": [1, 25, 10], "predictor_weights_sha256": "b0bfd6cc7aab3f76fbc479a4ee78016540de2cddba94411f8f453004f972714c"}

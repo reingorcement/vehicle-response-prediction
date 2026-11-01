@@ -1,0 +1,46 @@
++-----------------------------------------------------------------------------+
+|                                                                             |
+| IMPORT IMP_MY_OUT_D1_L Replace 0.0! 1                                       |
+| IMPORT IMP_MY_OUT_D1_R Replace 0.0! 1                                       |
+| IMPORT IMP_MY_OUT_D2_L Replace 0.0! 1                                       |
+| IMPORT IMP_MY_OUT_D2_R Replace 0.0! 1                                       |
+| IMPORT IMP_STEER_SW Replace 0.0! 1                                          |
+| EXPORT Throttle Replace 0.0! 1                                              |
+| EXPORT XCG_TM Replace 0.0! 1                                                |
+| EXPORT YCG_TM Replace 0.0! 1                                                |
+| EXPORT Yaw Replace 0.0! 1                                                   |
+| EXPORT Pitch Replace 0.0! 1                                                 |
+| EXPORT Roll Replace 0.0! 1                                                  |
+| EXPORT Vx Replace 0.0! 1                                                    |
+| EXPORT Vy Replace 0.0! 1                                                    |
+| EXPORT Beta Replace 0.0! 1                                                  |
+| EXPORT Ax Replace 0.0! 1                                                    |
+| EXPORT Ay Replace 0.0! 1                                                    |
+| EXPORT Steer_SW Replace 0.0! 1                                              |
+| EXPORT AVz Replace 0.0! 1                                                   |
+| EXPORT AVy_L1 Replace 0.0! 1                                                |
+| EXPORT AVy_R1 Replace 0.0! 1                                                |
+| EXPORT AVy_L2 Replace 0.0! 1                                                |
+| EXPORT AVy_R2 Replace 0.0! 1                                                |
+|                                                                             |
++-----------------------------------------------------------------------------+
+{"episode": 1, "scenario_seed": 3444837047, "length": 1000, "total_steps": 1000, "invocation_steps": 1000, "reward": 998.8295467505802, "terminated": false, "truncated": true, "termination_reason": "time_limit", "updates": 0, "new_updates": 0, "invalid_final_transition": false}
+{"episode": 2, "scenario_seed": 3329053876, "length": 1000, "total_steps": 2000, "invocation_steps": 2000, "reward": 998.8295467505802, "terminated": false, "truncated": true, "termination_reason": "time_limit", "updates": 0, "new_updates": 0, "invalid_final_transition": false}
+{"episode": 3, "scenario_seed": 955475868, "length": 1000, "total_steps": 3000, "invocation_steps": 3000, "reward": 998.8295467505802, "terminated": false, "truncated": true, "termination_reason": "time_limit", "updates": 0, "new_updates": 0, "invalid_final_transition": false}
+{"episode": 4, "scenario_seed": 2541583436, "length": 1000, "total_steps": 4000, "invocation_steps": 4000, "reward": 998.8295467505802, "terminated": false, "truncated": true, "termination_reason": "time_limit", "updates": 0, "new_updates": 0, "invalid_final_transition": false}
+{"episode": 5, "scenario_seed": 964687612, "length": 1000, "total_steps": 5000, "invocation_steps": 5000, "reward": 998.8295467505802, "terminated": false, "truncated": true, "termination_reason": "time_limit", "updates": 0, "new_updates": 0, "invalid_final_transition": false}
+{"episode": 6, "scenario_seed": 2103693821, "length": 1000, "total_steps": 6000, "invocation_steps": 6000, "reward": 998.8295467505802, "terminated": false, "truncated": true, "termination_reason": "time_limit", "updates": 0, "new_updates": 0, "invalid_final_transition": false}
+{"episode": 7, "scenario_seed": 709256125, "length": 1000, "total_steps": 7000, "invocation_steps": 7000, "reward": 998.8295467505802, "terminated": false, "truncated": true, "termination_reason": "time_limit", "updates": 0, "new_updates": 0, "invalid_final_transition": false}
+{"episode": 8, "scenario_seed": 1955881634, "length": 1000, "total_steps": 8000, "invocation_steps": 8000, "reward": 998.8295467505802, "terminated": false, "truncated": true, "termination_reason": "time_limit", "updates": 0, "new_updates": 0, "invalid_final_transition": false}
+{"episode": 9, "scenario_seed": 3117874100, "length": 1000, "total_steps": 9000, "invocation_steps": 9000, "reward": 998.8295467505802, "terminated": false, "truncated": true, "termination_reason": "time_limit", "updates": 0, "new_updates": 0, "invalid_final_transition": false}
+{"episode": 10, "scenario_seed": 3918529139, "length": 1000, "total_steps": 10000, "invocation_steps": 10000, "reward": 998.8295467505802, "terminated": false, "truncated": true, "termination_reason": "time_limit", "updates": 0, "new_updates": 0, "invalid_final_transition": false}
+{"episode": 11, "scenario_seed": 3546534901, "length": 1000, "total_steps": 11000, "invocation_steps": 11000, "reward": 998.8295467505802, "terminated": false, "truncated": true, "termination_reason": "time_limit", "updates": 0, "new_updates": 0, "invalid_final_transition": false}
+{"episode": 12, "scenario_seed": 544566961, "length": 1000, "total_steps": 12000, "invocation_steps": 12000, "reward": 998.8295467505802, "terminated": false, "truncated": true, "termination_reason": "time_limit", "updates": 0, "new_updates": 0, "invalid_final_transition": false}
+{"episode": 13, "scenario_seed": 302330685, "length": 1000, "total_steps": 13000, "invocation_steps": 13000, "reward": 998.8295467505802, "terminated": false, "truncated": true, "termination_reason": "time_limit", "updates": 0, "new_updates": 0, "invalid_final_transition": false}
+{"episode": 14, "scenario_seed": 147973762, "length": 1000, "total_steps": 14000, "invocation_steps": 14000, "reward": 998.8295467505802, "terminated": false, "truncated": true, "termination_reason": "time_limit", "updates": 0, "new_updates": 0, "invalid_final_transition": false}
+{"episode": 15, "scenario_seed": 1696477497, "length": 1000, "total_steps": 15000, "invocation_steps": 15000, "reward": 998.8295467505802, "terminated": false, "truncated": true, "termination_reason": "time_limit", "updates": 0, "new_updates": 0, "invalid_final_transition": false}
+{"episode": 16, "scenario_seed": 2401666175, "length": 1000, "total_steps": 16000, "invocation_steps": 16000, "reward": 998.8295467505802, "terminated": false, "truncated": true, "termination_reason": "time_limit", "updates": 0, "new_updates": 0, "invalid_final_transition": false}
+{"episode": 17, "scenario_seed": 3904816315, "length": 1000, "total_steps": 17000, "invocation_steps": 17000, "reward": 998.8295467505802, "terminated": false, "truncated": true, "termination_reason": "time_limit", "updates": 0, "new_updates": 0, "invalid_final_transition": false}
+{"episode": 18, "scenario_seed": 4229876432, "length": 1000, "total_steps": 18000, "invocation_steps": 18000, "reward": 998.8295467505802, "terminated": false, "truncated": true, "termination_reason": "time_limit", "updates": 0, "new_updates": 0, "invalid_final_transition": false}
+{"episode": 19, "scenario_seed": 3106682885, "length": 1000, "total_steps": 19000, "invocation_steps": 19000, "reward": 998.8295467505802, "terminated": false, "truncated": true, "termination_reason": "time_limit", "updates": 0, "new_updates": 0, "invalid_final_transition": false}
+{"episode": 20, "scenario_seed": 4212947285, "length": 1000, "total_steps": 20000, "invocation_steps": 20000, "reward": 998.8295467505802, "terminated": false, "truncated": true, "termination_reason": "time_limit", "updates": 0, "new_updates": 0, "invalid_final_transition": false}

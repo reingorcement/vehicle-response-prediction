@@ -3,12 +3,12 @@
 runtime:
   rl_root: ../vendor/rl_yuran_runtime
   predictor_package: ../exports/subnet_v51_20261027_seed42_release
-  carsim_database: null
-  native_work_root: C:/carsim_python_runtime
-  solver_path: null
-  program_directory: null
+  carsim_database: 'D:/ZY/03_wm-control/vehicle-response-prediction/artifacts_local/deployment_20261030_155347/database'
+  native_work_root: 'D:/ZY/03_wm-control/carsim_native_runtime'
+  solver_path: 'D:/Apps/Carsim_Trucksim_Prog/CarSim2024.1_Prog/Programs/solvers/carsim_64.dll'
+  program_directory: 'D:/Apps/Carsim_Trucksim_Prog/CarSim2024.1_Prog'
   product_version: '2024.1'
-  device: auto
+  device: 'cuda:0'
   predictor_device: cpu
 vehicle:
   wheelbase_m: 2.91

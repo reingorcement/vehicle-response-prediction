@@ -1,0 +1,2075 @@
+{
+  "schema": "stability_generalization_diagnostics_v1",
+  "created_at": "2026-11-01T16:31:41.763057+00:00",
+  "training": {
+    "steps": 1000000,
+    "nonzero_beta_risk_penalty_steps": 0,
+    "reward_term_totals": {
+      "alive": 1000000.0,
+      "yaw_tracking": -363.29527180843235,
+      "beta_risk": 0.0,
+      "speed_tracking": -7.074695804592297,
+      "control_effort": -883.7857744340862,
+      "control_rate": -3647.639725464794,
+      "failure": 0.0
+    },
+    "config": {
+      "runtime": {
+        "rl_root": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\vendor\\rl_yuran_runtime",
+        "predictor_package": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\exports\\subnet_v51_20261027_seed42_release",
+        "carsim_database": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\artifacts_local\\deployment_20261030_155347\\database",
+        "native_work_root": "D:\\ZY\\03_wm-control\\carsim_native_runtime",
+        "solver_path": "D:\\Apps\\Carsim_Trucksim_Prog\\CarSim2024.1_Prog\\Programs\\solvers\\carsim_64.dll",
+        "program_directory": "D:\\Apps\\Carsim_Trucksim_Prog\\CarSim2024.1_Prog",
+        "product_version": "2024.1",
+        "device": "cuda:0",
+        "predictor_device": "cpu"
+      },
+      "vehicle": {
+        "wheelbase_m": 2.91,
+        "wheel_radius_m": 0.325,
+        "steer_ratio": 18.46,
+        "torque_limit_nm": 280.0,
+        "steering_limit_deg": 81.0,
+        "mu": 0.9
+      },
+      "control": {
+        "dt": 0.02,
+        "max_steps": 1000,
+        "initial_speed_kph": 30.0
+      },
+      "longitudinal": {
+        "kp": 400.0,
+        "ki": 40.0,
+        "torque_rate_nm_s": 2000.0,
+        "feedforward_nm": 0.0
+      },
+      "residual": {
+        "torque_limit_nm": 80.0,
+        "torque_rate_nm_s": 800.0,
+        "steering_limit_deg": 10.0,
+        "steering_rate_deg_s": 60.0
+      },
+      "reference": {
+        "time_constant_s": 0.15
+      },
+      "scenario": {
+        "kind": "sine",
+        "target_speed_kph": 30.0,
+        "steering_amplitude_deg": 35.0,
+        "frequency_hz": 0.3,
+        "start_s": 1.0,
+        "ramp_s": 0.5,
+        "seed": 42
+      },
+      "observation": {
+        "mode": "predictive"
+      },
+      "reward": {
+        "yaw_weight": 1.0,
+        "beta_weight": 2.0,
+        "speed_weight": 0.1,
+        "effort_weight": 0.02,
+        "rate_weight": 0.01,
+        "yaw_scale_rad_s": 0.3,
+        "beta_scale_deg": 3.0,
+        "speed_scale_mps": 5.0,
+        "failure_penalty": 25.0
+      },
+      "termination": {
+        "beta_limit_deg": 12.0,
+        "roll_limit_deg": 20.0,
+        "yaw_rate_limit_rad_s": 2.0,
+        "reverse_speed_mps": -2.0
+      },
+      "training": {
+        "episodes": 1000,
+        "seed": 42,
+        "hidden_dim": 256,
+        "batch_size": 256,
+        "learning_starts": 10000,
+        "random_steps": 10000,
+        "capacity": 300000,
+        "save_every": 10,
+        "threads": 1,
+        "gamma": 0.99,
+        "tau": 0.005,
+        "actor_lr": 0.0003,
+        "critic_lr": 0.001,
+        "alpha_lr": 0.0003
+      }
+    }
+  },
+  "cases": [
+    {
+      "case": {
+        "id": "anchor_v30_a35_f03",
+        "group": "anchor",
+        "speed_kph": 30,
+        "steering_deg": 35,
+        "frequency_hz": 0.3,
+        "kind": "sine",
+        "runs": {
+          "baseline": "runs/pressure_20261031_180025_anchor_v30_a35_f03_baseline",
+          "evaluate": "runs/pressure_20261031_180025_anchor_v30_a35_f03_evaluate"
+        }
+      },
+      "control": {
+        "baseline": {
+          "reward_terms": {
+            "alive": 1000.0,
+            "yaw_tracking": -1.1633810925205574,
+            "beta_risk": 0.0,
+            "speed_tracking": -0.007072156899471013,
+            "control_effort": 0.0,
+            "control_rate": 0.0,
+            "failure": 0.0
+          },
+          "actual_speed_min_kph": 29.749176025390625,
+          "actual_speed_max_kph": 29.990995407104492,
+          "lateral_acceleration_peak_g": 0.08531477302312851,
+          "correction_steering_rms_deg": 0.0,
+          "correction_steering_peak_deg": 0.0,
+          "residual_torque_rms_nm": 0.0,
+          "torque_rate_or_amplitude_constrained_fraction": 0.0,
+          "steering_rate_or_amplitude_constrained_fraction": 0.0,
+          "steady_harmonic": {
+            "window_s": [
+              5.02,
+              20.02
+            ],
+            "yaw": {
+              "amplitude": 0.08899436691962276,
+              "phase_deg": -117.61415055633347,
+              "offset": -1.17594797988535e-05,
+              "residual_rms": 0.00038300305818753875
+            },
+            "reference": {
+              "amplitude": 0.09085578298208441,
+              "phase_deg": -127.04740804845441,
+              "offset": -3.540591872103205e-06,
+              "residual_rms": 0.00011934377826744307
+            },
+            "driver_steering": {
+              "amplitude": 35.0,
+              "phase_deg": -112.32000000000019,
+              "offset": -2.1316282072803006e-14,
+              "residual_rms": 1.0118929007626369e-13
+            },
+            "final_steering": {
+              "amplitude": 35.0,
+              "phase_deg": -112.32000000000019,
+              "offset": -2.1316282072803006e-14,
+              "residual_rms": 1.0118929007626369e-13
+            },
+            "correction_steering": {
+              "amplitude": 0.0,
+              "phase_deg": 0.0,
+              "offset": 0.0,
+              "residual_rms": 0.0
+            },
+            "yaw_gain_relative_reference": 0.9795124096522431,
+            "yaw_lag_behind_reference_deg": -9.433257492120958,
+            "final_steering_gain_relative_driver": 1.0,
+            "final_steering_phase_lead_driver_deg": 0.0
+          }
+        },
+        "evaluate": {
+          "reward_terms": {
+            "alive": 1000.0,
+            "yaw_tracking": -0.21053853199557745,
+            "beta_risk": 0.0,
+            "speed_tracking": -0.007061996236053622,
+            "control_effort": -0.6468203798383738,
+            "control_rate": -0.02953823489190486,
+            "failure": 0.0
+          },
+          "actual_speed_min_kph": 29.750144958496094,
+          "actual_speed_max_kph": 29.990982055664062,
+          "lateral_acceleration_peak_g": 0.07933226972818375,
+          "correction_steering_rms_deg": 2.060226319434253,
+          "correction_steering_peak_deg": 3.456387519836426,
+          "residual_torque_rms_nm": 11.929583559790524,
+          "torque_rate_or_amplitude_constrained_fraction": 0.0,
+          "steering_rate_or_amplitude_constrained_fraction": 0.0,
+          "steady_harmonic": {
+            "window_s": [
+              5.02,
+              20.02
+            ],
+            "yaw": {
+              "amplitude": 0.08787505841061516,
+              "phase_deg": -123.52530461628757,
+              "offset": 0.0005709287211227571,
+              "residual_rms": 0.0008481377992068164
+            },
+            "reference": {
+              "amplitude": 0.09085653350006996,
+              "phase_deg": -127.0467534032269,
+              "offset": -4.246312615238668e-06,
+              "residual_rms": 0.00011927177388307041
+            },
+            "driver_steering": {
+              "amplitude": 35.0,
+              "phase_deg": -112.32000000000019,
+              "offset": -2.1316282072803006e-14,
+              "residual_rms": 1.0118929007626369e-13
+            },
+            "final_steering": {
+              "amplitude": 34.43446222218238,
+              "phase_deg": -117.00266420195041,
+              "offset": 0.435040476945467,
+              "residual_rms": 0.14059827355110674
+            },
+            "correction_steering": {
+              "amplitude": 2.892311994742986,
+              "phase_deg": 144.0724369153104,
+              "offset": 0.4350404769454832,
+              "residual_rms": 0.14059827355110666
+            },
+            "yaw_gain_relative_reference": 0.9671848025166786,
+            "yaw_lag_behind_reference_deg": -3.521448786939345,
+            "final_steering_gain_relative_driver": 0.9838417777766395,
+            "final_steering_phase_lead_driver_deg": -4.682664201950217
+          }
+        }
+      },
+      "prediction": {
+        "evaluate": {
+          "windows": 192,
+          "stride_steps": 5,
+          "recorded_hold_prediction_reproduced": true,
+          "horizons": {
+            "0.1": {
+              "online_hold_yaw_rmse_rad_s": 0.00511298980563879,
+              "retrospective_actual_input_yaw_rmse_rad_s": 0.002204768592491746,
+              "online_hold_beta_rmse_deg": 0.1257738620042801,
+              "retrospective_actual_input_beta_rmse_deg": 0.12995916604995728,
+              "plan_vs_executed_steering_rms_deg": 2.2127108573913574,
+              "plan_vs_executed_wheel_torque_rms_nm": 1.954106330871582,
+              "actual_yaw_rms_rad_s": 0.060639094561338425
+            },
+            "0.3": {
+              "online_hold_yaw_rmse_rad_s": 0.02708929218351841,
+              "retrospective_actual_input_yaw_rmse_rad_s": 0.002597058890387416,
+              "online_hold_beta_rmse_deg": 0.24689510464668274,
+              "retrospective_actual_input_beta_rmse_deg": 0.05644141137599945,
+              "plan_vs_executed_steering_rms_deg": 7.418752670288086,
+              "plan_vs_executed_wheel_torque_rms_nm": 4.966639518737793,
+              "actual_yaw_rms_rad_s": 0.06082203984260559
+            },
+            "0.5": {
+              "online_hold_yaw_rmse_rad_s": 0.048962272703647614,
+              "retrospective_actual_input_yaw_rmse_rad_s": 0.001675315317697823,
+              "online_hold_beta_rmse_deg": 0.4867556691169739,
+              "retrospective_actual_input_beta_rmse_deg": 0.060392946004867554,
+              "plan_vs_executed_steering_rms_deg": 12.465984344482422,
+              "plan_vs_executed_wheel_torque_rms_nm": 7.440269947052002,
+              "actual_yaw_rms_rad_s": 0.06124165654182434
+            }
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "speed_v40_a35_f03",
+        "group": "speed",
+        "speed_kph": 40,
+        "steering_deg": 35,
+        "frequency_hz": 0.3,
+        "kind": "sine",
+        "runs": {
+          "baseline": "runs/pressure_20261031_180025_speed_v40_a35_f03_baseline",
+          "evaluate": "runs/pressure_20261031_180025_speed_v40_a35_f03_evaluate"
+        }
+      },
+      "control": {
+        "baseline": {
+          "reward_terms": {
+            "alive": 1000.0,
+            "yaw_tracking": -1.7634823939995334,
+            "beta_risk": 0.0,
+            "speed_tracking": -0.011810300008362057,
+            "control_effort": 0.0,
+            "control_rate": 0.0,
+            "failure": 0.0
+          },
+          "actual_speed_min_kph": 39.67561721801758,
+          "actual_speed_max_kph": 39.98876190185547,
+          "lateral_acceleration_peak_g": 0.13286614418029785,
+          "correction_steering_rms_deg": 0.0,
+          "correction_steering_peak_deg": 0.0,
+          "residual_torque_rms_nm": 0.0,
+          "torque_rate_or_amplitude_constrained_fraction": 0.0,
+          "steering_rate_or_amplitude_constrained_fraction": 0.0,
+          "steady_harmonic": {
+            "window_s": [
+              5.02,
+              20.02
+            ],
+            "yaw": {
+              "amplitude": 0.1136123272050838,
+              "phase_deg": -118.78743113499685,
+              "offset": -1.3107271091578054e-05,
+              "residual_rms": 0.00031152102184105315
+            },
+            "reference": {
+              "amplitude": 0.12115361447394683,
+              "phase_deg": -127.04538953730079,
+              "offset": -4.50485402612999e-06,
+              "residual_rms": 0.00015461095483944944
+            },
+            "driver_steering": {
+              "amplitude": 35.0,
+              "phase_deg": -112.32000000000019,
+              "offset": -2.1316282072803006e-14,
+              "residual_rms": 1.0118929007626369e-13
+            },
+            "final_steering": {
+              "amplitude": 35.0,
+              "phase_deg": -112.32000000000019,
+              "offset": -2.1316282072803006e-14,
+              "residual_rms": 1.0118929007626369e-13
+            },
+            "correction_steering": {
+              "amplitude": 0.0,
+              "phase_deg": 0.0,
+              "offset": 0.0,
+              "residual_rms": 0.0
+            },
+            "yaw_gain_relative_reference": 0.937754335257701,
+            "yaw_lag_behind_reference_deg": -8.257958402303927,
+            "final_steering_gain_relative_driver": 1.0,
+            "final_steering_phase_lead_driver_deg": 0.0
+          }
+        },
+        "evaluate": {
+          "reward_terms": {
+            "alive": 1000.0,
+            "yaw_tracking": -0.9015537983867749,
+            "beta_risk": 0.0,
+            "speed_tracking": -0.011720682059140392,
+            "control_effort": -0.4917408673122973,
+            "control_rate": -0.019254560858402103,
+            "failure": 0.0
+          },
+          "actual_speed_min_kph": 39.678466796875,
+          "actual_speed_max_kph": 39.988731384277344,
+          "lateral_acceleration_peak_g": 0.12855316698551178,
+          "correction_steering_rms_deg": 1.5866505875310495,
+          "correction_steering_peak_deg": 2.728116512298584,
+          "residual_torque_rms_nm": 12.393413957318721,
+          "torque_rate_or_amplitude_constrained_fraction": 0.0,
+          "steering_rate_or_amplitude_constrained_fraction": 0.0,
+          "steady_harmonic": {
+            "window_s": [
+              5.02,
+              20.02
+            ],
+            "yaw": {
+              "amplitude": 0.11070599401866983,
+              "phase_deg": -122.96587807811296,
+              "offset": 0.0007670967686756319,
+              "residual_rms": 0.0008549623944145518
+            },
+            "reference": {
+              "amplitude": 0.1211568350412479,
+              "phase_deg": -127.04527622194911,
+              "offset": -5.559315473399606e-06,
+              "residual_rms": 0.00015398081416636645
+            },
+            "driver_steering": {
+              "amplitude": 35.0,
+              "phase_deg": -112.32000000000019,
+              "offset": -2.1316282072803006e-14,
+              "residual_rms": 1.0118929007626369e-13
+            },
+            "final_steering": {
+              "amplitude": 33.90990834712603,
+              "phase_deg": -115.2205778114954,
+              "offset": 0.6727234699016584,
+              "residual_rms": 0.08664377134659228
+            },
+            "correction_steering": {
+              "amplitude": 2.0565419185210443,
+              "phase_deg": 124.23164038417298,
+              "offset": 0.6727234699016722,
+              "residual_rms": 0.0866437713465928
+            },
+            "yaw_gain_relative_reference": 0.9137412179921993,
+            "yaw_lag_behind_reference_deg": -4.079398143836158,
+            "final_steering_gain_relative_driver": 0.9688545242036007,
+            "final_steering_phase_lead_driver_deg": -2.900577811495225
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "speed_v50_a35_f03",
+        "group": "speed",
+        "speed_kph": 50,
+        "steering_deg": 35,
+        "frequency_hz": 0.3,
+        "kind": "sine",
+        "runs": {
+          "baseline": "runs/pressure_20261031_180025_speed_v50_a35_f03_baseline",
+          "evaluate": "runs/pressure_20261031_180025_speed_v50_a35_f03_evaluate"
+        }
+      },
+      "control": {
+        "baseline": {
+          "reward_terms": {
+            "alive": 1000.0,
+            "yaw_tracking": -3.192712703312838,
+            "beta_risk": 0.0,
+            "speed_tracking": -0.02000525397604089,
+            "control_effort": 0.0,
+            "control_rate": 0.0,
+            "failure": 0.0
+          },
+          "actual_speed_min_kph": 49.57625198364258,
+          "actual_speed_max_kph": 49.98596954345703,
+          "lateral_acceleration_peak_g": 0.19298221170902252,
+          "correction_steering_rms_deg": 0.0,
+          "correction_steering_peak_deg": 0.0,
+          "residual_torque_rms_nm": 0.0,
+          "torque_rate_or_amplitude_constrained_fraction": 0.0,
+          "steering_rate_or_amplitude_constrained_fraction": 0.0,
+          "steady_harmonic": {
+            "window_s": [
+              5.02,
+              20.02
+            ],
+            "yaw": {
+              "amplitude": 0.1345543317934508,
+              "phase_deg": -119.59664481716574,
+              "offset": -1.1109636545089674e-05,
+              "residual_rms": 0.0002970217930804674
+            },
+            "reference": {
+              "amplitude": 0.15141589521403012,
+              "phase_deg": -127.04248310391695,
+              "offset": -5.733989284981145e-06,
+              "residual_rms": 0.00020192840704816566
+            },
+            "driver_steering": {
+              "amplitude": 35.0,
+              "phase_deg": -112.32000000000019,
+              "offset": -2.1316282072803006e-14,
+              "residual_rms": 1.0118929007626369e-13
+            },
+            "final_steering": {
+              "amplitude": 35.0,
+              "phase_deg": -112.32000000000019,
+              "offset": -2.1316282072803006e-14,
+              "residual_rms": 1.0118929007626369e-13
+            },
+            "correction_steering": {
+              "amplitude": 0.0,
+              "phase_deg": 0.0,
+              "offset": 0.0,
+              "residual_rms": 0.0
+            },
+            "yaw_gain_relative_reference": 0.8886407309038125,
+            "yaw_lag_behind_reference_deg": -7.445838286751211,
+            "final_steering_gain_relative_driver": 1.0,
+            "final_steering_phase_lead_driver_deg": 0.0
+          }
+        },
+        "evaluate": {
+          "reward_terms": {
+            "alive": 1000.0,
+            "yaw_tracking": -2.8877179730011706,
+            "beta_risk": 0.0,
+            "speed_tracking": -0.01969356192992663,
+            "control_effort": -0.50425494536039,
+            "control_rate": -0.016977473525963186,
+            "failure": 0.0
+          },
+          "actual_speed_min_kph": 49.582340240478516,
+          "actual_speed_max_kph": 49.98593521118164,
+          "lateral_acceleration_peak_g": 0.18605783581733704,
+          "correction_steering_rms_deg": 1.4681573642500187,
+          "correction_steering_peak_deg": 2.6918601989746094,
+          "residual_torque_rms_nm": 13.593088614209394,
+          "torque_rate_or_amplitude_constrained_fraction": 0.0,
+          "steering_rate_or_amplitude_constrained_fraction": 0.0,
+          "steady_harmonic": {
+            "window_s": [
+              5.02,
+              20.02
+            ],
+            "yaw": {
+              "amplitude": 0.13007966206733262,
+              "phase_deg": -122.63991577889627,
+              "offset": 0.0008125613010791094,
+              "residual_rms": 0.0008099711927333626
+            },
+            "reference": {
+              "amplitude": 0.15142321251751692,
+              "phase_deg": -127.04290048096269,
+              "offset": -7.076434196562342e-06,
+              "residual_rms": 0.00020020365545135994
+            },
+            "driver_steering": {
+              "amplitude": 35.0,
+              "phase_deg": -112.32000000000019,
+              "offset": -2.1316282072803006e-14,
+              "residual_rms": 1.0118929007626369e-13
+            },
+            "final_steering": {
+              "amplitude": 33.60953225009173,
+              "phase_deg": -114.12014455997495,
+              "offset": 0.8311752201419935,
+              "residual_rms": 0.07882343595421543
+            },
+            "correction_steering": {
+              "amplitude": 1.7591152017336726,
+              "phase_deg": 104.56278682548853,
+              "offset": 0.831175220142007,
+              "residual_rms": 0.07882343595421627
+            },
+            "yaw_gain_relative_reference": 0.8590470371395982,
+            "yaw_lag_behind_reference_deg": -4.402984702066419,
+            "final_steering_gain_relative_driver": 0.9602723500026209,
+            "final_steering_phase_lead_driver_deg": -1.8001445599747399
+          }
+        }
+      },
+      "prediction": {
+        "evaluate": {
+          "windows": 192,
+          "stride_steps": 5,
+          "recorded_hold_prediction_reproduced": true,
+          "horizons": {
+            "0.1": {
+              "online_hold_yaw_rmse_rad_s": 0.004980434197932482,
+              "retrospective_actual_input_yaw_rmse_rad_s": 0.0014752594288438559,
+              "online_hold_beta_rmse_deg": 0.05043792352080345,
+              "retrospective_actual_input_beta_rmse_deg": 0.050523001700639725,
+              "plan_vs_executed_steering_rms_deg": 2.149472236633301,
+              "plan_vs_executed_wheel_torque_rms_nm": 2.0778415203094482,
+              "actual_yaw_rms_rad_s": 0.0897645577788353
+            },
+            "0.3": {
+              "online_hold_yaw_rmse_rad_s": 0.03565467149019241,
+              "retrospective_actual_input_yaw_rmse_rad_s": 0.0020170535426586866,
+              "online_hold_beta_rmse_deg": 0.1417466700077057,
+              "retrospective_actual_input_beta_rmse_deg": 0.05177750810980797,
+              "plan_vs_executed_steering_rms_deg": 7.246133327484131,
+              "plan_vs_executed_wheel_torque_rms_nm": 5.215982437133789,
+              "actual_yaw_rms_rad_s": 0.09005329757928848
+            },
+            "0.5": {
+              "online_hold_yaw_rmse_rad_s": 0.06829151511192322,
+              "retrospective_actual_input_yaw_rmse_rad_s": 0.003006526967510581,
+              "online_hold_beta_rmse_deg": 0.26556649804115295,
+              "retrospective_actual_input_beta_rmse_deg": 0.05153387039899826,
+              "plan_vs_executed_steering_rms_deg": 12.181436538696289,
+              "plan_vs_executed_wheel_torque_rms_nm": 7.715564250946045,
+              "actual_yaw_rms_rad_s": 0.0906827375292778
+            }
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "speed_v60_a35_f03",
+        "group": "speed",
+        "speed_kph": 60,
+        "steering_deg": 35,
+        "frequency_hz": 0.3,
+        "kind": "sine",
+        "runs": {
+          "baseline": "runs/pressure_20261031_180025_speed_v60_a35_f03_baseline",
+          "evaluate": "runs/pressure_20261031_180025_speed_v60_a35_f03_evaluate"
+        }
+      },
+      "control": {
+        "baseline": {
+          "reward_terms": {
+            "alive": 1000.0,
+            "yaw_tracking": -6.54853687882584,
+            "beta_risk": 0.0,
+            "speed_tracking": -0.03348178001859682,
+            "control_effort": 0.0,
+            "control_rate": 0.0,
+            "failure": 0.0
+          },
+          "actual_speed_min_kph": 59.44822692871094,
+          "actual_speed_max_kph": 59.98262405395508,
+          "lateral_acceleration_peak_g": 0.2587546408176422,
+          "correction_steering_rms_deg": 0.0,
+          "correction_steering_peak_deg": 0.0,
+          "residual_torque_rms_nm": 0.0,
+          "torque_rate_or_amplitude_constrained_fraction": 0.0,
+          "steering_rate_or_amplitude_constrained_fraction": 0.0,
+          "steady_harmonic": {
+            "window_s": [
+              5.02,
+              20.02
+            ],
+            "yaw": {
+              "amplitude": 0.15194556705403656,
+              "phase_deg": -120.0344717882322,
+              "offset": -7.776314852298016e-06,
+              "residual_rms": 0.0002906784967920236
+            },
+            "reference": {
+              "amplitude": 0.18164048453786885,
+              "phase_deg": -127.03899421134287,
+              "offset": -7.2322005472968964e-06,
+              "residual_rms": 0.000262161767049257
+            },
+            "driver_steering": {
+              "amplitude": 35.0,
+              "phase_deg": -112.32000000000019,
+              "offset": -2.1316282072803006e-14,
+              "residual_rms": 1.0118929007626369e-13
+            },
+            "final_steering": {
+              "amplitude": 35.0,
+              "phase_deg": -112.32000000000019,
+              "offset": -2.1316282072803006e-14,
+              "residual_rms": 1.0118929007626369e-13
+            },
+            "correction_steering": {
+              "amplitude": 0.0,
+              "phase_deg": 0.0,
+              "offset": 0.0,
+              "residual_rms": 0.0
+            },
+            "yaw_gain_relative_reference": 0.8365181773249376,
+            "yaw_lag_behind_reference_deg": -7.0045224231106715,
+            "final_steering_gain_relative_driver": 1.0,
+            "final_steering_phase_lead_driver_deg": 0.0
+          }
+        },
+        "evaluate": {
+          "reward_terms": {
+            "alive": 1000.0,
+            "yaw_tracking": -7.190594506321766,
+            "beta_risk": 0.0,
+            "speed_tracking": -0.03270164727410636,
+            "control_effort": -0.5880646969862957,
+            "control_rate": -0.01625871746708876,
+            "failure": 0.0
+          },
+          "actual_speed_min_kph": 59.459110260009766,
+          "actual_speed_max_kph": 59.982574462890625,
+          "lateral_acceleration_peak_g": 0.24984848499298096,
+          "correction_steering_rms_deg": 1.5105552342810742,
+          "correction_steering_peak_deg": 2.8238868713378906,
+          "residual_torque_rms_nm": 15.176550024927812,
+          "torque_rate_or_amplitude_constrained_fraction": 0.0,
+          "steering_rate_or_amplitude_constrained_fraction": 0.0,
+          "steady_harmonic": {
+            "window_s": [
+              5.02,
+              20.02
+            ],
+            "yaw": {
+              "amplitude": 0.14636143144677968,
+              "phase_deg": -122.35178124429669,
+              "offset": 0.0008766516001419561,
+              "residual_rms": 0.000764144771641311
+            },
+            "reference": {
+              "amplitude": 0.1816533945549772,
+              "phase_deg": -127.0398768767433,
+              "offset": -8.978955166549785e-06,
+              "residual_rms": 0.00025879235368894617
+            },
+            "driver_steering": {
+              "amplitude": 35.0,
+              "phase_deg": -112.32000000000019,
+              "offset": -2.1316282072803006e-14,
+              "residual_rms": 1.0118929007626369e-13
+            },
+            "final_steering": {
+              "amplitude": 33.44978263517435,
+              "phase_deg": -113.43775240622551,
+              "offset": 0.9961373980932251,
+              "residual_rms": 0.09946603054983905
+            },
+            "correction_steering": {
+              "amplitude": 1.6878154186354377,
+              "phase_deg": 90.42321313700775,
+              "offset": 0.9961373980932436,
+              "residual_rms": 0.09946603054983973
+            },
+            "yaw_gain_relative_reference": 0.8057181194182614,
+            "yaw_lag_behind_reference_deg": -4.688095632446618,
+            "final_steering_gain_relative_driver": 0.9557080752906958,
+            "final_steering_phase_lead_driver_deg": -1.1177524062253212
+          }
+        }
+      },
+      "prediction": {
+        "evaluate": {
+          "windows": 192,
+          "stride_steps": 5,
+          "recorded_hold_prediction_reproduced": true,
+          "horizons": {
+            "0.1": {
+              "online_hold_yaw_rmse_rad_s": 0.005076749715954065,
+              "retrospective_actual_input_yaw_rmse_rad_s": 0.0029289009980857372,
+              "online_hold_beta_rmse_deg": 0.0663442462682724,
+              "retrospective_actual_input_beta_rmse_deg": 0.054262999445199966,
+              "plan_vs_executed_steering_rms_deg": 2.139375686645508,
+              "plan_vs_executed_wheel_torque_rms_nm": 2.063983201980591,
+              "actual_yaw_rms_rad_s": 0.10101931542158127
+            },
+            "0.3": {
+              "online_hold_yaw_rmse_rad_s": 0.03932976350188255,
+              "retrospective_actual_input_yaw_rmse_rad_s": 0.0022053897846490145,
+              "online_hold_beta_rmse_deg": 0.1020054891705513,
+              "retrospective_actual_input_beta_rmse_deg": 0.05371673032641411,
+              "plan_vs_executed_steering_rms_deg": 7.216630458831787,
+              "plan_vs_executed_wheel_torque_rms_nm": 5.211399078369141,
+              "actual_yaw_rms_rad_s": 0.10134658962488174
+            },
+            "0.5": {
+              "online_hold_yaw_rmse_rad_s": 0.07650112360715866,
+              "retrospective_actual_input_yaw_rmse_rad_s": 0.0024871111381798983,
+              "online_hold_beta_rmse_deg": 0.15513774752616882,
+              "retrospective_actual_input_beta_rmse_deg": 0.04864732548594475,
+              "plan_vs_executed_steering_rms_deg": 12.1309814453125,
+              "plan_vs_executed_wheel_torque_rms_nm": 7.7713236808776855,
+              "actual_yaw_rms_rad_s": 0.10205860435962677
+            }
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "speed_v70_a35_f03",
+        "group": "speed",
+        "speed_kph": 70,
+        "steering_deg": 35,
+        "frequency_hz": 0.3,
+        "kind": "sine",
+        "runs": {
+          "baseline": "runs/pressure_20261031_180025_speed_v70_a35_f03_baseline",
+          "evaluate": "runs/pressure_20261031_180025_speed_v70_a35_f03_evaluate"
+        }
+      },
+      "control": {
+        "baseline": {
+          "reward_terms": {
+            "alive": 1000.0,
+            "yaw_tracking": -13.414224315345958,
+            "beta_risk": 0.0,
+            "speed_tracking": -0.05448627633629455,
+            "control_effort": 0.0,
+            "control_rate": 0.0,
+            "failure": 0.0
+          },
+          "actual_speed_min_kph": 69.29085540771484,
+          "actual_speed_max_kph": 69.97871398925781,
+          "lateral_acceleration_peak_g": 0.3248024880886078,
+          "correction_steering_rms_deg": 0.0,
+          "correction_steering_peak_deg": 0.0,
+          "residual_torque_rms_nm": 0.0,
+          "torque_rate_or_amplitude_constrained_fraction": 0.0,
+          "steering_rate_or_amplitude_constrained_fraction": 0.0,
+          "steady_harmonic": {
+            "window_s": [
+              5.02,
+              20.02
+            ],
+            "yaw": {
+              "amplitude": 0.16553877705189773,
+              "phase_deg": -120.13052905624433,
+              "offset": -9.851812156291828e-06,
+              "residual_rms": 0.0004577008310288769
+            },
+            "reference": {
+              "amplitude": 0.21182743861603134,
+              "phase_deg": -127.03522161457066,
+              "offset": -8.996737675792676e-06,
+              "residual_rms": 0.00033536694017565925
+            },
+            "driver_steering": {
+              "amplitude": 35.0,
+              "phase_deg": -112.32000000000019,
+              "offset": -2.1316282072803006e-14,
+              "residual_rms": 1.0118929007626369e-13
+            },
+            "final_steering": {
+              "amplitude": 35.0,
+              "phase_deg": -112.32000000000019,
+              "offset": -2.1316282072803006e-14,
+              "residual_rms": 1.0118929007626369e-13
+            },
+            "correction_steering": {
+              "amplitude": 0.0,
+              "phase_deg": 0.0,
+              "offset": 0.0,
+              "residual_rms": 0.0
+            },
+            "yaw_gain_relative_reference": 0.78147938781416,
+            "yaw_lag_behind_reference_deg": -6.904692558326332,
+            "final_steering_gain_relative_driver": 1.0,
+            "final_steering_phase_lead_driver_deg": 0.0
+          }
+        },
+        "evaluate": {
+          "reward_terms": {
+            "alive": 1000.0,
+            "yaw_tracking": -15.413011449780306,
+            "beta_risk": 0.0,
+            "speed_tracking": -0.05284000182432695,
+            "control_effort": -0.7194074925074113,
+            "control_rate": -0.016013770563335056,
+            "failure": 0.0
+          },
+          "actual_speed_min_kph": 69.30838012695312,
+          "actual_speed_max_kph": 69.9786605834961,
+          "lateral_acceleration_peak_g": 0.315345823764801,
+          "correction_steering_rms_deg": 1.6272968561742054,
+          "correction_steering_peak_deg": 3.1042981147766113,
+          "residual_torque_rms_nm": 17.057042870480746,
+          "torque_rate_or_amplitude_constrained_fraction": 0.0,
+          "steering_rate_or_amplitude_constrained_fraction": 0.0,
+          "steady_harmonic": {
+            "window_s": [
+              5.02,
+              20.02
+            ],
+            "yaw": {
+              "amplitude": 0.15919427127473568,
+              "phase_deg": -121.86919787108661,
+              "offset": 0.0009133073357298349,
+              "residual_rms": 0.0009597205746838862
+            },
+            "reference": {
+              "amplitude": 0.2118471402735998,
+              "phase_deg": -127.03649026839638,
+              "offset": -1.1547610673678932e-05,
+              "residual_rms": 0.0003297726126262887
+            },
+            "driver_steering": {
+              "amplitude": 35.0,
+              "phase_deg": -112.32000000000019,
+              "offset": -2.1316282072803006e-14,
+              "residual_rms": 1.0118929007626369e-13
+            },
+            "final_steering": {
+              "amplitude": 33.375564808753076,
+              "phase_deg": -112.90142428138785,
+              "offset": 1.1976805991096882,
+              "residual_rms": 0.22149259403335048
+            },
+            "correction_steering": {
+              "amplitude": 1.6610481425224668,
+              "phase_deg": 79.44490091611806,
+              "offset": 1.1976805991096975,
+              "residual_rms": 0.22149259403335073
+            },
+            "yaw_gain_relative_reference": 0.7514582026886786,
+            "yaw_lag_behind_reference_deg": -5.1672923973097795,
+            "final_steering_gain_relative_driver": 0.9535875659643736,
+            "final_steering_phase_lead_driver_deg": -0.5814242813876547
+          }
+        }
+      },
+      "prediction": {
+        "evaluate": {
+          "windows": 192,
+          "stride_steps": 5,
+          "recorded_hold_prediction_reproduced": true,
+          "horizons": {
+            "0.1": {
+              "online_hold_yaw_rmse_rad_s": 0.00547042628750205,
+              "retrospective_actual_input_yaw_rmse_rad_s": 0.0034464052878320217,
+              "online_hold_beta_rmse_deg": 0.039016272872686386,
+              "retrospective_actual_input_beta_rmse_deg": 0.037583041936159134,
+              "plan_vs_executed_steering_rms_deg": 2.135164737701416,
+              "plan_vs_executed_wheel_torque_rms_nm": 1.9583321809768677,
+              "actual_yaw_rms_rad_s": 0.10989686101675034
+            },
+            "0.3": {
+              "online_hold_yaw_rmse_rad_s": 0.04244684800505638,
+              "retrospective_actual_input_yaw_rmse_rad_s": 0.0025452086701989174,
+              "online_hold_beta_rmse_deg": 0.03577674925327301,
+              "retrospective_actual_input_beta_rmse_deg": 0.04367242380976677,
+              "plan_vs_executed_steering_rms_deg": 7.2044782638549805,
+              "plan_vs_executed_wheel_torque_rms_nm": 4.992854118347168,
+              "actual_yaw_rms_rad_s": 0.11025949567556381
+            },
+            "0.5": {
+              "online_hold_yaw_rmse_rad_s": 0.08315490186214447,
+              "retrospective_actual_input_yaw_rmse_rad_s": 0.0037698792293667793,
+              "online_hold_beta_rmse_deg": 0.0372873917222023,
+              "retrospective_actual_input_beta_rmse_deg": 0.0495162159204483,
+              "plan_vs_executed_steering_rms_deg": 12.110004425048828,
+              "plan_vs_executed_wheel_torque_rms_nm": 7.506016731262207,
+              "actual_yaw_rms_rad_s": 0.11104310303926468
+            }
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "speed_v80_a35_f03",
+        "group": "speed",
+        "speed_kph": 80,
+        "steering_deg": 35,
+        "frequency_hz": 0.3,
+        "kind": "sine",
+        "runs": {
+          "baseline": "runs/pressure_20261031_180025_speed_v80_a35_f03_baseline",
+          "evaluate": "runs/pressure_20261031_180025_speed_v80_a35_f03_evaluate"
+        }
+      },
+      "control": {
+        "baseline": {
+          "reward_terms": {
+            "alive": 1000.0,
+            "yaw_tracking": -25.439266942223973,
+            "beta_risk": 0.0,
+            "speed_tracking": -0.08556269994886807,
+            "control_effort": 0.0,
+            "control_rate": 0.0,
+            "failure": 0.0
+          },
+          "actual_speed_min_kph": 79.10487365722656,
+          "actual_speed_max_kph": 79.9742431640625,
+          "lateral_acceleration_peak_g": 0.39059364795684814,
+          "correction_steering_rms_deg": 0.0,
+          "correction_steering_peak_deg": 0.0,
+          "residual_torque_rms_nm": 0.0,
+          "torque_rate_or_amplitude_constrained_fraction": 0.0,
+          "steering_rate_or_amplitude_constrained_fraction": 0.0,
+          "steady_harmonic": {
+            "window_s": [
+              5.02,
+              20.02
+            ],
+            "yaw": {
+              "amplitude": 0.17590343114546725,
+              "phase_deg": -119.88909821064372,
+              "offset": -8.356788537000615e-07,
+              "residual_rms": 0.0006321341305623571
+            },
+            "reference": {
+              "amplitude": 0.24197794910329903,
+              "phase_deg": -127.03134932751124,
+              "offset": -1.1032202826943838e-05,
+              "residual_rms": 0.0004211235502133565
+            },
+            "driver_steering": {
+              "amplitude": 35.0,
+              "phase_deg": -112.32000000000019,
+              "offset": -2.1316282072803006e-14,
+              "residual_rms": 1.0118929007626369e-13
+            },
+            "final_steering": {
+              "amplitude": 35.0,
+              "phase_deg": -112.32000000000019,
+              "offset": -2.1316282072803006e-14,
+              "residual_rms": 1.0118929007626369e-13
+            },
+            "correction_steering": {
+              "amplitude": 0.0,
+              "phase_deg": 0.0,
+              "offset": 0.0,
+              "residual_rms": 0.0
+            },
+            "yaw_gain_relative_reference": 0.7269399207544116,
+            "yaw_lag_behind_reference_deg": -7.142251116867499,
+            "final_steering_gain_relative_driver": 1.0,
+            "final_steering_phase_lead_driver_deg": 0.0
+          }
+        },
+        "evaluate": {
+          "reward_terms": {
+            "alive": 1000.0,
+            "yaw_tracking": -28.141909022541896,
+            "beta_risk": 0.0,
+            "speed_tracking": -0.08309142184370726,
+            "control_effort": -0.9395194583870214,
+            "control_rate": -0.020232670769688932,
+            "failure": 0.0
+          },
+          "actual_speed_min_kph": 79.12958526611328,
+          "actual_speed_max_kph": 79.97418212890625,
+          "lateral_acceleration_peak_g": 0.38922932744026184,
+          "correction_steering_rms_deg": 1.794145693018745,
+          "correction_steering_peak_deg": 3.3791929483413696,
+          "residual_torque_rms_nm": 19.881627001579123,
+          "torque_rate_or_amplitude_constrained_fraction": 0.0,
+          "steering_rate_or_amplitude_constrained_fraction": 0.0,
+          "steady_harmonic": {
+            "window_s": [
+              5.02,
+              20.02
+            ],
+            "yaw": {
+              "amplitude": 0.17046854978446127,
+              "phase_deg": -121.16661380593905,
+              "offset": 0.0016136466052224518,
+              "residual_rms": 0.0023238539628106093
+            },
+            "reference": {
+              "amplitude": 0.24200065188212683,
+              "phase_deg": -127.03255274143638,
+              "offset": -1.565470262696045e-05,
+              "residual_rms": 0.0004142365778493397
+            },
+            "driver_steering": {
+              "amplitude": 35.0,
+              "phase_deg": -112.32000000000019,
+              "offset": -2.1316282072803006e-14,
+              "residual_rms": 1.0118929007626369e-13
+            },
+            "final_steering": {
+              "amplitude": 33.6586185704198,
+              "phase_deg": -112.48624382252048,
+              "offset": 1.5272810367155962,
+              "residual_rms": 0.5401727398853448
+            },
+            "correction_steering": {
+              "amplitude": 1.345073162638954,
+              "phase_deg": 71.84368245249736,
+              "offset": 1.5272810367156109,
+              "residual_rms": 0.540172739885345
+            },
+            "yaw_gain_relative_reference": 0.7044135974786248,
+            "yaw_lag_behind_reference_deg": -5.865938935497326,
+            "final_steering_gain_relative_driver": 0.9616748162977085,
+            "final_steering_phase_lead_driver_deg": -0.16624382252030045
+          }
+        }
+      },
+      "prediction": {
+        "evaluate": {
+          "windows": 192,
+          "stride_steps": 5,
+          "recorded_hold_prediction_reproduced": true,
+          "horizons": {
+            "0.1": {
+              "online_hold_yaw_rmse_rad_s": 0.005631317384541035,
+              "retrospective_actual_input_yaw_rmse_rad_s": 0.003156630089506507,
+              "online_hold_beta_rmse_deg": 0.0697481706738472,
+              "retrospective_actual_input_beta_rmse_deg": 0.07466517388820648,
+              "plan_vs_executed_steering_rms_deg": 2.1651694774627686,
+              "plan_vs_executed_wheel_torque_rms_nm": 1.9725170135498047,
+              "actual_yaw_rms_rad_s": 0.11774269491434097
+            },
+            "0.3": {
+              "online_hold_yaw_rmse_rad_s": 0.04562550410628319,
+              "retrospective_actual_input_yaw_rmse_rad_s": 0.003274031449109316,
+              "online_hold_beta_rmse_deg": 0.08606205135583878,
+              "retrospective_actual_input_beta_rmse_deg": 0.09189759194850922,
+              "plan_vs_executed_steering_rms_deg": 7.284049034118652,
+              "plan_vs_executed_wheel_torque_rms_nm": 5.0495734214782715,
+              "actual_yaw_rms_rad_s": 0.11813545227050781
+            },
+            "0.5": {
+              "online_hold_yaw_rmse_rad_s": 0.08970487117767334,
+              "retrospective_actual_input_yaw_rmse_rad_s": 0.00484466040506959,
+              "online_hold_beta_rmse_deg": 0.154855877161026,
+              "retrospective_actual_input_beta_rmse_deg": 0.1057509109377861,
+              "plan_vs_executed_steering_rms_deg": 12.23459529876709,
+              "plan_vs_executed_wheel_torque_rms_nm": 7.560224533081055,
+              "actual_yaw_rms_rad_s": 0.1189657524228096
+            }
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "amplitude_v60_a50_f03",
+        "group": "amplitude",
+        "speed_kph": 60,
+        "steering_deg": 50,
+        "frequency_hz": 0.3,
+        "kind": "sine",
+        "runs": {
+          "baseline": "runs/pressure_20261031_180025_amplitude_v60_a50_f03_baseline",
+          "evaluate": "runs/pressure_20261031_180025_amplitude_v60_a50_f03_evaluate"
+        }
+      },
+      "control": {
+        "baseline": {
+          "reward_terms": {
+            "alive": 1000.0,
+            "yaw_tracking": -13.554667390549639,
+            "beta_risk": 0.0,
+            "speed_tracking": -0.04506824050521394,
+            "control_effort": 0.0,
+            "control_rate": 0.0,
+            "failure": 0.0
+          },
+          "actual_speed_min_kph": 59.340354919433594,
+          "actual_speed_max_kph": 59.98262405395508,
+          "lateral_acceleration_peak_g": 0.36756595969200134,
+          "correction_steering_rms_deg": 0.0,
+          "correction_steering_peak_deg": 0.0,
+          "residual_torque_rms_nm": 0.0,
+          "torque_rate_or_amplitude_constrained_fraction": 0.0,
+          "steering_rate_or_amplitude_constrained_fraction": 0.0,
+          "steady_harmonic": {
+            "window_s": [
+              5.02,
+              20.02
+            ],
+            "yaw": {
+              "amplitude": 0.21698622078665855,
+              "phase_deg": -119.84098737550767,
+              "offset": -9.371777516031798e-06,
+              "residual_rms": 0.000562265706378054
+            },
+            "reference": {
+              "amplitude": 0.25935218613182875,
+              "phase_deg": -127.02782717961195,
+              "offset": -1.1273842136505507e-05,
+              "residual_rms": 0.0004393814672069217
+            },
+            "driver_steering": {
+              "amplitude": 50.00000000000003,
+              "phase_deg": -112.32000000000019,
+              "offset": -2.842170943040401e-14,
+              "residual_rms": 1.4401090835559502e-13
+            },
+            "final_steering": {
+              "amplitude": 50.00000000000003,
+              "phase_deg": -112.32000000000019,
+              "offset": -2.842170943040401e-14,
+              "residual_rms": 1.4401090835559502e-13
+            },
+            "correction_steering": {
+              "amplitude": 0.0,
+              "phase_deg": 0.0,
+              "offset": 0.0,
+              "residual_rms": 0.0
+            },
+            "yaw_gain_relative_reference": 0.8366469703724202,
+            "yaw_lag_behind_reference_deg": -7.186839804104295,
+            "final_steering_gain_relative_driver": 1.0,
+            "final_steering_phase_lead_driver_deg": 0.0
+          }
+        },
+        "evaluate": {
+          "reward_terms": {
+            "alive": 1000.0,
+            "yaw_tracking": -13.687370047776943,
+            "beta_risk": 0.0,
+            "speed_tracking": -0.04391473803018499,
+            "control_effort": -0.9630147119548678,
+            "control_rate": -0.051606012138830704,
+            "failure": 0.0
+          },
+          "actual_speed_min_kph": 59.359657287597656,
+          "actual_speed_max_kph": 59.982574462890625,
+          "lateral_acceleration_peak_g": 0.37013277411460876,
+          "correction_steering_rms_deg": 2.005441803438681,
+          "correction_steering_peak_deg": 3.8021308183670044,
+          "residual_torque_rms_nm": 18.945564618781738,
+          "torque_rate_or_amplitude_constrained_fraction": 0.0,
+          "steering_rate_or_amplitude_constrained_fraction": 0.0,
+          "steady_harmonic": {
+            "window_s": [
+              5.02,
+              20.02
+            ],
+            "yaw": {
+              "amplitude": 0.2122943727722933,
+              "phase_deg": -121.66066350876669,
+              "offset": 0.002998181184484916,
+              "residual_rms": 0.0029068875502421673
+            },
+            "reference": {
+              "amplitude": 0.2593754190179431,
+              "phase_deg": -127.0288029017479,
+              "offset": -2.1955837202325412e-05,
+              "residual_rms": 0.00043319229294959215
+            },
+            "driver_steering": {
+              "amplitude": 50.00000000000003,
+              "phase_deg": -112.32000000000019,
+              "offset": -2.842170943040401e-14,
+              "residual_rms": 1.4401090835559502e-13
+            },
+            "final_steering": {
+              "amplitude": 48.59212782914558,
+              "phase_deg": -113.00315700471276,
+              "offset": 1.570996058890202,
+              "residual_rms": 0.8205808968228413
+            },
+            "correction_steering": {
+              "amplitude": 1.5256170598587049,
+              "phase_deg": 89.99875040506672,
+              "offset": 1.570996058890222,
+              "residual_rms": 0.8205808968228412
+            },
+            "yaw_gain_relative_reference": 0.8184830065088288,
+            "yaw_lag_behind_reference_deg": -5.36813939298122,
+            "final_steering_gain_relative_driver": 0.9718425565829111,
+            "final_steering_phase_lead_driver_deg": -0.6831570047125695
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "amplitude_v60_a65_f03",
+        "group": "amplitude",
+        "speed_kph": 60,
+        "steering_deg": 65,
+        "frequency_hz": 0.3,
+        "kind": "sine",
+        "runs": {
+          "baseline": "runs/pressure_20261031_180025_amplitude_v60_a65_f03_baseline",
+          "evaluate": "runs/pressure_20261031_180025_amplitude_v60_a65_f03_evaluate"
+        }
+      },
+      "control": {
+        "baseline": {
+          "reward_terms": {
+            "alive": 1000.0,
+            "yaw_tracking": -22.720798153170286,
+            "beta_risk": 0.0,
+            "speed_tracking": -0.0644776144812377,
+            "control_effort": 0.0,
+            "control_rate": 0.0,
+            "failure": 0.0
+          },
+          "actual_speed_min_kph": 59.189334869384766,
+          "actual_speed_max_kph": 59.98262405395508,
+          "lateral_acceleration_peak_g": 0.47440221905708313,
+          "correction_steering_rms_deg": 0.0,
+          "correction_steering_peak_deg": 0.0,
+          "residual_torque_rms_nm": 0.0,
+          "torque_rate_or_amplitude_constrained_fraction": 0.0,
+          "steering_rate_or_amplitude_constrained_fraction": 0.0,
+          "steady_harmonic": {
+            "window_s": [
+              5.02,
+              20.02
+            ],
+            "yaw": {
+              "amplitude": 0.2821424952951609,
+              "phase_deg": -119.82622992088515,
+              "offset": -6.072037408405562e-06,
+              "residual_rms": 0.0013012461453392804
+            },
+            "reference": {
+              "amplitude": 0.3369117883183051,
+              "phase_deg": -127.01229282772958,
+              "offset": -1.6313830712877397e-05,
+              "residual_rms": 0.0006899144522714329
+            },
+            "driver_steering": {
+              "amplitude": 65.00000000000003,
+              "phase_deg": -112.32000000000018,
+              "offset": -3.552713678800501e-14,
+              "residual_rms": 1.7988844412691255e-13
+            },
+            "final_steering": {
+              "amplitude": 65.00000000000003,
+              "phase_deg": -112.32000000000018,
+              "offset": -3.552713678800501e-14,
+              "residual_rms": 1.7988844412691255e-13
+            },
+            "correction_steering": {
+              "amplitude": 0.0,
+              "phase_deg": 0.0,
+              "offset": 0.0,
+              "residual_rms": 0.0
+            },
+            "yaw_gain_relative_reference": 0.8374372909403821,
+            "yaw_lag_behind_reference_deg": -7.186062906844427,
+            "final_steering_gain_relative_driver": 1.0,
+            "final_steering_phase_lead_driver_deg": 0.0
+          }
+        },
+        "evaluate": {
+          "reward_terms": {
+            "alive": 1000.0,
+            "yaw_tracking": -21.962410344161974,
+            "beta_risk": 0.0,
+            "speed_tracking": -0.06335846732852975,
+            "control_effort": -1.8228281627021832,
+            "control_rate": -0.11549607685347535,
+            "failure": 0.0
+          },
+          "actual_speed_min_kph": 59.21978759765625,
+          "actual_speed_max_kph": 59.982574462890625,
+          "lateral_acceleration_peak_g": 0.4853666126728058,
+          "correction_steering_rms_deg": 2.9514427649792108,
+          "correction_steering_peak_deg": 4.893430471420288,
+          "residual_torque_rms_nm": 24.680054757895427,
+          "torque_rate_or_amplitude_constrained_fraction": 0.004,
+          "steering_rate_or_amplitude_constrained_fraction": 0.0,
+          "steady_harmonic": {
+            "window_s": [
+              5.02,
+              20.02
+            ],
+            "yaw": {
+              "amplitude": 0.27873240178175024,
+              "phase_deg": -121.36092905253861,
+              "offset": 0.005908585927969723,
+              "residual_rms": 0.005059183670913938
+            },
+            "reference": {
+              "amplitude": 0.33693771937209116,
+              "phase_deg": -127.01310988250557,
+              "offset": -5.240583468524296e-05,
+              "residual_rms": 0.0006838560245732547
+            },
+            "driver_steering": {
+              "amplitude": 65.00000000000003,
+              "phase_deg": -112.32000000000018,
+              "offset": -3.552713678800501e-14,
+              "residual_rms": 1.7988844412691255e-13
+            },
+            "final_steering": {
+              "amplitude": 64.20387949364923,
+              "phase_deg": -112.66444460264812,
+              "offset": 2.518922102501513,
+              "residual_rms": 1.5779481170834175
+            },
+            "correction_steering": {
+              "amplitude": 0.8857937679274979,
+              "phase_deg": 93.51209403244451,
+              "offset": 2.5189221025015316,
+              "residual_rms": 1.5779481170834175
+            },
+            "yaw_gain_relative_reference": 0.8272519986815043,
+            "yaw_lag_behind_reference_deg": -5.652180829966966,
+            "final_steering_gain_relative_driver": 0.9877519922099877,
+            "final_steering_phase_lead_driver_deg": -0.34444460264793975
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "frequency_v60_a50_f05",
+        "group": "frequency",
+        "speed_kph": 60,
+        "steering_deg": 50,
+        "frequency_hz": 0.5,
+        "kind": "sine",
+        "runs": {
+          "baseline": "runs/pressure_20261031_180025_frequency_v60_a50_f05_baseline",
+          "evaluate": "runs/pressure_20261031_180025_frequency_v60_a50_f05_evaluate"
+        }
+      },
+      "control": {
+        "baseline": {
+          "reward_terms": {
+            "alive": 1000.0,
+            "yaw_tracking": -14.398021542174343,
+            "beta_risk": 0.0,
+            "speed_tracking": -0.044777042511421346,
+            "control_effort": 0.0,
+            "control_rate": 0.0,
+            "failure": 0.0
+          },
+          "actual_speed_min_kph": 59.357967376708984,
+          "actual_speed_max_kph": 59.98262405395508,
+          "lateral_acceleration_peak_g": 0.36199551820755005,
+          "correction_steering_rms_deg": 0.0,
+          "correction_steering_peak_deg": 0.0,
+          "residual_torque_rms_nm": 0.0,
+          "torque_rate_or_amplitude_constrained_fraction": 0.0,
+          "steering_rate_or_amplitude_constrained_fraction": 0.0,
+          "steady_harmonic": {
+            "window_s": [
+              5.02,
+              20.02
+            ],
+            "yaw": {
+              "amplitude": 0.21542793150767883,
+              "phase_deg": 160.54573548965655,
+              "offset": 1.295863350427029e-05,
+              "residual_rms": 0.0010630163975339964
+            },
+            "reference": {
+              "amplitude": 0.24388883244927312,
+              "phase_deg": 149.33977452392713,
+              "offset": -7.836118588511187e-06,
+              "residual_rms": 0.0003986909992145321
+            },
+            "driver_steering": {
+              "amplitude": 49.999999999999986,
+              "phase_deg": 172.8,
+              "offset": 0.0,
+              "residual_rms": 1.3690556030036742e-13
+            },
+            "final_steering": {
+              "amplitude": 49.999999999999986,
+              "phase_deg": 172.8,
+              "offset": 0.0,
+              "residual_rms": 1.3690556030036742e-13
+            },
+            "correction_steering": {
+              "amplitude": 0.0,
+              "phase_deg": 0.0,
+              "offset": 0.0,
+              "residual_rms": 0.0
+            },
+            "yaw_gain_relative_reference": 0.8833037960132352,
+            "yaw_lag_behind_reference_deg": -11.205960965729417,
+            "final_steering_gain_relative_driver": 1.0,
+            "final_steering_phase_lead_driver_deg": 0.0
+          }
+        },
+        "evaluate": {
+          "reward_terms": {
+            "alive": 1000.0,
+            "yaw_tracking": -11.258498764363466,
+            "beta_risk": 0.0,
+            "speed_tracking": -0.0433463918604515,
+            "control_effort": -1.8333509395411476,
+            "control_rate": -0.2236926619781912,
+            "failure": 0.0
+          },
+          "actual_speed_min_kph": 59.36371612548828,
+          "actual_speed_max_kph": 59.982574462890625,
+          "lateral_acceleration_peak_g": 0.36452120542526245,
+          "correction_steering_rms_deg": 2.710697726981212,
+          "correction_steering_peak_deg": 5.434065461158752,
+          "residual_torque_rms_nm": 26.5156584420305,
+          "torque_rate_or_amplitude_constrained_fraction": 0.003,
+          "steering_rate_or_amplitude_constrained_fraction": 0.0,
+          "steady_harmonic": {
+            "window_s": [
+              5.02,
+              20.02
+            ],
+            "yaw": {
+              "amplitude": 0.2104064195852568,
+              "phase_deg": 157.3019078228927,
+              "offset": 0.005648060982944153,
+              "residual_rms": 0.004196395535444371
+            },
+            "reference": {
+              "amplitude": 0.24391340774872058,
+              "phase_deg": 149.33916482490105,
+              "offset": -1.67821412029312e-05,
+              "residual_rms": 0.0003918075532577263
+            },
+            "driver_steering": {
+              "amplitude": 49.999999999999986,
+              "phase_deg": 172.8,
+              "offset": 0.0,
+              "residual_rms": 1.3690556030036742e-13
+            },
+            "final_steering": {
+              "amplitude": 48.55527811810822,
+              "phase_deg": 171.5711152008581,
+              "offset": 2.175356192789433,
+              "residual_rms": 1.224897473297688
+            },
+            "correction_steering": {
+              "amplitude": 1.7899718981913275,
+              "phase_deg": 28.374579782368784,
+              "offset": 2.175356192789431,
+              "residual_rms": 1.2248974732976874
+            },
+            "yaw_gain_relative_reference": 0.8626275264130512,
+            "yaw_lag_behind_reference_deg": -7.962742997991654,
+            "final_steering_gain_relative_driver": 0.9711055623621647,
+            "final_steering_phase_lead_driver_deg": -1.2288847991419232
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "frequency_v60_a50_f07",
+        "group": "frequency",
+        "speed_kph": 60,
+        "steering_deg": 50,
+        "frequency_hz": 0.7,
+        "kind": "sine",
+        "runs": {
+          "baseline": "runs/pressure_20261031_180025_frequency_v60_a50_f07_baseline",
+          "evaluate": "runs/pressure_20261031_180025_frequency_v60_a50_f07_evaluate"
+        }
+      },
+      "control": {
+        "baseline": {
+          "reward_terms": {
+            "alive": 1000.0,
+            "yaw_tracking": -15.241087791125738,
+            "beta_risk": 0.0,
+            "speed_tracking": -0.04400458178490474,
+            "control_effort": 0.0,
+            "control_rate": 0.0,
+            "failure": 0.0
+          },
+          "actual_speed_min_kph": 59.370601654052734,
+          "actual_speed_max_kph": 59.98262405395508,
+          "lateral_acceleration_peak_g": 0.3539726138114929,
+          "correction_steering_rms_deg": 0.0,
+          "correction_steering_peak_deg": 0.0,
+          "residual_torque_rms_nm": 0.0,
+          "torque_rate_or_amplitude_constrained_fraction": 0.0,
+          "steering_rate_or_amplitude_constrained_fraction": 0.0,
+          "steady_harmonic": {
+            "window_s": [
+              5.02,
+              20.02
+            ],
+            "yaw": {
+              "amplitude": 0.21326753640277527,
+              "phase_deg": 80.97894952224023,
+              "offset": -3.159645136863176e-06,
+              "residual_rms": 0.001377602575743012
+            },
+            "reference": {
+              "amplitude": 0.2250703308832949,
+              "phase_deg": 66.98288984668568,
+              "offset": 3.2301676467783036e-06,
+              "residual_rms": 0.00037393787821590605
+            },
+            "driver_steering": {
+              "amplitude": 50.00000000000001,
+              "phase_deg": 97.92,
+              "offset": 0.0,
+              "residual_rms": 2.018575050758085e-13
+            },
+            "final_steering": {
+              "amplitude": 50.00000000000001,
+              "phase_deg": 97.92,
+              "offset": 0.0,
+              "residual_rms": 2.018575050758085e-13
+            },
+            "correction_steering": {
+              "amplitude": 0.0,
+              "phase_deg": 0.0,
+              "offset": 0.0,
+              "residual_rms": 0.0
+            },
+            "yaw_gain_relative_reference": 0.9475595275743398,
+            "yaw_lag_behind_reference_deg": -13.996059675554534,
+            "final_steering_gain_relative_driver": 1.0,
+            "final_steering_phase_lead_driver_deg": 0.0
+          }
+        },
+        "evaluate": {
+          "reward_terms": {
+            "alive": 1000.0,
+            "yaw_tracking": -9.537750009810727,
+            "beta_risk": 0.0,
+            "speed_tracking": -0.04222488264995399,
+            "control_effort": -2.96031530361956,
+            "control_rate": -0.6557334386905906,
+            "failure": 0.0
+          },
+          "actual_speed_min_kph": 59.38930892944336,
+          "actual_speed_max_kph": 59.982574462890625,
+          "lateral_acceleration_peak_g": 0.3547869026660919,
+          "correction_steering_rms_deg": 3.5443303493823093,
+          "correction_steering_peak_deg": 7.077359557151794,
+          "residual_torque_rms_nm": 33.02447616967082,
+          "torque_rate_or_amplitude_constrained_fraction": 0.191,
+          "steering_rate_or_amplitude_constrained_fraction": 0.0,
+          "steady_harmonic": {
+            "window_s": [
+              5.02,
+              20.02
+            ],
+            "yaw": {
+              "amplitude": 0.20754835862350973,
+              "phase_deg": 76.4970839584497,
+              "offset": 0.009435568460327226,
+              "residual_rms": 0.0069923131929438345
+            },
+            "reference": {
+              "amplitude": 0.22509714022483215,
+              "phase_deg": 66.98183923259653,
+              "offset": -4.136036291041423e-06,
+              "residual_rms": 0.00036561269139780004
+            },
+            "driver_steering": {
+              "amplitude": 50.00000000000001,
+              "phase_deg": 97.92,
+              "offset": 0.0,
+              "residual_rms": 2.018575050758085e-13
+            },
+            "final_steering": {
+              "amplitude": 48.488867937896316,
+              "phase_deg": 96.15151429244287,
+              "offset": 2.924648253164257,
+              "residual_rms": 1.5686290567911696
+            },
+            "correction_steering": {
+              "amplitude": 2.143154891492839,
+              "phase_deg": -37.79483899296638,
+              "offset": 2.924648253164257,
+              "residual_rms": 1.56862905679117
+            },
+            "yaw_gain_relative_reference": 0.9220390735137981,
+            "yaw_lag_behind_reference_deg": -9.515244725853165,
+            "final_steering_gain_relative_driver": 0.9697773587579261,
+            "final_steering_phase_lead_driver_deg": -1.7684857075571472
+          }
+        }
+      },
+      "prediction": {
+        "evaluate": {
+          "windows": 192,
+          "stride_steps": 5,
+          "recorded_hold_prediction_reproduced": true,
+          "horizons": {
+            "0.1": {
+              "online_hold_yaw_rmse_rad_s": 0.020770156756043434,
+              "retrospective_actual_input_yaw_rmse_rad_s": 0.005364011973142624,
+              "online_hold_beta_rmse_deg": 0.17768040299415588,
+              "retrospective_actual_input_beta_rmse_deg": 0.10306103527545929,
+              "plan_vs_executed_steering_rms_deg": 7.186732292175293,
+              "plan_vs_executed_wheel_torque_rms_nm": 11.296463966369629,
+              "actual_yaw_rms_rad_s": 0.14319665729999542
+            },
+            "0.3": {
+              "online_hold_yaw_rmse_rad_s": 0.13061819970607758,
+              "retrospective_actual_input_yaw_rmse_rad_s": 0.01049975585192442,
+              "online_hold_beta_rmse_deg": 0.2903822362422943,
+              "retrospective_actual_input_beta_rmse_deg": 0.12059269845485687,
+              "plan_vs_executed_steering_rms_deg": 23.37005615234375,
+              "plan_vs_executed_wheel_torque_rms_nm": 25.6617431640625,
+              "actual_yaw_rms_rad_s": 0.14350488781929016
+            },
+            "0.5": {
+              "online_hold_yaw_rmse_rad_s": 0.2260044366121292,
+              "retrospective_actual_input_yaw_rmse_rad_s": 0.009235549718141556,
+              "online_hold_beta_rmse_deg": 0.4020567238330841,
+              "retrospective_actual_input_beta_rmse_deg": 0.12472718954086304,
+              "plan_vs_executed_steering_rms_deg": 36.87425994873047,
+              "plan_vs_executed_wheel_torque_rms_nm": 35.69692611694336,
+              "actual_yaw_rms_rad_s": 0.14500948786735535
+            }
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "recovery_v50_a50_f05",
+        "group": "recovery",
+        "speed_kph": 50,
+        "steering_deg": 50,
+        "frequency_hz": 0.5,
+        "kind": "double_sine",
+        "runs": {
+          "baseline": "runs/pressure_20261031_180025_recovery_v50_a50_f05_baseline",
+          "evaluate": "runs/pressure_20261031_180025_recovery_v50_a50_f05_evaluate"
+        }
+      },
+      "control": {
+        "baseline": {
+          "reward_terms": {
+            "alive": 1000.0,
+            "yaw_tracking": -1.9354150873452405,
+            "beta_risk": 0.0,
+            "speed_tracking": -0.019010868795121996,
+            "control_effort": 0.0,
+            "control_rate": 0.0,
+            "failure": 0.0
+          },
+          "actual_speed_min_kph": 49.51716995239258,
+          "actual_speed_max_kph": 49.98596954345703,
+          "lateral_acceleration_peak_g": 0.27591511607170105,
+          "correction_steering_rms_deg": 0.0,
+          "correction_steering_peak_deg": 0.0,
+          "residual_torque_rms_nm": 0.0,
+          "torque_rate_or_amplitude_constrained_fraction": 0.0,
+          "steering_rate_or_amplitude_constrained_fraction": 0.0
+        },
+        "evaluate": {
+          "reward_terms": {
+            "alive": 1000.0,
+            "yaw_tracking": -1.1501337191574188,
+            "beta_risk": 0.0,
+            "speed_tracking": -0.018721447932105572,
+            "control_effort": -0.5089347362754922,
+            "control_rate": -0.0687433671288584,
+            "failure": 0.0
+          },
+          "actual_speed_min_kph": 49.52228546142578,
+          "actual_speed_max_kph": 49.98593521118164,
+          "lateral_acceleration_peak_g": 0.27489882707595825,
+          "correction_steering_rms_deg": 1.492592514594156,
+          "correction_steering_peak_deg": 6.0725706815719604,
+          "residual_torque_rms_nm": 13.53281037628453,
+          "torque_rate_or_amplitude_constrained_fraction": 0.0,
+          "steering_rate_or_amplitude_constrained_fraction": 0.0
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "recovery_v60_a50_f05",
+        "group": "recovery",
+        "speed_kph": 60,
+        "steering_deg": 50,
+        "frequency_hz": 0.5,
+        "kind": "double_sine",
+        "runs": {
+          "baseline": "runs/pressure_20261031_180025_recovery_v60_a50_f05_baseline",
+          "evaluate": "runs/pressure_20261031_180025_recovery_v60_a50_f05_evaluate"
+        }
+      },
+      "control": {
+        "baseline": {
+          "reward_terms": {
+            "alive": 1000.0,
+            "yaw_tracking": -2.8038599380816005,
+            "beta_risk": 0.0,
+            "speed_tracking": -0.031043454257807617,
+            "control_effort": 0.0,
+            "control_rate": 0.0,
+            "failure": 0.0
+          },
+          "actual_speed_min_kph": 59.357967376708984,
+          "actual_speed_max_kph": 59.98262405395508,
+          "lateral_acceleration_peak_g": 0.3584807515144348,
+          "correction_steering_rms_deg": 0.0,
+          "correction_steering_peak_deg": 0.0,
+          "residual_torque_rms_nm": 0.0,
+          "torque_rate_or_amplitude_constrained_fraction": 0.0,
+          "steering_rate_or_amplitude_constrained_fraction": 0.0
+        },
+        "evaluate": {
+          "reward_terms": {
+            "alive": 1000.0,
+            "yaw_tracking": -2.1652255519451518,
+            "beta_risk": 0.0,
+            "speed_tracking": -0.030505453456113073,
+            "control_effort": -0.5601673055068419,
+            "control_rate": -0.060807214231374945,
+            "failure": 0.0
+          },
+          "actual_speed_min_kph": 59.36371612548828,
+          "actual_speed_max_kph": 59.982574462890625,
+          "lateral_acceleration_peak_g": 0.359953910112381,
+          "correction_steering_rms_deg": 1.4774979821417233,
+          "correction_steering_peak_deg": 5.434065461158752,
+          "residual_torque_rms_nm": 14.791722588714144,
+          "torque_rate_or_amplitude_constrained_fraction": 0.003,
+          "steering_rate_or_amplitude_constrained_fraction": 0.0
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "boundary_v55_a35_f03",
+        "group": "refinement",
+        "speed_kph": 55,
+        "steering_deg": 35,
+        "frequency_hz": 0.3,
+        "kind": "sine",
+        "runs": {
+          "baseline": "runs/pressure_refine_20261031_1810_boundary_v55_a35_f03_baseline",
+          "evaluate": "runs/pressure_refine_20261031_1810_boundary_v55_a35_f03_evaluate"
+        }
+      },
+      "control": {
+        "baseline": {
+          "reward_terms": {
+            "alive": 1000.0,
+            "yaw_tracking": -4.540284613511833,
+            "beta_risk": 0.0,
+            "speed_tracking": -0.025953359817353888,
+            "control_effort": 0.0,
+            "control_rate": 0.0,
+            "failure": 0.0
+          },
+          "actual_speed_min_kph": 54.515899658203125,
+          "actual_speed_max_kph": 54.98436737060547,
+          "lateral_acceleration_peak_g": 0.22546586394309998,
+          "correction_steering_rms_deg": 0.0,
+          "correction_steering_peak_deg": 0.0,
+          "residual_torque_rms_nm": 0.0,
+          "torque_rate_or_amplitude_constrained_fraction": 0.0,
+          "steering_rate_or_amplitude_constrained_fraction": 0.0,
+          "steady_harmonic": {
+            "window_s": [
+              5.02,
+              20.02
+            ],
+            "yaw": {
+              "amplitude": 0.14371839144421858,
+              "phase_deg": -119.86226313982503,
+              "offset": -8.923422463710806e-06,
+              "residual_rms": 0.0002812264525736036
+            },
+            "reference": {
+              "amplitude": 0.16653292899691569,
+              "phase_deg": -127.04079054803788,
+              "offset": -6.449629215060648e-06,
+              "residual_rms": 0.0002304157743099205
+            },
+            "driver_steering": {
+              "amplitude": 35.0,
+              "phase_deg": -112.32000000000019,
+              "offset": -2.1316282072803006e-14,
+              "residual_rms": 1.0118929007626369e-13
+            },
+            "final_steering": {
+              "amplitude": 35.0,
+              "phase_deg": -112.32000000000019,
+              "offset": -2.1316282072803006e-14,
+              "residual_rms": 1.0118929007626369e-13
+            },
+            "correction_steering": {
+              "amplitude": 0.0,
+              "phase_deg": 0.0,
+              "offset": 0.0,
+              "residual_rms": 0.0
+            },
+            "yaw_gain_relative_reference": 0.8630028446018646,
+            "yaw_lag_behind_reference_deg": -7.178527408212858,
+            "final_steering_gain_relative_driver": 1.0,
+            "final_steering_phase_lead_driver_deg": 0.0
+          }
+        },
+        "evaluate": {
+          "reward_terms": {
+            "alive": 1000.0,
+            "yaw_tracking": -4.671391942069778,
+            "beta_risk": 0.0,
+            "speed_tracking": -0.025445474666661208,
+            "control_effort": -0.538239308291546,
+            "control_rate": -0.016537320774979512,
+            "failure": 0.0
+          },
+          "actual_speed_min_kph": 54.524200439453125,
+          "actual_speed_max_kph": 54.98432540893555,
+          "lateral_acceleration_peak_g": 0.21748274564743042,
+          "correction_steering_rms_deg": 1.472303427814761,
+          "correction_steering_peak_deg": 2.752314507961273,
+          "residual_torque_rms_nm": 14.343702616795392,
+          "torque_rate_or_amplitude_constrained_fraction": 0.0,
+          "steering_rate_or_amplitude_constrained_fraction": 0.0,
+          "steady_harmonic": {
+            "window_s": [
+              5.02,
+              20.02
+            ],
+            "yaw": {
+              "amplitude": 0.1386222511417907,
+              "phase_deg": -122.49113080388783,
+              "offset": 0.0008329857751296632,
+              "residual_rms": 0.0007674471640847383
+            },
+            "reference": {
+              "amplitude": 0.16654284244364184,
+              "phase_deg": -127.04145329846527,
+              "offset": -7.995889527295796e-06,
+              "residual_rms": 0.00022793327539898225
+            },
+            "driver_steering": {
+              "amplitude": 35.0,
+              "phase_deg": -112.32000000000019,
+              "offset": -2.1316282072803006e-14,
+              "residual_rms": 1.0118929007626369e-13
+            },
+            "final_steering": {
+              "amplitude": 33.518704174468,
+              "phase_deg": -113.72874419266826,
+              "offset": 0.9081552781069391,
+              "residual_rms": 0.0856308982027395
+            },
+            "correction_steering": {
+              "amplitude": 1.7039397464161128,
+              "phase_deg": 96.60169586470299,
+              "offset": 0.9081552781069516,
+              "residual_rms": 0.08563089820274028
+            },
+            "yaw_gain_relative_reference": 0.8323518988136672,
+            "yaw_lag_behind_reference_deg": -4.550322494577443,
+            "final_steering_gain_relative_driver": 0.9576772621276571,
+            "final_steering_phase_lead_driver_deg": -1.4087441926680526
+          }
+        }
+      },
+      "prediction": {
+        "evaluate": {
+          "windows": 192,
+          "stride_steps": 5,
+          "recorded_hold_prediction_reproduced": true,
+          "horizons": {
+            "0.1": {
+              "online_hold_yaw_rmse_rad_s": 0.005131337326020002,
+              "retrospective_actual_input_yaw_rmse_rad_s": 0.0018415056401863694,
+              "online_hold_beta_rmse_deg": 0.06027406081557274,
+              "retrospective_actual_input_beta_rmse_deg": 0.051093943417072296,
+              "plan_vs_executed_steering_rms_deg": 2.1436805725097656,
+              "plan_vs_executed_wheel_torque_rms_nm": 2.0830764770507812,
+              "actual_yaw_rms_rad_s": 0.09566636383533478
+            },
+            "0.3": {
+              "online_hold_yaw_rmse_rad_s": 0.037633106112480164,
+              "retrospective_actual_input_yaw_rmse_rad_s": 0.001752265146933496,
+              "online_hold_beta_rmse_deg": 0.12591661512851715,
+              "retrospective_actual_input_beta_rmse_deg": 0.056517887860536575,
+              "plan_vs_executed_steering_rms_deg": 7.22940731048584,
+              "plan_vs_executed_wheel_torque_rms_nm": 5.234012603759766,
+              "actual_yaw_rms_rad_s": 0.09597556293010712
+            },
+            "0.5": {
+              "online_hold_yaw_rmse_rad_s": 0.07264194637537003,
+              "retrospective_actual_input_yaw_rmse_rad_s": 0.002522303955629468,
+              "online_hold_beta_rmse_deg": 0.21584531664848328,
+              "retrospective_actual_input_beta_rmse_deg": 0.055960167199373245,
+              "plan_vs_executed_steering_rms_deg": 12.15288257598877,
+              "plan_vs_executed_wheel_torque_rms_nm": 7.760313510894775,
+              "actual_yaw_rms_rad_s": 0.09664769470691681
+            }
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "repeat_v60_a35_f03",
+        "group": "refinement",
+        "speed_kph": 60,
+        "steering_deg": 35,
+        "frequency_hz": 0.3,
+        "kind": "sine",
+        "runs": {
+          "baseline": "runs/pressure_refine_20261031_1810_repeat_v60_a35_f03_baseline",
+          "evaluate": "runs/pressure_refine_20261031_1810_repeat_v60_a35_f03_evaluate"
+        }
+      },
+      "control": {
+        "baseline": {
+          "reward_terms": {
+            "alive": 1000.0,
+            "yaw_tracking": -6.54853687882584,
+            "beta_risk": 0.0,
+            "speed_tracking": -0.03348178001859682,
+            "control_effort": 0.0,
+            "control_rate": 0.0,
+            "failure": 0.0
+          },
+          "actual_speed_min_kph": 59.44822692871094,
+          "actual_speed_max_kph": 59.98262405395508,
+          "lateral_acceleration_peak_g": 0.2587546408176422,
+          "correction_steering_rms_deg": 0.0,
+          "correction_steering_peak_deg": 0.0,
+          "residual_torque_rms_nm": 0.0,
+          "torque_rate_or_amplitude_constrained_fraction": 0.0,
+          "steering_rate_or_amplitude_constrained_fraction": 0.0,
+          "steady_harmonic": {
+            "window_s": [
+              5.02,
+              20.02
+            ],
+            "yaw": {
+              "amplitude": 0.15194556705403656,
+              "phase_deg": -120.0344717882322,
+              "offset": -7.776314852298016e-06,
+              "residual_rms": 0.0002906784967920236
+            },
+            "reference": {
+              "amplitude": 0.18164048453786885,
+              "phase_deg": -127.03899421134287,
+              "offset": -7.2322005472968964e-06,
+              "residual_rms": 0.000262161767049257
+            },
+            "driver_steering": {
+              "amplitude": 35.0,
+              "phase_deg": -112.32000000000019,
+              "offset": -2.1316282072803006e-14,
+              "residual_rms": 1.0118929007626369e-13
+            },
+            "final_steering": {
+              "amplitude": 35.0,
+              "phase_deg": -112.32000000000019,
+              "offset": -2.1316282072803006e-14,
+              "residual_rms": 1.0118929007626369e-13
+            },
+            "correction_steering": {
+              "amplitude": 0.0,
+              "phase_deg": 0.0,
+              "offset": 0.0,
+              "residual_rms": 0.0
+            },
+            "yaw_gain_relative_reference": 0.8365181773249376,
+            "yaw_lag_behind_reference_deg": -7.0045224231106715,
+            "final_steering_gain_relative_driver": 1.0,
+            "final_steering_phase_lead_driver_deg": 0.0
+          }
+        },
+        "evaluate": {
+          "reward_terms": {
+            "alive": 1000.0,
+            "yaw_tracking": -7.190594506321766,
+            "beta_risk": 0.0,
+            "speed_tracking": -0.03270164727410636,
+            "control_effort": -0.5880646969862957,
+            "control_rate": -0.01625871746708876,
+            "failure": 0.0
+          },
+          "actual_speed_min_kph": 59.459110260009766,
+          "actual_speed_max_kph": 59.982574462890625,
+          "lateral_acceleration_peak_g": 0.24984848499298096,
+          "correction_steering_rms_deg": 1.5105552342810742,
+          "correction_steering_peak_deg": 2.8238868713378906,
+          "residual_torque_rms_nm": 15.176550024927812,
+          "torque_rate_or_amplitude_constrained_fraction": 0.0,
+          "steering_rate_or_amplitude_constrained_fraction": 0.0,
+          "steady_harmonic": {
+            "window_s": [
+              5.02,
+              20.02
+            ],
+            "yaw": {
+              "amplitude": 0.14636143144677968,
+              "phase_deg": -122.35178124429669,
+              "offset": 0.0008766516001419561,
+              "residual_rms": 0.000764144771641311
+            },
+            "reference": {
+              "amplitude": 0.1816533945549772,
+              "phase_deg": -127.0398768767433,
+              "offset": -8.978955166549785e-06,
+              "residual_rms": 0.00025879235368894617
+            },
+            "driver_steering": {
+              "amplitude": 35.0,
+              "phase_deg": -112.32000000000019,
+              "offset": -2.1316282072803006e-14,
+              "residual_rms": 1.0118929007626369e-13
+            },
+            "final_steering": {
+              "amplitude": 33.44978263517435,
+              "phase_deg": -113.43775240622551,
+              "offset": 0.9961373980932251,
+              "residual_rms": 0.09946603054983905
+            },
+            "correction_steering": {
+              "amplitude": 1.6878154186354377,
+              "phase_deg": 90.42321313700775,
+              "offset": 0.9961373980932436,
+              "residual_rms": 0.09946603054983973
+            },
+            "yaw_gain_relative_reference": 0.8057181194182614,
+            "yaw_lag_behind_reference_deg": -4.688095632446618,
+            "final_steering_gain_relative_driver": 0.9557080752906958,
+            "final_steering_phase_lead_driver_deg": -1.1177524062253212
+          }
+        }
+      }
+    }
+  ],
+  "predictor_unchanged": true,
+  "interpretation": "Matched actual-future-input rollouts diagnose model error offline; online held-input errors also include differences between assumed and executed actions. Neither isolates the causal effect of prediction on policy performance."
+}

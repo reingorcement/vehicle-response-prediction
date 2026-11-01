@@ -1,0 +1,7 @@
+{
+  "pid": 42232,
+  "started_at": "2026-10-30T18:47:21.1324630+08:00",
+  "run_dir": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\baseline_1016caowen_20261030_155347_retry01",
+  "command": "\"D:\\Apps\\MiniConda\\envs\\vehicle-response-rl\\python.exe\" -u scripts/evaluate_stability.py --config configs/stability_server.yaml --mode baseline --run-dir runs/baseline_1016caowen_20261030_155347_retry01 --episodes 20",
+  "log": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\artifacts_local\\deployment_20261030_155347\\baseline_retry01.log"
+}

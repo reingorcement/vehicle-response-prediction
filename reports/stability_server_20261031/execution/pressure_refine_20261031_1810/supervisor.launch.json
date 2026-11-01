@@ -1,0 +1,14 @@
+{
+  "pid": 23164,
+  "started_at": "2026-10-31T18:11:09.9986178+08:00",
+  "executable": "D:\\Apps\\MiniConda\\envs\\vehicle-response-rl\\python.exe",
+  "script": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\artifacts_local\\pressure_refine_20261031_1810\\run_pressure_eval.py",
+  "command": [
+    "D:\\Apps\\MiniConda\\envs\\vehicle-response-rl\\python.exe",
+    "-u",
+    "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\artifacts_local\\pressure_refine_20261031_1810\\run_pressure_eval.py"
+  ],
+  "stdout": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\artifacts_local\\pressure_refine_20261031_1810\\supervisor.stdout.log",
+  "stderr": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\artifacts_local\\pressure_refine_20261031_1810\\supervisor.stderr.log",
+  "manifest": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\artifacts_local\\pressure_refine_20261031_1810\\manifest.json"
+}

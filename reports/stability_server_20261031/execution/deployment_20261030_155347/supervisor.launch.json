@@ -1,0 +1,13 @@
+{
+  "pid": 41680,
+  "started_at": "2026-10-30T19:32:46.602607+08:00",
+  "script": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\artifacts_local\\deployment_20261030_155347\\run_training_workflow.py",
+  "arguments": [
+    "--adopt-training"
+  ],
+  "adopted_training_pid": 40040,
+  "previous_supervisor_pid": 31472,
+  "stage": "train",
+  "stdout": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\artifacts_local\\deployment_20261030_155347\\supervisor_adopted.stdout.log",
+  "stderr": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\artifacts_local\\deployment_20261030_155347\\supervisor_adopted.stderr.log"
+}

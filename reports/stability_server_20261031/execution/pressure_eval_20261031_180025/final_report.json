@@ -1,0 +1,1649 @@
+{
+  "status": "completed_and_verified",
+  "checked_at": "2026-10-31T18:13:01.157017+08:00",
+  "friction_mu": 0.9,
+  "paired_tests": 14,
+  "unique_configurations": 13,
+  "episodes": 28,
+  "simulation_duration_s": 560.0,
+  "first_supervisor_started_at": "2026-10-31T18:02:29.6317833+08:00",
+  "final_completed_at": "2026-10-31T18:12:31.794489+08:00",
+  "all_runs_completed": true,
+  "all_new_network_updates_zero": true,
+  "predictor_unchanged": true,
+  "checkpoint_unchanged": true,
+  "checkpoint_sha256": "902fc49aae60b9be6da2e69482f1365c31dc5b82facc2a20cc28b40bc9c3fac7",
+  "base_configuration_unchanged": true,
+  "all_control_constraints_pass": true,
+  "sixty_kph_repeat_aggregate_exact_match": true,
+  "total_failed_episodes": 0,
+  "maximum_beta_deg": 0.9306207895278931,
+  "total_beta_above_3deg_steps": 0,
+  "total_beta_above_12deg_steps": 0,
+  "speed_yaw_change_percent": {
+    "30": -57.45928406205134,
+    "40": -28.499305592456338,
+    "50": -4.896288093127465,
+    "55": 1.4335475043325552,
+    "60": 4.787688518628874,
+    "70": 7.19165302087974,
+    "80": 5.177896543147509
+  },
+  "pairs": [
+    {
+      "case": {
+        "id": "anchor_v30_a35_f03",
+        "group": "anchor",
+        "speed_kph": 30,
+        "steering_deg": 35,
+        "frequency_hz": 0.3,
+        "kind": "sine",
+        "config": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\artifacts_local\\pressure_eval_20261031_180025\\configs\\anchor_v30_a35_f03.yaml",
+        "config_sha256": "836b673dc5f22eee9e816947ffc532dea01ba0afbcdd33b9be20a18ecde87729",
+        "runs": {
+          "baseline": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\pressure_20261031_180025_anchor_v30_a35_f03_baseline",
+          "evaluate": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\pressure_20261031_180025_anchor_v30_a35_f03_evaluate"
+        },
+        "evaluation_overrides": {}
+      },
+      "baseline": {
+        "episodes": 1,
+        "full_steps": 1000,
+        "duration_s": 20.0,
+        "failed_episodes": 0,
+        "failure_reasons": {},
+        "native_partial_episodes": 0,
+        "reward_sum": 998.82954675058,
+        "yaw_tracking_rms_rad_s": 0.010232511828815549,
+        "beta_peak_deg": 0.9306207895278931,
+        "beta_risk_steps": 0,
+        "beta_risk_fraction": 0.0,
+        "beta_limit_exceed_steps": 0,
+        "beta_limit_exceed_fraction": 0.0,
+        "speed_error_rms_mps": 0.04204805851484409,
+        "speed_error_rms_kph": 0.15137301065343875,
+        "sum_delta_torque_rms_nm": 0.0,
+        "sum_delta_torque_peak_nm": 0.0,
+        "residual_torque_rms_nm": 0.0,
+        "steering_correction_rms_deg": 0.0,
+        "steering_correction_peak_deg": 0.0,
+        "intervention_steps": 0,
+        "intervention_fraction": 0.0,
+        "torque_constrained_steps": 0,
+        "torque_constrained_fraction": 0.0,
+        "steering_constrained_steps": 0,
+        "steering_constrained_fraction": 0.0,
+        "final_torque_limit_steps": 0,
+        "final_torque_limit_fraction": 0.0,
+        "final_steering_limit_steps": 0,
+        "final_steering_limit_fraction": 0.0,
+        "prediction_ready_steps": 980,
+        "prediction_ready_fraction": 0.98
+      },
+      "policy": {
+        "episodes": 1,
+        "full_steps": 1000,
+        "duration_s": 20.0,
+        "failed_episodes": 0,
+        "failure_reasons": {},
+        "native_partial_episodes": 0,
+        "reward_sum": 999.1060408570381,
+        "yaw_tracking_rms_rad_s": 0.004352983790413417,
+        "beta_peak_deg": 0.9198962450027466,
+        "beta_risk_steps": 0,
+        "beta_risk_fraction": 0.0,
+        "beta_limit_exceed_steps": 0,
+        "beta_limit_exceed_fraction": 0.0,
+        "speed_error_rms_mps": 0.04201784215084595,
+        "speed_error_rms_kph": 0.1512642317430454,
+        "sum_delta_torque_rms_nm": 0.0,
+        "sum_delta_torque_peak_nm": 0.0,
+        "residual_torque_rms_nm": 11.929583559790524,
+        "steering_correction_rms_deg": 2.060226319434253,
+        "steering_correction_peak_deg": 3.456387519836426,
+        "intervention_steps": 1000,
+        "intervention_fraction": 1.0,
+        "torque_constrained_steps": 0,
+        "torque_constrained_fraction": 0.0,
+        "steering_constrained_steps": 0,
+        "steering_constrained_fraction": 0.0,
+        "final_torque_limit_steps": 0,
+        "final_torque_limit_fraction": 0.0,
+        "final_steering_limit_steps": 0,
+        "final_steering_limit_fraction": 0.0,
+        "prediction_ready_steps": 980,
+        "prediction_ready_fraction": 0.98
+      },
+      "baseline_termination": [
+        "time_limit"
+      ],
+      "policy_termination": [
+        "time_limit"
+      ],
+      "comparison_file": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\artifacts_local\\pressure_eval_20261031_180025\\anchor_v30_a35_f03.comparison.json"
+    },
+    {
+      "case": {
+        "id": "speed_v40_a35_f03",
+        "group": "speed",
+        "speed_kph": 40,
+        "steering_deg": 35,
+        "frequency_hz": 0.3,
+        "kind": "sine",
+        "config": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\artifacts_local\\pressure_eval_20261031_180025\\configs\\speed_v40_a35_f03.yaml",
+        "config_sha256": "78c7df1c8b18cd77d680b0584547cfa3ec57c37976dcc1d1d510b8c13b0a9503",
+        "runs": {
+          "baseline": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\pressure_20261031_180025_speed_v40_a35_f03_baseline",
+          "evaluate": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\pressure_20261031_180025_speed_v40_a35_f03_evaluate"
+        },
+        "evaluation_overrides": {
+          "scenario": {
+            "training": {
+              "kind": "sine",
+              "target_speed_kph": 30.0,
+              "steering_amplitude_deg": 35.0,
+              "frequency_hz": 0.3,
+              "start_s": 1.0,
+              "ramp_s": 0.5,
+              "seed": 42
+            },
+            "evaluation": {
+              "kind": "sine",
+              "target_speed_kph": 40.0,
+              "steering_amplitude_deg": 35.0,
+              "frequency_hz": 0.3,
+              "start_s": 1.0,
+              "ramp_s": 0.5,
+              "seed": 42
+            }
+          },
+          "control.initial_speed_kph": {
+            "training": 30.0,
+            "evaluation": 40.0
+          }
+        }
+      },
+      "baseline": {
+        "episodes": 1,
+        "full_steps": 1000,
+        "duration_s": 20.0,
+        "failed_episodes": 0,
+        "failure_reasons": {},
+        "native_partial_episodes": 0,
+        "reward_sum": 998.2247073059921,
+        "yaw_tracking_rms_rad_s": 0.012598151271514327,
+        "beta_peak_deg": 0.7345290780067444,
+        "beta_risk_steps": 0,
+        "beta_risk_fraction": 0.0,
+        "beta_limit_exceed_steps": 0,
+        "beta_limit_exceed_fraction": 0.0,
+        "speed_error_rms_mps": 0.05433760210103601,
+        "speed_error_rms_kph": 0.19561536756372963,
+        "sum_delta_torque_rms_nm": 0.0,
+        "sum_delta_torque_peak_nm": 0.0,
+        "residual_torque_rms_nm": 0.0,
+        "steering_correction_rms_deg": 0.0,
+        "steering_correction_peak_deg": 0.0,
+        "intervention_steps": 0,
+        "intervention_fraction": 0.0,
+        "torque_constrained_steps": 0,
+        "torque_constrained_fraction": 0.0,
+        "steering_constrained_steps": 0,
+        "steering_constrained_fraction": 0.0,
+        "final_torque_limit_steps": 0,
+        "final_torque_limit_fraction": 0.0,
+        "final_steering_limit_steps": 0,
+        "final_steering_limit_fraction": 0.0,
+        "prediction_ready_steps": 980,
+        "prediction_ready_fraction": 0.98
+      },
+      "policy": {
+        "episodes": 1,
+        "full_steps": 1000,
+        "duration_s": 20.0,
+        "failed_episodes": 0,
+        "failure_reasons": {},
+        "native_partial_episodes": 0,
+        "reward_sum": 998.5757300913834,
+        "yaw_tracking_rms_rad_s": 0.009007765641645534,
+        "beta_peak_deg": 0.7250664830207825,
+        "beta_risk_steps": 0,
+        "beta_risk_fraction": 0.0,
+        "beta_limit_exceed_steps": 0,
+        "beta_limit_exceed_fraction": 0.0,
+        "speed_error_rms_mps": 0.05413104945209445,
+        "speed_error_rms_kph": 0.19487177802754005,
+        "sum_delta_torque_rms_nm": 0.0,
+        "sum_delta_torque_peak_nm": 0.0,
+        "residual_torque_rms_nm": 12.393413957318721,
+        "steering_correction_rms_deg": 1.5866505875310495,
+        "steering_correction_peak_deg": 2.728116512298584,
+        "intervention_steps": 1000,
+        "intervention_fraction": 1.0,
+        "torque_constrained_steps": 0,
+        "torque_constrained_fraction": 0.0,
+        "steering_constrained_steps": 0,
+        "steering_constrained_fraction": 0.0,
+        "final_torque_limit_steps": 0,
+        "final_torque_limit_fraction": 0.0,
+        "final_steering_limit_steps": 0,
+        "final_steering_limit_fraction": 0.0,
+        "prediction_ready_steps": 980,
+        "prediction_ready_fraction": 0.98
+      },
+      "baseline_termination": [
+        "time_limit"
+      ],
+      "policy_termination": [
+        "time_limit"
+      ],
+      "comparison_file": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\artifacts_local\\pressure_eval_20261031_180025\\speed_v40_a35_f03.comparison.json"
+    },
+    {
+      "case": {
+        "id": "speed_v50_a35_f03",
+        "group": "speed",
+        "speed_kph": 50,
+        "steering_deg": 35,
+        "frequency_hz": 0.3,
+        "kind": "sine",
+        "config": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\artifacts_local\\pressure_eval_20261031_180025\\configs\\speed_v50_a35_f03.yaml",
+        "config_sha256": "336b4100573f1d4c01efad0840dcf7d1a0c03c5f2242f440d19efd83b3a0ce0b",
+        "runs": {
+          "baseline": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\pressure_20261031_180025_speed_v50_a35_f03_baseline",
+          "evaluate": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\pressure_20261031_180025_speed_v50_a35_f03_evaluate"
+        },
+        "evaluation_overrides": {
+          "scenario": {
+            "training": {
+              "kind": "sine",
+              "target_speed_kph": 30.0,
+              "steering_amplitude_deg": 35.0,
+              "frequency_hz": 0.3,
+              "start_s": 1.0,
+              "ramp_s": 0.5,
+              "seed": 42
+            },
+            "evaluation": {
+              "kind": "sine",
+              "target_speed_kph": 50.0,
+              "steering_amplitude_deg": 35.0,
+              "frequency_hz": 0.3,
+              "start_s": 1.0,
+              "ramp_s": 0.5,
+              "seed": 42
+            }
+          },
+          "control.initial_speed_kph": {
+            "training": 30.0,
+            "evaluation": 50.0
+          }
+        }
+      },
+      "baseline": {
+        "episodes": 1,
+        "full_steps": 1000,
+        "duration_s": 20.0,
+        "failed_episodes": 0,
+        "failure_reasons": {},
+        "native_partial_episodes": 0,
+        "reward_sum": 996.7872820427111,
+        "yaw_tracking_rms_rad_s": 0.01695122837136459,
+        "beta_peak_deg": 0.5007222294807434,
+        "beta_risk_steps": 0,
+        "beta_risk_fraction": 0.0,
+        "beta_limit_exceed_steps": 0,
+        "beta_limit_exceed_fraction": 0.0,
+        "speed_error_rms_mps": 0.07071996531397778,
+        "speed_error_rms_kph": 0.25459187513032006,
+        "sum_delta_torque_rms_nm": 0.0,
+        "sum_delta_torque_peak_nm": 0.0,
+        "residual_torque_rms_nm": 0.0,
+        "steering_correction_rms_deg": 0.0,
+        "steering_correction_peak_deg": 0.0,
+        "intervention_steps": 0,
+        "intervention_fraction": 0.0,
+        "torque_constrained_steps": 0,
+        "torque_constrained_fraction": 0.0,
+        "steering_constrained_steps": 0,
+        "steering_constrained_fraction": 0.0,
+        "final_torque_limit_steps": 0,
+        "final_torque_limit_fraction": 0.0,
+        "final_steering_limit_steps": 0,
+        "final_steering_limit_fraction": 0.0,
+        "prediction_ready_steps": 980,
+        "prediction_ready_fraction": 0.98
+      },
+      "policy": {
+        "episodes": 1,
+        "full_steps": 1000,
+        "duration_s": 20.0,
+        "failed_episodes": 0,
+        "failure_reasons": {},
+        "native_partial_episodes": 0,
+        "reward_sum": 996.5713560461825,
+        "yaw_tracking_rms_rad_s": 0.01612124739497862,
+        "beta_peak_deg": 0.4967086613178253,
+        "beta_risk_steps": 0,
+        "beta_risk_fraction": 0.0,
+        "beta_limit_exceed_steps": 0,
+        "beta_limit_exceed_fraction": 0.0,
+        "speed_error_rms_mps": 0.07016687596353167,
+        "speed_error_rms_kph": 0.252600753468714,
+        "sum_delta_torque_rms_nm": 0.0,
+        "sum_delta_torque_peak_nm": 0.0,
+        "residual_torque_rms_nm": 13.593088614209394,
+        "steering_correction_rms_deg": 1.4681573642500187,
+        "steering_correction_peak_deg": 2.6918601989746094,
+        "intervention_steps": 1000,
+        "intervention_fraction": 1.0,
+        "torque_constrained_steps": 0,
+        "torque_constrained_fraction": 0.0,
+        "steering_constrained_steps": 0,
+        "steering_constrained_fraction": 0.0,
+        "final_torque_limit_steps": 0,
+        "final_torque_limit_fraction": 0.0,
+        "final_steering_limit_steps": 0,
+        "final_steering_limit_fraction": 0.0,
+        "prediction_ready_steps": 980,
+        "prediction_ready_fraction": 0.98
+      },
+      "baseline_termination": [
+        "time_limit"
+      ],
+      "policy_termination": [
+        "time_limit"
+      ],
+      "comparison_file": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\artifacts_local\\pressure_eval_20261031_180025\\speed_v50_a35_f03.comparison.json"
+    },
+    {
+      "case": {
+        "id": "speed_v60_a35_f03",
+        "group": "speed",
+        "speed_kph": 60,
+        "steering_deg": 35,
+        "frequency_hz": 0.3,
+        "kind": "sine",
+        "config": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\artifacts_local\\pressure_eval_20261031_180025\\configs\\speed_v60_a35_f03.yaml",
+        "config_sha256": "d83acfa94e499b4a3c5856bac6e7756c2eb2329b5b48a0b612c1361e4f41befc",
+        "runs": {
+          "baseline": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\pressure_20261031_180025_speed_v60_a35_f03_baseline",
+          "evaluate": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\pressure_20261031_180025_speed_v60_a35_f03_evaluate"
+        },
+        "evaluation_overrides": {
+          "scenario": {
+            "training": {
+              "kind": "sine",
+              "target_speed_kph": 30.0,
+              "steering_amplitude_deg": 35.0,
+              "frequency_hz": 0.3,
+              "start_s": 1.0,
+              "ramp_s": 0.5,
+              "seed": 42
+            },
+            "evaluation": {
+              "kind": "sine",
+              "target_speed_kph": 60.0,
+              "steering_amplitude_deg": 35.0,
+              "frequency_hz": 0.3,
+              "start_s": 1.0,
+              "ramp_s": 0.5,
+              "seed": 42
+            }
+          },
+          "control.initial_speed_kph": {
+            "training": 30.0,
+            "evaluation": 60.0
+          }
+        }
+      },
+      "baseline": {
+        "episodes": 1,
+        "full_steps": 1000,
+        "duration_s": 20.0,
+        "failed_episodes": 0,
+        "failure_reasons": {},
+        "native_partial_episodes": 0,
+        "reward_sum": 993.4179813411556,
+        "yaw_tracking_rms_rad_s": 0.02427690917506439,
+        "beta_peak_deg": 0.24610811471939087,
+        "beta_risk_steps": 0,
+        "beta_risk_fraction": 0.0,
+        "beta_limit_exceed_steps": 0,
+        "beta_limit_exceed_fraction": 0.0,
+        "speed_error_rms_mps": 0.09149013610575292,
+        "speed_error_rms_kph": 0.32936448998071055,
+        "sum_delta_torque_rms_nm": 0.0,
+        "sum_delta_torque_peak_nm": 0.0,
+        "residual_torque_rms_nm": 0.0,
+        "steering_correction_rms_deg": 0.0,
+        "steering_correction_peak_deg": 0.0,
+        "intervention_steps": 0,
+        "intervention_fraction": 0.0,
+        "torque_constrained_steps": 0,
+        "torque_constrained_fraction": 0.0,
+        "steering_constrained_steps": 0,
+        "steering_constrained_fraction": 0.0,
+        "final_torque_limit_steps": 0,
+        "final_torque_limit_fraction": 0.0,
+        "final_steering_limit_steps": 0,
+        "final_steering_limit_fraction": 0.0,
+        "prediction_ready_steps": 980,
+        "prediction_ready_fraction": 0.98
+      },
+      "policy": {
+        "episodes": 1,
+        "full_steps": 1000,
+        "duration_s": 20.0,
+        "failed_episodes": 0,
+        "failure_reasons": {},
+        "native_partial_episodes": 0,
+        "reward_sum": 992.1723804319507,
+        "yaw_tracking_rms_rad_s": 0.025439211968316906,
+        "beta_peak_deg": 0.252224326133728,
+        "beta_risk_steps": 0,
+        "beta_risk_fraction": 0.0,
+        "beta_limit_exceed_steps": 0,
+        "beta_limit_exceed_fraction": 0.0,
+        "speed_error_rms_mps": 0.09041798393310145,
+        "speed_error_rms_kph": 0.32550474215916525,
+        "sum_delta_torque_rms_nm": 0.0,
+        "sum_delta_torque_peak_nm": 0.0,
+        "residual_torque_rms_nm": 15.176550024927812,
+        "steering_correction_rms_deg": 1.5105552342810742,
+        "steering_correction_peak_deg": 2.8238868713378906,
+        "intervention_steps": 1000,
+        "intervention_fraction": 1.0,
+        "torque_constrained_steps": 0,
+        "torque_constrained_fraction": 0.0,
+        "steering_constrained_steps": 0,
+        "steering_constrained_fraction": 0.0,
+        "final_torque_limit_steps": 0,
+        "final_torque_limit_fraction": 0.0,
+        "final_steering_limit_steps": 0,
+        "final_steering_limit_fraction": 0.0,
+        "prediction_ready_steps": 980,
+        "prediction_ready_fraction": 0.98
+      },
+      "baseline_termination": [
+        "time_limit"
+      ],
+      "policy_termination": [
+        "time_limit"
+      ],
+      "comparison_file": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\artifacts_local\\pressure_eval_20261031_180025\\speed_v60_a35_f03.comparison.json"
+    },
+    {
+      "case": {
+        "id": "speed_v70_a35_f03",
+        "group": "speed",
+        "speed_kph": 70,
+        "steering_deg": 35,
+        "frequency_hz": 0.3,
+        "kind": "sine",
+        "config": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\artifacts_local\\pressure_eval_20261031_180025\\configs\\speed_v70_a35_f03.yaml",
+        "config_sha256": "07e73c56a8dd4b4e956fd8c2ffe38b645f9e14aabd675fe3183d9cc035d9525d",
+        "runs": {
+          "baseline": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\pressure_20261031_180025_speed_v70_a35_f03_baseline",
+          "evaluate": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\pressure_20261031_180025_speed_v70_a35_f03_evaluate"
+        },
+        "evaluation_overrides": {
+          "scenario": {
+            "training": {
+              "kind": "sine",
+              "target_speed_kph": 30.0,
+              "steering_amplitude_deg": 35.0,
+              "frequency_hz": 0.3,
+              "start_s": 1.0,
+              "ramp_s": 0.5,
+              "seed": 42
+            },
+            "evaluation": {
+              "kind": "sine",
+              "target_speed_kph": 70.0,
+              "steering_amplitude_deg": 35.0,
+              "frequency_hz": 0.3,
+              "start_s": 1.0,
+              "ramp_s": 0.5,
+              "seed": 42
+            }
+          },
+          "control.initial_speed_kph": {
+            "training": 30.0,
+            "evaluation": 70.0
+          }
+        }
+      },
+      "baseline": {
+        "episodes": 1,
+        "full_steps": 1000,
+        "duration_s": 20.0,
+        "failed_episodes": 0,
+        "failure_reasons": {},
+        "native_partial_episodes": 0,
+        "reward_sum": 986.5312894083178,
+        "yaw_tracking_rms_rad_s": 0.034745937724878516,
+        "beta_peak_deg": 0.09075533598661423,
+        "beta_risk_steps": 0,
+        "beta_risk_fraction": 0.0,
+        "beta_limit_exceed_steps": 0,
+        "beta_limit_exceed_fraction": 0.0,
+        "speed_error_rms_mps": 0.11671147794486032,
+        "speed_error_rms_kph": 0.4201613206014972,
+        "sum_delta_torque_rms_nm": 0.0,
+        "sum_delta_torque_peak_nm": 0.0,
+        "residual_torque_rms_nm": 0.0,
+        "steering_correction_rms_deg": 0.0,
+        "steering_correction_peak_deg": 0.0,
+        "intervention_steps": 0,
+        "intervention_fraction": 0.0,
+        "torque_constrained_steps": 0,
+        "torque_constrained_fraction": 0.0,
+        "steering_constrained_steps": 0,
+        "steering_constrained_fraction": 0.0,
+        "final_torque_limit_steps": 0,
+        "final_torque_limit_fraction": 0.0,
+        "final_steering_limit_steps": 0,
+        "final_steering_limit_fraction": 0.0,
+        "prediction_ready_steps": 980,
+        "prediction_ready_fraction": 0.98
+      },
+      "policy": {
+        "episodes": 1,
+        "full_steps": 1000,
+        "duration_s": 20.0,
+        "failed_episodes": 0,
+        "failure_reasons": {},
+        "native_partial_episodes": 0,
+        "reward_sum": 983.7987272853246,
+        "yaw_tracking_rms_rad_s": 0.037244745004902734,
+        "beta_peak_deg": 0.12639878690242767,
+        "beta_risk_steps": 0,
+        "beta_risk_fraction": 0.0,
+        "beta_limit_exceed_steps": 0,
+        "beta_limit_exceed_fraction": 0.0,
+        "speed_error_rms_mps": 0.11493476608964644,
+        "speed_error_rms_kph": 0.41376515792272717,
+        "sum_delta_torque_rms_nm": 0.0,
+        "sum_delta_torque_peak_nm": 0.0,
+        "residual_torque_rms_nm": 17.057042870480746,
+        "steering_correction_rms_deg": 1.6272968561742054,
+        "steering_correction_peak_deg": 3.1042981147766113,
+        "intervention_steps": 1000,
+        "intervention_fraction": 1.0,
+        "torque_constrained_steps": 0,
+        "torque_constrained_fraction": 0.0,
+        "steering_constrained_steps": 0,
+        "steering_constrained_fraction": 0.0,
+        "final_torque_limit_steps": 0,
+        "final_torque_limit_fraction": 0.0,
+        "final_steering_limit_steps": 0,
+        "final_steering_limit_fraction": 0.0,
+        "prediction_ready_steps": 980,
+        "prediction_ready_fraction": 0.98
+      },
+      "baseline_termination": [
+        "time_limit"
+      ],
+      "policy_termination": [
+        "time_limit"
+      ],
+      "comparison_file": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\artifacts_local\\pressure_eval_20261031_180025\\speed_v70_a35_f03.comparison.json"
+    },
+    {
+      "case": {
+        "id": "speed_v80_a35_f03",
+        "group": "speed",
+        "speed_kph": 80,
+        "steering_deg": 35,
+        "frequency_hz": 0.3,
+        "kind": "sine",
+        "config": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\artifacts_local\\pressure_eval_20261031_180025\\configs\\speed_v80_a35_f03.yaml",
+        "config_sha256": "7a04b96ecd7434c05ee53508407e5ee489f641e42db6ae67e38979b62584422a",
+        "runs": {
+          "baseline": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\pressure_20261031_180025_speed_v80_a35_f03_baseline",
+          "evaluate": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\pressure_20261031_180025_speed_v80_a35_f03_evaluate"
+        },
+        "evaluation_overrides": {
+          "scenario": {
+            "training": {
+              "kind": "sine",
+              "target_speed_kph": 30.0,
+              "steering_amplitude_deg": 35.0,
+              "frequency_hz": 0.3,
+              "start_s": 1.0,
+              "ramp_s": 0.5,
+              "seed": 42
+            },
+            "evaluation": {
+              "kind": "sine",
+              "target_speed_kph": 80.0,
+              "steering_amplitude_deg": 35.0,
+              "frequency_hz": 0.3,
+              "start_s": 1.0,
+              "ramp_s": 0.5,
+              "seed": 42
+            }
+          },
+          "control.initial_speed_kph": {
+            "training": 30.0,
+            "evaluation": 80.0
+          }
+        }
+      },
+      "baseline": {
+        "episodes": 1,
+        "full_steps": 1000,
+        "duration_s": 20.0,
+        "failed_episodes": 0,
+        "failure_reasons": {},
+        "native_partial_episodes": 0,
+        "reward_sum": 974.4751703578272,
+        "yaw_tracking_rms_rad_s": 0.04784907548532322,
+        "beta_peak_deg": 0.32726410031318665,
+        "beta_risk_steps": 0,
+        "beta_risk_fraction": 0.0,
+        "beta_limit_exceed_steps": 0,
+        "beta_limit_exceed_fraction": 0.0,
+        "speed_error_rms_mps": 0.14625551267291434,
+        "speed_error_rms_kph": 0.5265198456224917,
+        "sum_delta_torque_rms_nm": 0.0,
+        "sum_delta_torque_peak_nm": 0.0,
+        "residual_torque_rms_nm": 0.0,
+        "steering_correction_rms_deg": 0.0,
+        "steering_correction_peak_deg": 0.0,
+        "intervention_steps": 0,
+        "intervention_fraction": 0.0,
+        "torque_constrained_steps": 0,
+        "torque_constrained_fraction": 0.0,
+        "steering_constrained_steps": 0,
+        "steering_constrained_fraction": 0.0,
+        "final_torque_limit_steps": 0,
+        "final_torque_limit_fraction": 0.0,
+        "final_steering_limit_steps": 0,
+        "final_steering_limit_fraction": 0.0,
+        "prediction_ready_steps": 980,
+        "prediction_ready_fraction": 0.98
+      },
+      "policy": {
+        "episodes": 1,
+        "full_steps": 1000,
+        "duration_s": 20.0,
+        "failed_episodes": 0,
+        "failure_reasons": {},
+        "native_partial_episodes": 0,
+        "reward_sum": 970.8152474264577,
+        "yaw_tracking_rms_rad_s": 0.05032665111080581,
+        "beta_peak_deg": 0.33973628282546997,
+        "beta_risk_steps": 0,
+        "beta_risk_fraction": 0.0,
+        "beta_limit_exceed_steps": 0,
+        "beta_limit_exceed_fraction": 0.0,
+        "speed_error_rms_mps": 0.14412791353838034,
+        "speed_error_rms_kph": 0.5188604887381691,
+        "sum_delta_torque_rms_nm": 0.0,
+        "sum_delta_torque_peak_nm": 0.0,
+        "residual_torque_rms_nm": 19.881627001579123,
+        "steering_correction_rms_deg": 1.794145693018745,
+        "steering_correction_peak_deg": 3.3791929483413696,
+        "intervention_steps": 1000,
+        "intervention_fraction": 1.0,
+        "torque_constrained_steps": 0,
+        "torque_constrained_fraction": 0.0,
+        "steering_constrained_steps": 0,
+        "steering_constrained_fraction": 0.0,
+        "final_torque_limit_steps": 0,
+        "final_torque_limit_fraction": 0.0,
+        "final_steering_limit_steps": 0,
+        "final_steering_limit_fraction": 0.0,
+        "prediction_ready_steps": 980,
+        "prediction_ready_fraction": 0.98
+      },
+      "baseline_termination": [
+        "time_limit"
+      ],
+      "policy_termination": [
+        "time_limit"
+      ],
+      "comparison_file": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\artifacts_local\\pressure_eval_20261031_180025\\speed_v80_a35_f03.comparison.json"
+    },
+    {
+      "case": {
+        "id": "amplitude_v60_a50_f03",
+        "group": "amplitude",
+        "speed_kph": 60,
+        "steering_deg": 50,
+        "frequency_hz": 0.3,
+        "kind": "sine",
+        "config": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\artifacts_local\\pressure_eval_20261031_180025\\configs\\amplitude_v60_a50_f03.yaml",
+        "config_sha256": "17ecc169987d54390608716d26085c94456bf501ee0f585f2421801e00d7969c",
+        "runs": {
+          "baseline": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\pressure_20261031_180025_amplitude_v60_a50_f03_baseline",
+          "evaluate": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\pressure_20261031_180025_amplitude_v60_a50_f03_evaluate"
+        },
+        "evaluation_overrides": {
+          "scenario": {
+            "training": {
+              "kind": "sine",
+              "target_speed_kph": 30.0,
+              "steering_amplitude_deg": 35.0,
+              "frequency_hz": 0.3,
+              "start_s": 1.0,
+              "ramp_s": 0.5,
+              "seed": 42
+            },
+            "evaluation": {
+              "kind": "sine",
+              "target_speed_kph": 60.0,
+              "steering_amplitude_deg": 50.0,
+              "frequency_hz": 0.3,
+              "start_s": 1.0,
+              "ramp_s": 0.5,
+              "seed": 42
+            }
+          },
+          "control.initial_speed_kph": {
+            "training": 30.0,
+            "evaluation": 60.0
+          }
+        }
+      },
+      "baseline": {
+        "episodes": 1,
+        "full_steps": 1000,
+        "duration_s": 20.0,
+        "failed_episodes": 0,
+        "failure_reasons": {},
+        "native_partial_episodes": 0,
+        "reward_sum": 986.400264368945,
+        "yaw_tracking_rms_rad_s": 0.03492735411034548,
+        "beta_peak_deg": 0.3250780403614044,
+        "beta_risk_steps": 0,
+        "beta_risk_fraction": 0.0,
+        "beta_limit_exceed_steps": 0,
+        "beta_limit_exceed_fraction": 0.0,
+        "speed_error_rms_mps": 0.1061464089185475,
+        "speed_error_rms_kph": 0.382127072106771,
+        "sum_delta_torque_rms_nm": 0.0,
+        "sum_delta_torque_peak_nm": 0.0,
+        "residual_torque_rms_nm": 0.0,
+        "steering_correction_rms_deg": 0.0,
+        "steering_correction_peak_deg": 0.0,
+        "intervention_steps": 0,
+        "intervention_fraction": 0.0,
+        "torque_constrained_steps": 0,
+        "torque_constrained_fraction": 0.0,
+        "steering_constrained_steps": 0,
+        "steering_constrained_fraction": 0.0,
+        "final_torque_limit_steps": 0,
+        "final_torque_limit_fraction": 0.0,
+        "final_steering_limit_steps": 0,
+        "final_steering_limit_fraction": 0.0,
+        "prediction_ready_steps": 980,
+        "prediction_ready_fraction": 0.98
+      },
+      "policy": {
+        "episodes": 1,
+        "full_steps": 1000,
+        "duration_s": 20.0,
+        "failed_episodes": 0,
+        "failure_reasons": {},
+        "native_partial_episodes": 0,
+        "reward_sum": 985.2540944900991,
+        "yaw_tracking_rms_rad_s": 0.035097910255454313,
+        "beta_peak_deg": 0.34923362731933594,
+        "beta_risk_steps": 0,
+        "beta_risk_fraction": 0.0,
+        "beta_limit_exceed_steps": 0,
+        "beta_limit_exceed_fraction": 0.0,
+        "speed_error_rms_mps": 0.10477921791818391,
+        "speed_error_rms_kph": 0.3772051845054621,
+        "sum_delta_torque_rms_nm": 0.0,
+        "sum_delta_torque_peak_nm": 0.0,
+        "residual_torque_rms_nm": 18.945564618781738,
+        "steering_correction_rms_deg": 2.005441803438681,
+        "steering_correction_peak_deg": 3.8021308183670044,
+        "intervention_steps": 1000,
+        "intervention_fraction": 1.0,
+        "torque_constrained_steps": 0,
+        "torque_constrained_fraction": 0.0,
+        "steering_constrained_steps": 0,
+        "steering_constrained_fraction": 0.0,
+        "final_torque_limit_steps": 0,
+        "final_torque_limit_fraction": 0.0,
+        "final_steering_limit_steps": 0,
+        "final_steering_limit_fraction": 0.0,
+        "prediction_ready_steps": 980,
+        "prediction_ready_fraction": 0.98
+      },
+      "baseline_termination": [
+        "time_limit"
+      ],
+      "policy_termination": [
+        "time_limit"
+      ],
+      "comparison_file": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\artifacts_local\\pressure_eval_20261031_180025\\amplitude_v60_a50_f03.comparison.json"
+    },
+    {
+      "case": {
+        "id": "amplitude_v60_a65_f03",
+        "group": "amplitude",
+        "speed_kph": 60,
+        "steering_deg": 65,
+        "frequency_hz": 0.3,
+        "kind": "sine",
+        "config": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\artifacts_local\\pressure_eval_20261031_180025\\configs\\amplitude_v60_a65_f03.yaml",
+        "config_sha256": "84b07772e8412c1d5d6498756fbfde72780985828d65f7e383e797003c7a1d4c",
+        "runs": {
+          "baseline": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\pressure_20261031_180025_amplitude_v60_a65_f03_baseline",
+          "evaluate": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\pressure_20261031_180025_amplitude_v60_a65_f03_evaluate"
+        },
+        "evaluation_overrides": {
+          "scenario": {
+            "training": {
+              "kind": "sine",
+              "target_speed_kph": 30.0,
+              "steering_amplitude_deg": 35.0,
+              "frequency_hz": 0.3,
+              "start_s": 1.0,
+              "ramp_s": 0.5,
+              "seed": 42
+            },
+            "evaluation": {
+              "kind": "sine",
+              "target_speed_kph": 60.0,
+              "steering_amplitude_deg": 65.0,
+              "frequency_hz": 0.3,
+              "start_s": 1.0,
+              "ramp_s": 0.5,
+              "seed": 42
+            }
+          },
+          "control.initial_speed_kph": {
+            "training": 30.0,
+            "evaluation": 60.0
+          }
+        }
+      },
+      "baseline": {
+        "episodes": 1,
+        "full_steps": 1000,
+        "duration_s": 20.0,
+        "failed_episodes": 0,
+        "failure_reasons": {},
+        "native_partial_episodes": 0,
+        "reward_sum": 977.2147242323485,
+        "yaw_tracking_rms_rad_s": 0.04522025910789682,
+        "beta_peak_deg": 0.3873201608657837,
+        "beta_risk_steps": 0,
+        "beta_risk_fraction": 0.0,
+        "beta_limit_exceed_steps": 0,
+        "beta_limit_exceed_fraction": 0.0,
+        "speed_error_rms_mps": 0.12696221335621635,
+        "speed_error_rms_kph": 0.45706396808237887,
+        "sum_delta_torque_rms_nm": 0.0,
+        "sum_delta_torque_peak_nm": 0.0,
+        "residual_torque_rms_nm": 0.0,
+        "steering_correction_rms_deg": 0.0,
+        "steering_correction_peak_deg": 0.0,
+        "intervention_steps": 0,
+        "intervention_fraction": 0.0,
+        "torque_constrained_steps": 0,
+        "torque_constrained_fraction": 0.0,
+        "steering_constrained_steps": 0,
+        "steering_constrained_fraction": 0.0,
+        "final_torque_limit_steps": 0,
+        "final_torque_limit_fraction": 0.0,
+        "final_steering_limit_steps": 0,
+        "final_steering_limit_fraction": 0.0,
+        "prediction_ready_steps": 980,
+        "prediction_ready_fraction": 0.98
+      },
+      "policy": {
+        "episodes": 1,
+        "full_steps": 1000,
+        "duration_s": 20.0,
+        "failed_episodes": 0,
+        "failure_reasons": {},
+        "native_partial_episodes": 0,
+        "reward_sum": 976.0359069489539,
+        "yaw_tracking_rms_rad_s": 0.04445916025944008,
+        "beta_peak_deg": 0.45390644669532776,
+        "beta_risk_steps": 0,
+        "beta_risk_fraction": 0.0,
+        "beta_limit_exceed_steps": 0,
+        "beta_limit_exceed_fraction": 0.0,
+        "speed_error_rms_mps": 0.12585553953693276,
+        "speed_error_rms_kph": 0.4530799423329579,
+        "sum_delta_torque_rms_nm": 7.783605688944791e-16,
+        "sum_delta_torque_peak_nm": 1.4210854715202004e-14,
+        "residual_torque_rms_nm": 24.680054757895427,
+        "steering_correction_rms_deg": 2.9514427649792108,
+        "steering_correction_peak_deg": 4.893430471420288,
+        "intervention_steps": 1000,
+        "intervention_fraction": 1.0,
+        "torque_constrained_steps": 4,
+        "torque_constrained_fraction": 0.004,
+        "steering_constrained_steps": 0,
+        "steering_constrained_fraction": 0.0,
+        "final_torque_limit_steps": 0,
+        "final_torque_limit_fraction": 0.0,
+        "final_steering_limit_steps": 0,
+        "final_steering_limit_fraction": 0.0,
+        "prediction_ready_steps": 980,
+        "prediction_ready_fraction": 0.98
+      },
+      "baseline_termination": [
+        "time_limit"
+      ],
+      "policy_termination": [
+        "time_limit"
+      ],
+      "comparison_file": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\artifacts_local\\pressure_eval_20261031_180025\\amplitude_v60_a65_f03.comparison.json"
+    },
+    {
+      "case": {
+        "id": "frequency_v60_a50_f05",
+        "group": "frequency",
+        "speed_kph": 60,
+        "steering_deg": 50,
+        "frequency_hz": 0.5,
+        "kind": "sine",
+        "config": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\artifacts_local\\pressure_eval_20261031_180025\\configs\\frequency_v60_a50_f05.yaml",
+        "config_sha256": "e7d7485e3d4c1c52fa9caf2cebf07f576ff3bd5ed0b4e50d661d97b3dad4c8ab",
+        "runs": {
+          "baseline": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\pressure_20261031_180025_frequency_v60_a50_f05_baseline",
+          "evaluate": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\pressure_20261031_180025_frequency_v60_a50_f05_evaluate"
+        },
+        "evaluation_overrides": {
+          "scenario": {
+            "training": {
+              "kind": "sine",
+              "target_speed_kph": 30.0,
+              "steering_amplitude_deg": 35.0,
+              "frequency_hz": 0.3,
+              "start_s": 1.0,
+              "ramp_s": 0.5,
+              "seed": 42
+            },
+            "evaluation": {
+              "kind": "sine",
+              "target_speed_kph": 60.0,
+              "steering_amplitude_deg": 50.0,
+              "frequency_hz": 0.5,
+              "start_s": 1.0,
+              "ramp_s": 0.5,
+              "seed": 42
+            }
+          },
+          "control.initial_speed_kph": {
+            "training": 30.0,
+            "evaluation": 60.0
+          }
+        }
+      },
+      "baseline": {
+        "episodes": 1,
+        "full_steps": 1000,
+        "duration_s": 20.0,
+        "failed_episodes": 0,
+        "failure_reasons": {},
+        "native_partial_episodes": 0,
+        "reward_sum": 985.5572014153142,
+        "yaw_tracking_rms_rad_s": 0.035997526842766456,
+        "beta_peak_deg": 0.3393556773662567,
+        "beta_risk_steps": 0,
+        "beta_risk_fraction": 0.0,
+        "beta_limit_exceed_steps": 0,
+        "beta_limit_exceed_fraction": 0.0,
+        "speed_error_rms_mps": 0.10580293298323706,
+        "speed_error_rms_kph": 0.3808905587396534,
+        "sum_delta_torque_rms_nm": 0.0,
+        "sum_delta_torque_peak_nm": 0.0,
+        "residual_torque_rms_nm": 0.0,
+        "steering_correction_rms_deg": 0.0,
+        "steering_correction_peak_deg": 0.0,
+        "intervention_steps": 0,
+        "intervention_fraction": 0.0,
+        "torque_constrained_steps": 0,
+        "torque_constrained_fraction": 0.0,
+        "steering_constrained_steps": 0,
+        "steering_constrained_fraction": 0.0,
+        "final_torque_limit_steps": 0,
+        "final_torque_limit_fraction": 0.0,
+        "final_steering_limit_steps": 0,
+        "final_steering_limit_fraction": 0.0,
+        "prediction_ready_steps": 980,
+        "prediction_ready_fraction": 0.98
+      },
+      "policy": {
+        "episodes": 1,
+        "full_steps": 1000,
+        "duration_s": 20.0,
+        "failed_episodes": 0,
+        "failure_reasons": {},
+        "native_partial_episodes": 0,
+        "reward_sum": 986.6411112422568,
+        "yaw_tracking_rms_rad_s": 0.031831821952139516,
+        "beta_peak_deg": 0.4047022759914398,
+        "beta_risk_steps": 0,
+        "beta_risk_fraction": 0.0,
+        "beta_limit_exceed_steps": 0,
+        "beta_limit_exceed_fraction": 0.0,
+        "speed_error_rms_mps": 0.10409898157577183,
+        "speed_error_rms_kph": 0.37475633367277855,
+        "sum_delta_torque_rms_nm": 6.355287432313019e-16,
+        "sum_delta_torque_peak_nm": 1.4210854715202004e-14,
+        "residual_torque_rms_nm": 26.5156584420305,
+        "steering_correction_rms_deg": 2.710697726981212,
+        "steering_correction_peak_deg": 5.434065461158752,
+        "intervention_steps": 1000,
+        "intervention_fraction": 1.0,
+        "torque_constrained_steps": 3,
+        "torque_constrained_fraction": 0.003,
+        "steering_constrained_steps": 0,
+        "steering_constrained_fraction": 0.0,
+        "final_torque_limit_steps": 0,
+        "final_torque_limit_fraction": 0.0,
+        "final_steering_limit_steps": 0,
+        "final_steering_limit_fraction": 0.0,
+        "prediction_ready_steps": 980,
+        "prediction_ready_fraction": 0.98
+      },
+      "baseline_termination": [
+        "time_limit"
+      ],
+      "policy_termination": [
+        "time_limit"
+      ],
+      "comparison_file": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\artifacts_local\\pressure_eval_20261031_180025\\frequency_v60_a50_f05.comparison.json"
+    },
+    {
+      "case": {
+        "id": "frequency_v60_a50_f07",
+        "group": "frequency",
+        "speed_kph": 60,
+        "steering_deg": 50,
+        "frequency_hz": 0.7,
+        "kind": "sine",
+        "config": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\artifacts_local\\pressure_eval_20261031_180025\\configs\\frequency_v60_a50_f07.yaml",
+        "config_sha256": "250ee864e82fe62f48f6838f6769ff43625cda1dffc7a3ffc0c1885b14d07106",
+        "runs": {
+          "baseline": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\pressure_20261031_180025_frequency_v60_a50_f07_baseline",
+          "evaluate": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\pressure_20261031_180025_frequency_v60_a50_f07_evaluate"
+        },
+        "evaluation_overrides": {
+          "scenario": {
+            "training": {
+              "kind": "sine",
+              "target_speed_kph": 30.0,
+              "steering_amplitude_deg": 35.0,
+              "frequency_hz": 0.3,
+              "start_s": 1.0,
+              "ramp_s": 0.5,
+              "seed": 42
+            },
+            "evaluation": {
+              "kind": "sine",
+              "target_speed_kph": 60.0,
+              "steering_amplitude_deg": 50.0,
+              "frequency_hz": 0.7,
+              "start_s": 1.0,
+              "ramp_s": 0.5,
+              "seed": 42
+            }
+          },
+          "control.initial_speed_kph": {
+            "training": 30.0,
+            "evaluation": 60.0
+          }
+        }
+      },
+      "baseline": {
+        "episodes": 1,
+        "full_steps": 1000,
+        "duration_s": 20.0,
+        "failed_episodes": 0,
+        "failure_reasons": {},
+        "native_partial_episodes": 0,
+        "reward_sum": 984.7149076270894,
+        "yaw_tracking_rms_rad_s": 0.03703644017992705,
+        "beta_peak_deg": 0.3184446394443512,
+        "beta_risk_steps": 0,
+        "beta_risk_fraction": 0.0,
+        "beta_limit_exceed_steps": 0,
+        "beta_limit_exceed_fraction": 0.0,
+        "speed_error_rms_mps": 0.10488634537548819,
+        "speed_error_rms_kph": 0.37759084335175747,
+        "sum_delta_torque_rms_nm": 0.0,
+        "sum_delta_torque_peak_nm": 0.0,
+        "residual_torque_rms_nm": 0.0,
+        "steering_correction_rms_deg": 0.0,
+        "steering_correction_peak_deg": 0.0,
+        "intervention_steps": 0,
+        "intervention_fraction": 0.0,
+        "torque_constrained_steps": 0,
+        "torque_constrained_fraction": 0.0,
+        "steering_constrained_steps": 0,
+        "steering_constrained_fraction": 0.0,
+        "final_torque_limit_steps": 0,
+        "final_torque_limit_fraction": 0.0,
+        "final_steering_limit_steps": 0,
+        "final_steering_limit_fraction": 0.0,
+        "prediction_ready_steps": 980,
+        "prediction_ready_fraction": 0.98
+      },
+      "policy": {
+        "episodes": 1,
+        "full_steps": 1000,
+        "duration_s": 20.0,
+        "failed_episodes": 0,
+        "failure_reasons": {},
+        "native_partial_episodes": 0,
+        "reward_sum": 986.8039763652291,
+        "yaw_tracking_rms_rad_s": 0.029298421474252937,
+        "beta_peak_deg": 0.37817054986953735,
+        "beta_risk_steps": 0,
+        "beta_risk_fraction": 0.0,
+        "beta_limit_exceed_steps": 0,
+        "beta_limit_exceed_fraction": 0.0,
+        "speed_error_rms_mps": 0.10274347016958538,
+        "speed_error_rms_kph": 0.3698764926105073,
+        "sum_delta_torque_rms_nm": 3.105323768211883e-15,
+        "sum_delta_torque_peak_nm": 1.4210854715202004e-14,
+        "residual_torque_rms_nm": 33.02447616967082,
+        "steering_correction_rms_deg": 3.5443303493823093,
+        "steering_correction_peak_deg": 7.077359557151794,
+        "intervention_steps": 1000,
+        "intervention_fraction": 1.0,
+        "torque_constrained_steps": 191,
+        "torque_constrained_fraction": 0.191,
+        "steering_constrained_steps": 0,
+        "steering_constrained_fraction": 0.0,
+        "final_torque_limit_steps": 0,
+        "final_torque_limit_fraction": 0.0,
+        "final_steering_limit_steps": 0,
+        "final_steering_limit_fraction": 0.0,
+        "prediction_ready_steps": 980,
+        "prediction_ready_fraction": 0.98
+      },
+      "baseline_termination": [
+        "time_limit"
+      ],
+      "policy_termination": [
+        "time_limit"
+      ],
+      "comparison_file": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\artifacts_local\\pressure_eval_20261031_180025\\frequency_v60_a50_f07.comparison.json"
+    },
+    {
+      "case": {
+        "id": "recovery_v50_a50_f05",
+        "group": "recovery",
+        "speed_kph": 50,
+        "steering_deg": 50,
+        "frequency_hz": 0.5,
+        "kind": "double_sine",
+        "config": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\artifacts_local\\pressure_eval_20261031_180025\\configs\\recovery_v50_a50_f05.yaml",
+        "config_sha256": "5c3b20d51bd1b5e229a077a5a852c57b6580b4c8c720b88ac79a4783b335f099",
+        "runs": {
+          "baseline": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\pressure_20261031_180025_recovery_v50_a50_f05_baseline",
+          "evaluate": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\pressure_20261031_180025_recovery_v50_a50_f05_evaluate"
+        },
+        "evaluation_overrides": {
+          "scenario": {
+            "training": {
+              "kind": "sine",
+              "target_speed_kph": 30.0,
+              "steering_amplitude_deg": 35.0,
+              "frequency_hz": 0.3,
+              "start_s": 1.0,
+              "ramp_s": 0.5,
+              "seed": 42
+            },
+            "evaluation": {
+              "kind": "double_sine",
+              "target_speed_kph": 50.0,
+              "steering_amplitude_deg": 50.0,
+              "frequency_hz": 0.5,
+              "start_s": 1.0,
+              "ramp_s": 0.5,
+              "seed": 42
+            }
+          },
+          "control.initial_speed_kph": {
+            "training": 30.0,
+            "evaluation": 50.0
+          }
+        }
+      },
+      "baseline": {
+        "episodes": 1,
+        "full_steps": 1000,
+        "duration_s": 20.0,
+        "failed_episodes": 0,
+        "failure_reasons": {},
+        "native_partial_episodes": 0,
+        "reward_sum": 998.0455740438597,
+        "yaw_tracking_rms_rad_s": 0.013198005828952768,
+        "beta_peak_deg": 0.6637563705444336,
+        "beta_risk_steps": 0,
+        "beta_risk_fraction": 0.0,
+        "beta_limit_exceed_steps": 0,
+        "beta_limit_exceed_fraction": 0.0,
+        "speed_error_rms_mps": 0.06893995357396535,
+        "speed_error_rms_kph": 0.2481838328662753,
+        "sum_delta_torque_rms_nm": 0.0,
+        "sum_delta_torque_peak_nm": 0.0,
+        "residual_torque_rms_nm": 0.0,
+        "steering_correction_rms_deg": 0.0,
+        "steering_correction_peak_deg": 0.0,
+        "intervention_steps": 0,
+        "intervention_fraction": 0.0,
+        "torque_constrained_steps": 0,
+        "torque_constrained_fraction": 0.0,
+        "steering_constrained_steps": 0,
+        "steering_constrained_fraction": 0.0,
+        "final_torque_limit_steps": 0,
+        "final_torque_limit_fraction": 0.0,
+        "final_steering_limit_steps": 0,
+        "final_steering_limit_fraction": 0.0,
+        "prediction_ready_steps": 980,
+        "prediction_ready_fraction": 0.98
+      },
+      "policy": {
+        "episodes": 1,
+        "full_steps": 1000,
+        "duration_s": 20.0,
+        "failed_episodes": 0,
+        "failure_reasons": {},
+        "native_partial_episodes": 0,
+        "reward_sum": 998.253466729506,
+        "yaw_tracking_rms_rad_s": 0.010174086431919456,
+        "beta_peak_deg": 0.6723092794418335,
+        "beta_risk_steps": 0,
+        "beta_risk_fraction": 0.0,
+        "beta_limit_exceed_steps": 0,
+        "beta_limit_exceed_fraction": 0.0,
+        "speed_error_rms_mps": 0.06841317112242631,
+        "speed_error_rms_kph": 0.24628741604073473,
+        "sum_delta_torque_rms_nm": 0.0,
+        "sum_delta_torque_peak_nm": 0.0,
+        "residual_torque_rms_nm": 13.53281037628453,
+        "steering_correction_rms_deg": 1.492592514594156,
+        "steering_correction_peak_deg": 6.0725706815719604,
+        "intervention_steps": 1000,
+        "intervention_fraction": 1.0,
+        "torque_constrained_steps": 0,
+        "torque_constrained_fraction": 0.0,
+        "steering_constrained_steps": 0,
+        "steering_constrained_fraction": 0.0,
+        "final_torque_limit_steps": 0,
+        "final_torque_limit_fraction": 0.0,
+        "final_steering_limit_steps": 0,
+        "final_steering_limit_fraction": 0.0,
+        "prediction_ready_steps": 980,
+        "prediction_ready_fraction": 0.98
+      },
+      "baseline_termination": [
+        "time_limit"
+      ],
+      "policy_termination": [
+        "time_limit"
+      ],
+      "comparison_file": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\artifacts_local\\pressure_eval_20261031_180025\\recovery_v50_a50_f05.comparison.json"
+    },
+    {
+      "case": {
+        "id": "recovery_v60_a50_f05",
+        "group": "recovery",
+        "speed_kph": 60,
+        "steering_deg": 50,
+        "frequency_hz": 0.5,
+        "kind": "double_sine",
+        "config": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\artifacts_local\\pressure_eval_20261031_180025\\configs\\recovery_v60_a50_f05.yaml",
+        "config_sha256": "229137987e1cb90b5354983915adc6e1c7c626ba12842616385afc438d493f93",
+        "runs": {
+          "baseline": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\pressure_20261031_180025_recovery_v60_a50_f05_baseline",
+          "evaluate": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\pressure_20261031_180025_recovery_v60_a50_f05_evaluate"
+        },
+        "evaluation_overrides": {
+          "scenario": {
+            "training": {
+              "kind": "sine",
+              "target_speed_kph": 30.0,
+              "steering_amplitude_deg": 35.0,
+              "frequency_hz": 0.3,
+              "start_s": 1.0,
+              "ramp_s": 0.5,
+              "seed": 42
+            },
+            "evaluation": {
+              "kind": "double_sine",
+              "target_speed_kph": 60.0,
+              "steering_amplitude_deg": 50.0,
+              "frequency_hz": 0.5,
+              "start_s": 1.0,
+              "ramp_s": 0.5,
+              "seed": 42
+            }
+          },
+          "control.initial_speed_kph": {
+            "training": 30.0,
+            "evaluation": 60.0
+          }
+        }
+      },
+      "baseline": {
+        "episodes": 1,
+        "full_steps": 1000,
+        "duration_s": 20.0,
+        "failed_episodes": 0,
+        "failure_reasons": {},
+        "native_partial_episodes": 0,
+        "reward_sum": 997.1650966076606,
+        "yaw_tracking_rms_rad_s": 0.01588544599397019,
+        "beta_peak_deg": 0.3393556773662567,
+        "beta_risk_steps": 0,
+        "beta_risk_fraction": 0.0,
+        "beta_limit_exceed_steps": 0,
+        "beta_limit_exceed_fraction": 0.0,
+        "speed_error_rms_mps": 0.08809576360104898,
+        "speed_error_rms_kph": 0.31714474896377637,
+        "sum_delta_torque_rms_nm": 0.0,
+        "sum_delta_torque_peak_nm": 0.0,
+        "residual_torque_rms_nm": 0.0,
+        "steering_correction_rms_deg": 0.0,
+        "steering_correction_peak_deg": 0.0,
+        "intervention_steps": 0,
+        "intervention_fraction": 0.0,
+        "torque_constrained_steps": 0,
+        "torque_constrained_fraction": 0.0,
+        "steering_constrained_steps": 0,
+        "steering_constrained_fraction": 0.0,
+        "final_torque_limit_steps": 0,
+        "final_torque_limit_fraction": 0.0,
+        "final_steering_limit_steps": 0,
+        "final_steering_limit_fraction": 0.0,
+        "prediction_ready_steps": 980,
+        "prediction_ready_fraction": 0.98
+      },
+      "policy": {
+        "episodes": 1,
+        "full_steps": 1000,
+        "duration_s": 20.0,
+        "failed_episodes": 0,
+        "failure_reasons": {},
+        "native_partial_episodes": 0,
+        "reward_sum": 997.1832944748605,
+        "yaw_tracking_rms_rad_s": 0.013959595254700757,
+        "beta_peak_deg": 0.4047022759914398,
+        "beta_risk_steps": 0,
+        "beta_risk_fraction": 0.0,
+        "beta_limit_exceed_steps": 0,
+        "beta_limit_exceed_fraction": 0.0,
+        "speed_error_rms_mps": 0.08732905223365396,
+        "speed_error_rms_kph": 0.3143845880411542,
+        "sum_delta_torque_rms_nm": 6.355287432313019e-16,
+        "sum_delta_torque_peak_nm": 1.4210854715202004e-14,
+        "residual_torque_rms_nm": 14.791722588714144,
+        "steering_correction_rms_deg": 1.4774979821417233,
+        "steering_correction_peak_deg": 5.434065461158752,
+        "intervention_steps": 1000,
+        "intervention_fraction": 1.0,
+        "torque_constrained_steps": 3,
+        "torque_constrained_fraction": 0.003,
+        "steering_constrained_steps": 0,
+        "steering_constrained_fraction": 0.0,
+        "final_torque_limit_steps": 0,
+        "final_torque_limit_fraction": 0.0,
+        "final_steering_limit_steps": 0,
+        "final_steering_limit_fraction": 0.0,
+        "prediction_ready_steps": 980,
+        "prediction_ready_fraction": 0.98
+      },
+      "baseline_termination": [
+        "time_limit"
+      ],
+      "policy_termination": [
+        "time_limit"
+      ],
+      "comparison_file": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\artifacts_local\\pressure_eval_20261031_180025\\recovery_v60_a50_f05.comparison.json"
+    },
+    {
+      "case": {
+        "id": "boundary_v55_a35_f03",
+        "group": "refinement",
+        "speed_kph": 55,
+        "steering_deg": 35,
+        "frequency_hz": 0.3,
+        "kind": "sine",
+        "config": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\artifacts_local\\pressure_refine_20261031_1810\\configs\\boundary_v55_a35_f03.yaml",
+        "config_sha256": "cb91936fa478acffa13c8f59f2c8d3a1ac23c11aef0e34cc7ecb84cdf34aea20",
+        "runs": {
+          "baseline": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\pressure_refine_20261031_1810_boundary_v55_a35_f03_baseline",
+          "evaluate": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\pressure_refine_20261031_1810_boundary_v55_a35_f03_evaluate"
+        },
+        "evaluation_overrides": {
+          "scenario": {
+            "training": {
+              "kind": "sine",
+              "target_speed_kph": 30.0,
+              "steering_amplitude_deg": 35.0,
+              "frequency_hz": 0.3,
+              "start_s": 1.0,
+              "ramp_s": 0.5,
+              "seed": 42
+            },
+            "evaluation": {
+              "kind": "sine",
+              "target_speed_kph": 55.0,
+              "steering_amplitude_deg": 35.0,
+              "frequency_hz": 0.3,
+              "start_s": 1.0,
+              "ramp_s": 0.5,
+              "seed": 42
+            }
+          },
+          "control.initial_speed_kph": {
+            "training": 30.0,
+            "evaluation": 55.0
+          }
+        }
+      },
+      "baseline": {
+        "episodes": 1,
+        "full_steps": 1000,
+        "duration_s": 20.0,
+        "failed_episodes": 0,
+        "failure_reasons": {},
+        "native_partial_episodes": 0,
+        "reward_sum": 995.4337620266708,
+        "yaw_tracking_rms_rad_s": 0.0202144902289438,
+        "beta_peak_deg": 0.3752821087837219,
+        "beta_risk_steps": 0,
+        "beta_risk_fraction": 0.0,
+        "beta_limit_exceed_steps": 0,
+        "beta_limit_exceed_fraction": 0.0,
+        "speed_error_rms_mps": 0.08055023249090264,
+        "speed_error_rms_kph": 0.28998083696724947,
+        "sum_delta_torque_rms_nm": 0.0,
+        "sum_delta_torque_peak_nm": 0.0,
+        "residual_torque_rms_nm": 0.0,
+        "steering_correction_rms_deg": 0.0,
+        "steering_correction_peak_deg": 0.0,
+        "intervention_steps": 0,
+        "intervention_fraction": 0.0,
+        "torque_constrained_steps": 0,
+        "torque_constrained_fraction": 0.0,
+        "steering_constrained_steps": 0,
+        "steering_constrained_fraction": 0.0,
+        "final_torque_limit_steps": 0,
+        "final_torque_limit_fraction": 0.0,
+        "final_steering_limit_steps": 0,
+        "final_steering_limit_fraction": 0.0,
+        "prediction_ready_steps": 980,
+        "prediction_ready_fraction": 0.98
+      },
+      "policy": {
+        "episodes": 1,
+        "full_steps": 1000,
+        "duration_s": 20.0,
+        "failed_episodes": 0,
+        "failure_reasons": {},
+        "native_partial_episodes": 0,
+        "reward_sum": 994.748385954197,
+        "yaw_tracking_rms_rad_s": 0.020504274549134373,
+        "beta_peak_deg": 0.3755533993244171,
+        "beta_risk_steps": 0,
+        "beta_risk_fraction": 0.0,
+        "beta_limit_exceed_steps": 0,
+        "beta_limit_exceed_fraction": 0.0,
+        "speed_error_rms_mps": 0.07975818871229026,
+        "speed_error_rms_kph": 0.287129479364245,
+        "sum_delta_torque_rms_nm": 0.0,
+        "sum_delta_torque_peak_nm": 0.0,
+        "residual_torque_rms_nm": 14.343702616795392,
+        "steering_correction_rms_deg": 1.472303427814761,
+        "steering_correction_peak_deg": 2.752314507961273,
+        "intervention_steps": 1000,
+        "intervention_fraction": 1.0,
+        "torque_constrained_steps": 0,
+        "torque_constrained_fraction": 0.0,
+        "steering_constrained_steps": 0,
+        "steering_constrained_fraction": 0.0,
+        "final_torque_limit_steps": 0,
+        "final_torque_limit_fraction": 0.0,
+        "final_steering_limit_steps": 0,
+        "final_steering_limit_fraction": 0.0,
+        "prediction_ready_steps": 980,
+        "prediction_ready_fraction": 0.98
+      },
+      "baseline_termination": [
+        "time_limit"
+      ],
+      "policy_termination": [
+        "time_limit"
+      ],
+      "comparison_file": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\artifacts_local\\pressure_refine_20261031_1810\\boundary_v55_a35_f03.comparison.json"
+    },
+    {
+      "case": {
+        "id": "repeat_v60_a35_f03",
+        "group": "refinement",
+        "speed_kph": 60,
+        "steering_deg": 35,
+        "frequency_hz": 0.3,
+        "kind": "sine",
+        "config": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\artifacts_local\\pressure_refine_20261031_1810\\configs\\repeat_v60_a35_f03.yaml",
+        "config_sha256": "d83acfa94e499b4a3c5856bac6e7756c2eb2329b5b48a0b612c1361e4f41befc",
+        "runs": {
+          "baseline": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\pressure_refine_20261031_1810_repeat_v60_a35_f03_baseline",
+          "evaluate": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\pressure_refine_20261031_1810_repeat_v60_a35_f03_evaluate"
+        },
+        "evaluation_overrides": {
+          "scenario": {
+            "training": {
+              "kind": "sine",
+              "target_speed_kph": 30.0,
+              "steering_amplitude_deg": 35.0,
+              "frequency_hz": 0.3,
+              "start_s": 1.0,
+              "ramp_s": 0.5,
+              "seed": 42
+            },
+            "evaluation": {
+              "kind": "sine",
+              "target_speed_kph": 60.0,
+              "steering_amplitude_deg": 35.0,
+              "frequency_hz": 0.3,
+              "start_s": 1.0,
+              "ramp_s": 0.5,
+              "seed": 42
+            }
+          },
+          "control.initial_speed_kph": {
+            "training": 30.0,
+            "evaluation": 60.0
+          }
+        }
+      },
+      "baseline": {
+        "episodes": 1,
+        "full_steps": 1000,
+        "duration_s": 20.0,
+        "failed_episodes": 0,
+        "failure_reasons": {},
+        "native_partial_episodes": 0,
+        "reward_sum": 993.4179813411556,
+        "yaw_tracking_rms_rad_s": 0.02427690917506439,
+        "beta_peak_deg": 0.24610811471939087,
+        "beta_risk_steps": 0,
+        "beta_risk_fraction": 0.0,
+        "beta_limit_exceed_steps": 0,
+        "beta_limit_exceed_fraction": 0.0,
+        "speed_error_rms_mps": 0.09149013610575292,
+        "speed_error_rms_kph": 0.32936448998071055,
+        "sum_delta_torque_rms_nm": 0.0,
+        "sum_delta_torque_peak_nm": 0.0,
+        "residual_torque_rms_nm": 0.0,
+        "steering_correction_rms_deg": 0.0,
+        "steering_correction_peak_deg": 0.0,
+        "intervention_steps": 0,
+        "intervention_fraction": 0.0,
+        "torque_constrained_steps": 0,
+        "torque_constrained_fraction": 0.0,
+        "steering_constrained_steps": 0,
+        "steering_constrained_fraction": 0.0,
+        "final_torque_limit_steps": 0,
+        "final_torque_limit_fraction": 0.0,
+        "final_steering_limit_steps": 0,
+        "final_steering_limit_fraction": 0.0,
+        "prediction_ready_steps": 980,
+        "prediction_ready_fraction": 0.98
+      },
+      "policy": {
+        "episodes": 1,
+        "full_steps": 1000,
+        "duration_s": 20.0,
+        "failed_episodes": 0,
+        "failure_reasons": {},
+        "native_partial_episodes": 0,
+        "reward_sum": 992.1723804319507,
+        "yaw_tracking_rms_rad_s": 0.025439211968316906,
+        "beta_peak_deg": 0.252224326133728,
+        "beta_risk_steps": 0,
+        "beta_risk_fraction": 0.0,
+        "beta_limit_exceed_steps": 0,
+        "beta_limit_exceed_fraction": 0.0,
+        "speed_error_rms_mps": 0.09041798393310145,
+        "speed_error_rms_kph": 0.32550474215916525,
+        "sum_delta_torque_rms_nm": 0.0,
+        "sum_delta_torque_peak_nm": 0.0,
+        "residual_torque_rms_nm": 15.176550024927812,
+        "steering_correction_rms_deg": 1.5105552342810742,
+        "steering_correction_peak_deg": 2.8238868713378906,
+        "intervention_steps": 1000,
+        "intervention_fraction": 1.0,
+        "torque_constrained_steps": 0,
+        "torque_constrained_fraction": 0.0,
+        "steering_constrained_steps": 0,
+        "steering_constrained_fraction": 0.0,
+        "final_torque_limit_steps": 0,
+        "final_torque_limit_fraction": 0.0,
+        "final_steering_limit_steps": 0,
+        "final_steering_limit_fraction": 0.0,
+        "prediction_ready_steps": 980,
+        "prediction_ready_fraction": 0.98
+      },
+      "baseline_termination": [
+        "time_limit"
+      ],
+      "policy_termination": [
+        "time_limit"
+      ],
+      "comparison_file": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\artifacts_local\\pressure_refine_20261031_1810\\repeat_v60_a35_f03.comparison.json"
+    }
+  ],
+  "interpretation": "The speed sweep exposes tracking generalization degradation, not a physical instability boundary. Every sampled scenario remained below 3 deg sideslip. Repeats are deterministic reproducibility checks, not independent statistical trials.",
+  "plot": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\artifacts_local\\pressure_eval_20261031_180025\\speed_sweep.png"
+}

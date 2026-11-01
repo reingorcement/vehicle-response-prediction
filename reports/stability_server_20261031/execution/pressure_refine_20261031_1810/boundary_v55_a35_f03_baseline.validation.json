@@ -1,0 +1,26 @@
+{
+  "checked_at": "2026-10-31T18:11:30.592030+08:00",
+  "summary": {
+    "status": "completed",
+    "mode": "baseline",
+    "checked_at": "2026-10-31T18:11:20.195963+08:00",
+    "episodes": 1,
+    "completed_episodes": 1,
+    "total_steps": 1000,
+    "invocation_steps": 1000,
+    "sac_updates": 0,
+    "inherited_sac_updates": 0,
+    "new_sac_updates": 0,
+    "predictor_unchanged": true,
+    "predictor_updates": 0,
+    "predictor_update_authorized": false,
+    "carsim_executed": true,
+    "native_closed": true,
+    "elapsed_seconds": 6.592999999993481
+  },
+  "checkpoint_unchanged": true,
+  "predictor_unchanged": true,
+  "friction_mu": 0.9,
+  "finite_raw_io": true,
+  "actuator_constraints_pass": true
+}

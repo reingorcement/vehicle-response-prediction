@@ -1,0 +1,96 @@
+{
+  "config": {
+    "runtime": {
+      "rl_root": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\vendor\\rl_yuran_runtime",
+      "predictor_package": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\exports\\subnet_v51_20261027_seed42_release",
+      "carsim_database": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\artifacts_local\\deployment_20261030_155347\\database",
+      "native_work_root": "D:\\ZY\\03_wm-control\\carsim_native_runtime",
+      "solver_path": "D:\\Apps\\Carsim_Trucksim_Prog\\CarSim2024.1_Prog\\Programs\\solvers\\carsim_64.dll",
+      "program_directory": "D:\\Apps\\Carsim_Trucksim_Prog\\CarSim2024.1_Prog",
+      "product_version": "2024.1",
+      "device": "cuda:0",
+      "predictor_device": "cpu"
+    },
+    "vehicle": {
+      "wheelbase_m": 2.91,
+      "wheel_radius_m": 0.325,
+      "steer_ratio": 18.46,
+      "torque_limit_nm": 280.0,
+      "steering_limit_deg": 81.0,
+      "mu": 0.9
+    },
+    "control": {
+      "dt": 0.02,
+      "max_steps": 1000,
+      "initial_speed_kph": 30.0
+    },
+    "longitudinal": {
+      "kp": 400.0,
+      "ki": 40.0,
+      "torque_rate_nm_s": 2000.0,
+      "feedforward_nm": 0.0
+    },
+    "residual": {
+      "torque_limit_nm": 80.0,
+      "torque_rate_nm_s": 800.0,
+      "steering_limit_deg": 10.0,
+      "steering_rate_deg_s": 60.0
+    },
+    "reference": {
+      "time_constant_s": 0.15
+    },
+    "scenario": {
+      "kind": "sine",
+      "target_speed_kph": 30.0,
+      "steering_amplitude_deg": 35.0,
+      "frequency_hz": 0.3,
+      "start_s": 1.0,
+      "ramp_s": 0.5,
+      "seed": 42
+    },
+    "observation": {
+      "mode": "predictive"
+    },
+    "reward": {
+      "yaw_weight": 1.0,
+      "beta_weight": 2.0,
+      "speed_weight": 0.1,
+      "effort_weight": 0.02,
+      "rate_weight": 0.01,
+      "yaw_scale_rad_s": 0.3,
+      "beta_scale_deg": 3.0,
+      "speed_scale_mps": 5.0,
+      "failure_penalty": 25.0
+    },
+    "termination": {
+      "beta_limit_deg": 12.0,
+      "roll_limit_deg": 20.0,
+      "yaw_rate_limit_rad_s": 2.0,
+      "reverse_speed_mps": -2.0
+    },
+    "training": {
+      "episodes": 20,
+      "seed": 42,
+      "hidden_dim": 256,
+      "batch_size": 256,
+      "learning_starts": 10000,
+      "random_steps": 10000,
+      "capacity": 300000,
+      "save_every": 10,
+      "threads": 1,
+      "gamma": 0.99,
+      "tau": 0.005,
+      "actor_lr": 0.0003,
+      "critic_lr": 0.001,
+      "alpha_lr": 0.0003
+    }
+  },
+  "mode": "evaluate",
+  "checkpoint": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\sac_predictive_1016caowen_20261030_155347\\last.pt",
+  "device": "cuda:0",
+  "predictor_device": "cpu",
+  "python": "3.11.17 | packaged by conda-forge | (main, Oct 13 2026, 16:36:10) [MSC v.1944 64 bit (AMD64)]",
+  "torch": "2.10.0+cu128",
+  "numpy": "2.4.6",
+  "started_at": "2026-10-31T17:18:48.562434+08:00"
+}

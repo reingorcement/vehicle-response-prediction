@@ -1,0 +1,7 @@
+{
+  "status": "completed",
+  "automation_id": "automation",
+  "automation_deleted": true,
+  "final_report": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\artifacts_local\\pressure_eval_20261031_180025\\final_report.json",
+  "friction_mu": 0.9
+}

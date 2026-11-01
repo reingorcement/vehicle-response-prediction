@@ -1,0 +1,89 @@
+{
+  "inherited_sac_updates": 990001,
+  "new_sac_updates": 0,
+  "training_context": {
+    "vehicle": {
+      "wheelbase_m": 2.91,
+      "wheel_radius_m": 0.325,
+      "steer_ratio": 18.46,
+      "torque_limit_nm": 280.0,
+      "steering_limit_deg": 81.0,
+      "mu": 0.9
+    },
+    "control": {
+      "dt": 0.02,
+      "max_steps": 1000,
+      "initial_speed_kph": 30.0
+    },
+    "longitudinal": {
+      "kp": 400.0,
+      "ki": 40.0,
+      "torque_rate_nm_s": 2000.0,
+      "feedforward_nm": 0.0
+    },
+    "residual": {
+      "torque_limit_nm": 80.0,
+      "torque_rate_nm_s": 800.0,
+      "steering_limit_deg": 10.0,
+      "steering_rate_deg_s": 60.0
+    },
+    "reference": {
+      "time_constant_s": 0.15
+    },
+    "scenario": {
+      "kind": "sine",
+      "target_speed_kph": 30.0,
+      "steering_amplitude_deg": 35.0,
+      "frequency_hz": 0.3,
+      "start_s": 1.0,
+      "ramp_s": 0.5,
+      "seed": 42
+    },
+    "observation": {
+      "mode": "predictive"
+    },
+    "reward": {
+      "yaw_weight": 1.0,
+      "beta_weight": 2.0,
+      "speed_weight": 0.1,
+      "effort_weight": 0.02,
+      "rate_weight": 0.01,
+      "yaw_scale_rad_s": 0.3,
+      "beta_scale_deg": 3.0,
+      "speed_scale_mps": 5.0,
+      "failure_penalty": 25.0
+    },
+    "termination": {
+      "beta_limit_deg": 12.0,
+      "roll_limit_deg": 20.0,
+      "yaw_rate_limit_rad_s": 2.0,
+      "reverse_speed_mps": -2.0
+    }
+  },
+  "evaluation_overrides": {
+    "scenario": {
+      "training": {
+        "kind": "sine",
+        "target_speed_kph": 30.0,
+        "steering_amplitude_deg": 35.0,
+        "frequency_hz": 0.3,
+        "start_s": 1.0,
+        "ramp_s": 0.5,
+        "seed": 42
+      },
+      "evaluation": {
+        "kind": "sine",
+        "target_speed_kph": 60.0,
+        "steering_amplitude_deg": 50.0,
+        "frequency_hz": 0.3,
+        "start_s": 1.0,
+        "ramp_s": 0.5,
+        "seed": 42
+      }
+    },
+    "control.initial_speed_kph": {
+      "training": 30.0,
+      "evaluation": 60.0
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "status": "screen_completed",
+  "checked_at": "2026-10-31T18:12:31.794489+08:00",
+  "supervisor_pid": 23164,
+  "completed_pairs": 2,
+  "planned_pairs": 2,
+  "skipped": [],
+  "results": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\artifacts_local\\pressure_refine_20261031_1810\\sweep_results.json",
+  "checkpoint_unchanged": true,
+  "predictor_unchanged": true
+}

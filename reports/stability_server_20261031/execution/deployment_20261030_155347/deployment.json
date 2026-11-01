@@ -1,0 +1,39 @@
+{
+  "stamp": "20261030_155347",
+  "repository": "D:\\ZY\\03_wm-control\\vehicle-response-prediction",
+  "commit": "c7b7bc4f0638bcc9711c153bdc1f1cf21dbba319",
+  "python": "D:/Apps/MiniConda/envs/vehicle-response-rl/python.exe",
+  "source_database": "D:\\Apps\\Carsim_Trucksim_Data\\Carsim2024.1_Data\\ZY_wm_control",
+  "dataset": "1016caowen",
+  "category": "1016huanjing",
+  "database_copy": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\artifacts_local\\deployment_20261030_155347\\database",
+  "solver": "D:\\Apps\\Carsim_Trucksim_Prog\\CarSim2024.1_Prog\\Programs\\solvers\\carsim_64.dll",
+  "solver_sha256": "5f85c18b0e081b733682ba0a27710394d8bc6a76ff074331749de67d44994184",
+  "program_directory": "D:\\Apps\\Carsim_Trucksim_Prog\\CarSim2024.1_Prog",
+  "config": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\configs\\stability_server.yaml",
+  "config_sha256": "afbb561006d78ee70b080bbe0a3ea4a6f636faaec381b494add594ba3f8ff98b",
+  "original_files": {
+    "1016caowen.cpar": {
+      "path": "D:\\ZY\\03_wm-control\\1016caowen.cpar",
+      "sha256": "4142d02094817225c396d4ee7bca789390e400333d49f0b610d31960a4bfeeb3"
+    },
+    "uesimfile.sim": {
+      "path": "D:\\ZY\\03_wm-control\\uesimfile.sim",
+      "sha256": "d689c7ae1f4f45bf699d56daf080f9efb1bb25f8453a3b030da0a87aa69517c2"
+    },
+    "Run_all.par": {
+      "path": "D:\\ZY\\03_wm-control\\Run_all.par",
+      "sha256": "437cca471956786d58b00b38dccd7bb67ad6c7c33875b402d579ff89fd011485"
+    }
+  },
+  "run_names": {
+    "native_check": "native_check_1016caowen_20261030_155347",
+    "baseline": "baseline_1016caowen_20261030_155347_retry01",
+    "sac_predictive": "sac_predictive_1016caowen_20261030_155347",
+    "eval_predictive": "eval_predictive_1016caowen_20261030_155347"
+  },
+  "training_authorized": true,
+  "session_concurrency_confirmation": "User authorized existing CarSim 2022.1 training to continue; only one 2024.1 solver session for this task.",
+  "baseline_initial_attempt": "baseline_1016caowen_20261030_155347",
+  "monitor_automation_id": "carsim-2024-1-sac"
+}

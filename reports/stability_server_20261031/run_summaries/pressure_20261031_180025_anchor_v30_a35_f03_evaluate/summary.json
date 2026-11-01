@@ -1,0 +1,18 @@
+{
+  "status": "completed",
+  "mode": "evaluate",
+  "checked_at": "2026-10-31T18:03:02.563866+08:00",
+  "episodes": 1,
+  "completed_episodes": 1,
+  "total_steps": 1000,
+  "invocation_steps": 1000,
+  "sac_updates": 990001,
+  "inherited_sac_updates": 990001,
+  "new_sac_updates": 0,
+  "predictor_unchanged": true,
+  "predictor_updates": 0,
+  "predictor_update_authorized": false,
+  "carsim_executed": true,
+  "native_closed": true,
+  "elapsed_seconds": 8.90600000001723
+}

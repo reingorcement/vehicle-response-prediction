@@ -1,0 +1,25 @@
+{
+  "case": "frequency_v60_a50_f07",
+  "stage": "evaluate",
+  "pid": 21008,
+  "started_at": "2026-10-31T18:08:56.622067+08:00",
+  "command": [
+    "D:\\Apps\\MiniConda\\envs\\vehicle-response-rl\\python.exe",
+    "-u",
+    "scripts/evaluate_stability.py",
+    "--config",
+    "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\artifacts_local\\pressure_eval_20261031_180025\\configs\\frequency_v60_a50_f07.yaml",
+    "--mode",
+    "evaluate",
+    "--run-dir",
+    "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\pressure_20261031_180025_frequency_v60_a50_f07_evaluate",
+    "--episodes",
+    "1",
+    "--checkpoint",
+    "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\sac_predictive_1016caowen_20261030_155347\\last.pt"
+  ],
+  "run_dir": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\pressure_20261031_180025_frequency_v60_a50_f07_evaluate",
+  "stdout": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\artifacts_local\\pressure_eval_20261031_180025\\frequency_v60_a50_f07_evaluate.stdout.log",
+  "stderr": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\artifacts_local\\pressure_eval_20261031_180025\\frequency_v60_a50_f07_evaluate.stderr.log",
+  "supervisor_pid": 40340
+}

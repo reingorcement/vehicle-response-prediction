@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "D:\ZY\03_wm-control\vehicle-response-prediction\artifacts_local\deployment_20261030_155347\run_training_workflow.py", line 150, in <module>
+    main()
+  File "D:\ZY\03_wm-control\vehicle-response-prediction\artifacts_local\deployment_20261030_155347\run_training_workflow.py", line 121, in main
+    run_stage("train", ["scripts/train_stability.py", "--config", str(CONFIG), "--mode", "train",
+  File "D:\ZY\03_wm-control\vehicle-response-prediction\artifacts_local\deployment_20261030_155347\run_training_workflow.py", line 78, in run_stage
+    status("running", **launch)
+  File "D:\ZY\03_wm-control\vehicle-response-prediction\artifacts_local\deployment_20261030_155347\run_training_workflow.py", line 42, in status
+    write(DEPLOY / "workflow_status.json", dict(status=state, checked_at=now(),
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: dict() got multiple values for keyword argument 'supervisor_pid'

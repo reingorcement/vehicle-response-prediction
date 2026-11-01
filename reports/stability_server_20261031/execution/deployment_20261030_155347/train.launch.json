@@ -1,0 +1,21 @@
+{
+  "stage": "train",
+  "pid": 40040,
+  "supervisor_pid": 31472,
+  "started_at": "2026-10-30T19:25:34.722910+08:00",
+  "command": [
+    "D:\\Apps\\MiniConda\\envs\\vehicle-response-rl\\python.exe",
+    "-u",
+    "scripts/train_stability.py",
+    "--config",
+    "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\configs\\stability_server.yaml",
+    "--mode",
+    "train",
+    "--run-dir",
+    "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\sac_predictive_1016caowen_20261030_155347",
+    "--episodes",
+    "1000"
+  ],
+  "stdout": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\artifacts_local\\deployment_20261030_155347\\train.stdout.log",
+  "stderr": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\artifacts_local\\deployment_20261030_155347\\train.stderr.log"
+}

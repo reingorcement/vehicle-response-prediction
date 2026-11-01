@@ -1,0 +1,10 @@
+{
+  "directory": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\artifacts_local\\pressure_refine_20261031_1810",
+  "cases": [
+    "55 km/h benefit boundary",
+    "60 km/h reproducibility"
+  ],
+  "status": "completed",
+  "reason": "Yaw tracking improves at 50 km/h but degrades at 60 km/h, with no physical failures.",
+  "results": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\artifacts_local\\pressure_refine_20261031_1810\\sweep_results.json"
+}

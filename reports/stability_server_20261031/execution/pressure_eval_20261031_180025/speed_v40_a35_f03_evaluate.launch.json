@@ -1,0 +1,25 @@
+{
+  "case": "speed_v40_a35_f03",
+  "stage": "evaluate",
+  "pid": 6348,
+  "started_at": "2026-10-31T18:03:31.170855+08:00",
+  "command": [
+    "D:\\Apps\\MiniConda\\envs\\vehicle-response-rl\\python.exe",
+    "-u",
+    "scripts/evaluate_stability.py",
+    "--config",
+    "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\artifacts_local\\pressure_eval_20261031_180025\\configs\\speed_v40_a35_f03.yaml",
+    "--mode",
+    "evaluate",
+    "--run-dir",
+    "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\pressure_20261031_180025_speed_v40_a35_f03_evaluate",
+    "--episodes",
+    "1",
+    "--checkpoint",
+    "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\sac_predictive_1016caowen_20261030_155347\\last.pt"
+  ],
+  "run_dir": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\runs\\pressure_20261031_180025_speed_v40_a35_f03_evaluate",
+  "stdout": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\artifacts_local\\pressure_eval_20261031_180025\\speed_v40_a35_f03_evaluate.stdout.log",
+  "stderr": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\artifacts_local\\pressure_eval_20261031_180025\\speed_v40_a35_f03_evaluate.stderr.log",
+  "supervisor_pid": 40340
+}

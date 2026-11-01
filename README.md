@@ -37,6 +37,10 @@ python scripts/offline_example.py exports/subnet_v51_20261027_seed42_release
 
 `artifacts/` 中的 ZIP 和校验文件会随普通 `git clone` 下载，无需 Git LFS；解压脚本校验内容且不会覆盖不同版本。权重维持原 best，续训未改善验证指标。预测器输出 `[B,25,10]` SI 状态和可选六维 beta/AVz 特征；不能将新特征直接拼到旧 actor 输入而仍假定旧策略权重兼容。
 
+## CarSim 2024.1 SAC 服务器实验结果
+
+已完成 2026 年 10 月 30 至 31 日的 1000 回合 predictive SAC 训练、20 回合确定性评估和固定 μ=0.9 的压力验证。30 km/h 原工况横摆跟踪 RMS 降低 57.46%，但同波形下 55 至 80 km/h 存在局部退化。详细结果、幅值与相位分析、预测输入假设诊断及复算命令见 [实验报告](reports/stability_server_20261031/README.md)。完整原始回合、原生输出和最终 SAC 检查点见 [实验 Release](https://github.com/reingorcement/vehicle-response-prediction/releases/tag/stability-server-20261031)。
+
 ## 服务器工程与监督训练记录
 
 以下保留上游服务器的历史记录与 `.venv/bin/python` 命令。本机 CarSim/SAC 工程统一使用上方的 `vehicle-response-rl` conda 环境。

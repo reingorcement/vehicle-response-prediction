@@ -1,0 +1,181 @@
+{
+  "schema": "stability_experiment_index_v1",
+  "base_commit": "c7b7bc4f0638bcc9711c153bdc1f1cf21dbba319",
+  "checkpoint": "runs/sac_predictive_1016caowen_20261030_155347/last.pt",
+  "checkpoint_sha256": "902fc49aae60b9be6da2e69482f1365c31dc5b82facc2a20cc28b40bc9c3fac7",
+  "predictor_package": "exports/subnet_v51_20261027_seed42_release",
+  "training_run": "runs/sac_predictive_1016caowen_20261030_155347",
+  "baseline_run": "runs/baseline_1016caowen_20261030_155347_retry01",
+  "evaluation_run": "runs/eval_predictive_1016caowen_20261030_155347",
+  "mu": 0.9,
+  "cases": [
+    {
+      "id": "anchor_v30_a35_f03",
+      "group": "anchor",
+      "speed_kph": 30,
+      "steering_deg": 35,
+      "frequency_hz": 0.3,
+      "kind": "sine",
+      "runs": {
+        "baseline": "runs/pressure_20261031_180025_anchor_v30_a35_f03_baseline",
+        "evaluate": "runs/pressure_20261031_180025_anchor_v30_a35_f03_evaluate"
+      }
+    },
+    {
+      "id": "speed_v40_a35_f03",
+      "group": "speed",
+      "speed_kph": 40,
+      "steering_deg": 35,
+      "frequency_hz": 0.3,
+      "kind": "sine",
+      "runs": {
+        "baseline": "runs/pressure_20261031_180025_speed_v40_a35_f03_baseline",
+        "evaluate": "runs/pressure_20261031_180025_speed_v40_a35_f03_evaluate"
+      }
+    },
+    {
+      "id": "speed_v50_a35_f03",
+      "group": "speed",
+      "speed_kph": 50,
+      "steering_deg": 35,
+      "frequency_hz": 0.3,
+      "kind": "sine",
+      "runs": {
+        "baseline": "runs/pressure_20261031_180025_speed_v50_a35_f03_baseline",
+        "evaluate": "runs/pressure_20261031_180025_speed_v50_a35_f03_evaluate"
+      }
+    },
+    {
+      "id": "speed_v60_a35_f03",
+      "group": "speed",
+      "speed_kph": 60,
+      "steering_deg": 35,
+      "frequency_hz": 0.3,
+      "kind": "sine",
+      "runs": {
+        "baseline": "runs/pressure_20261031_180025_speed_v60_a35_f03_baseline",
+        "evaluate": "runs/pressure_20261031_180025_speed_v60_a35_f03_evaluate"
+      }
+    },
+    {
+      "id": "speed_v70_a35_f03",
+      "group": "speed",
+      "speed_kph": 70,
+      "steering_deg": 35,
+      "frequency_hz": 0.3,
+      "kind": "sine",
+      "runs": {
+        "baseline": "runs/pressure_20261031_180025_speed_v70_a35_f03_baseline",
+        "evaluate": "runs/pressure_20261031_180025_speed_v70_a35_f03_evaluate"
+      }
+    },
+    {
+      "id": "speed_v80_a35_f03",
+      "group": "speed",
+      "speed_kph": 80,
+      "steering_deg": 35,
+      "frequency_hz": 0.3,
+      "kind": "sine",
+      "runs": {
+        "baseline": "runs/pressure_20261031_180025_speed_v80_a35_f03_baseline",
+        "evaluate": "runs/pressure_20261031_180025_speed_v80_a35_f03_evaluate"
+      }
+    },
+    {
+      "id": "amplitude_v60_a50_f03",
+      "group": "amplitude",
+      "speed_kph": 60,
+      "steering_deg": 50,
+      "frequency_hz": 0.3,
+      "kind": "sine",
+      "runs": {
+        "baseline": "runs/pressure_20261031_180025_amplitude_v60_a50_f03_baseline",
+        "evaluate": "runs/pressure_20261031_180025_amplitude_v60_a50_f03_evaluate"
+      }
+    },
+    {
+      "id": "amplitude_v60_a65_f03",
+      "group": "amplitude",
+      "speed_kph": 60,
+      "steering_deg": 65,
+      "frequency_hz": 0.3,
+      "kind": "sine",
+      "runs": {
+        "baseline": "runs/pressure_20261031_180025_amplitude_v60_a65_f03_baseline",
+        "evaluate": "runs/pressure_20261031_180025_amplitude_v60_a65_f03_evaluate"
+      }
+    },
+    {
+      "id": "frequency_v60_a50_f05",
+      "group": "frequency",
+      "speed_kph": 60,
+      "steering_deg": 50,
+      "frequency_hz": 0.5,
+      "kind": "sine",
+      "runs": {
+        "baseline": "runs/pressure_20261031_180025_frequency_v60_a50_f05_baseline",
+        "evaluate": "runs/pressure_20261031_180025_frequency_v60_a50_f05_evaluate"
+      }
+    },
+    {
+      "id": "frequency_v60_a50_f07",
+      "group": "frequency",
+      "speed_kph": 60,
+      "steering_deg": 50,
+      "frequency_hz": 0.7,
+      "kind": "sine",
+      "runs": {
+        "baseline": "runs/pressure_20261031_180025_frequency_v60_a50_f07_baseline",
+        "evaluate": "runs/pressure_20261031_180025_frequency_v60_a50_f07_evaluate"
+      }
+    },
+    {
+      "id": "recovery_v50_a50_f05",
+      "group": "recovery",
+      "speed_kph": 50,
+      "steering_deg": 50,
+      "frequency_hz": 0.5,
+      "kind": "double_sine",
+      "runs": {
+        "baseline": "runs/pressure_20261031_180025_recovery_v50_a50_f05_baseline",
+        "evaluate": "runs/pressure_20261031_180025_recovery_v50_a50_f05_evaluate"
+      }
+    },
+    {
+      "id": "recovery_v60_a50_f05",
+      "group": "recovery",
+      "speed_kph": 60,
+      "steering_deg": 50,
+      "frequency_hz": 0.5,
+      "kind": "double_sine",
+      "runs": {
+        "baseline": "runs/pressure_20261031_180025_recovery_v60_a50_f05_baseline",
+        "evaluate": "runs/pressure_20261031_180025_recovery_v60_a50_f05_evaluate"
+      }
+    },
+    {
+      "id": "boundary_v55_a35_f03",
+      "group": "refinement",
+      "speed_kph": 55,
+      "steering_deg": 35,
+      "frequency_hz": 0.3,
+      "kind": "sine",
+      "runs": {
+        "baseline": "runs/pressure_refine_20261031_1810_boundary_v55_a35_f03_baseline",
+        "evaluate": "runs/pressure_refine_20261031_1810_boundary_v55_a35_f03_evaluate"
+      }
+    },
+    {
+      "id": "repeat_v60_a35_f03",
+      "group": "refinement",
+      "speed_kph": 60,
+      "steering_deg": 35,
+      "frequency_hz": 0.3,
+      "kind": "sine",
+      "runs": {
+        "baseline": "runs/pressure_refine_20261031_1810_repeat_v60_a35_f03_baseline",
+        "evaluate": "runs/pressure_refine_20261031_1810_repeat_v60_a35_f03_evaluate"
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "checked_at": "2026-10-31T17:47:31.554426+08:00",
+  "training_pid": 40040,
+  "supervisor_pid": 41680,
+  "completed_episodes": 1000,
+  "total_steps": 1000000,
+  "sac_updates": 990001,
+  "predictor_updates": 0,
+  "training_start_notified": true,
+  "learning_started_notified": true,
+  "supervisor_repair": "Duplicate supervisor_pid fields fixed; adopted existing process without restart; original failure logs retained in supervisor_failure_20261030_1930",
+  "next_attention": "Final report delivered; stop monitoring",
+  "checkpoint": {
+    "schema": "stability_sac_v1",
+    "total_steps": 960000,
+    "completed_episodes": 960,
+    "episode_boundary": true,
+    "saved_at": "2026-10-31T16:59:10.367658+08:00",
+    "sac_updates": 950001
+  },
+  "health": "completed_and_verified",
+  "new_completed_episodes_checked": 240,
+  "final_validation": "D:\\ZY\\03_wm-control\\vehicle-response-prediction\\artifacts_local\\deployment_20261030_155347\\final_validation.json"
+}
